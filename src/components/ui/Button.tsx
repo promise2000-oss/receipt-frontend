@@ -6,25 +6,20 @@ export type ButtonVariant = "primary" | "outline" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  /* Primary action: brand red fill + white text (6.57:1). */
+  /* Primary action: emerald fill + white text. */
   primary:
-    "bg-vg-red-900 text-vg-white hover:bg-vg-red-900-hover active:bg-vg-red-900-active",
-  /* Secondary: transparent with a brand red keyline. */
+    "bg-tallyra-accent text-white hover:bg-tallyra-accent-hover active:bg-tallyra-accent-active",
+  /* Secondary: transparent with a border in the text colour. */
   outline:
-    "border border-vg-red-900 bg-transparent text-vg-white hover:bg-vg-red-900/12",
+    "border border-tallyra-border bg-transparent text-tallyra-text-primary hover:bg-tallyra-bg-input",
   /* Tertiary: no border, accent text. */
   ghost:
-    "bg-transparent text-vg-accent-text hover:bg-vg-surface-3 hover:text-vg-white",
-  /* Destructive — deliberately *not* a red fill. A solid red button would
-     be indistinguishable from "Issue receipt" at a glance, so void/delete
-     is an outline in the brighter error red (5.77:1) and is always behind
-     a ConfirmDialog. */
+    "bg-transparent text-tallyra-accent hover:bg-tallyra-bg-input hover:text-tallyra-white",
+  /* Destructive — outline in error red. */
   danger:
-    "border border-vg-error bg-transparent text-vg-error hover:bg-vg-error/12",
+    "border border-tallyra-error text-tallyra-error hover:bg-tallyra-error/12",
 };
 
-/* Every size clears 44px so touch targets stay reachable; the steps
-   between them carry the hierarchy instead. */
 const SIZES: Record<ButtonSize, string> = {
   sm: "h-11 px-3.5 text-[13px] gap-1.5",
   md: "h-12 px-5 text-sm gap-2",
@@ -33,7 +28,7 @@ const SIZES: Record<ButtonSize, string> = {
 };
 
 const BASE =
-  "inline-flex select-none items-center justify-center rounded-button font-medium tracking-[0.01em] transition-colors duration-150 disabled:pointer-events-none disabled:bg-vg-disabled-bg disabled:text-vg-disabled-text";
+  "inline-flex select-none items-center justify-center rounded-button font-medium tracking-[0.01em] transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50";
 
 function buttonClasses(
   variant: ButtonVariant,
