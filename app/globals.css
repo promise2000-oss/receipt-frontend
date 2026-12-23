@@ -1,357 +1,63 @@
 @import "tailwindcss";
 
-/* ============================================================
-   VisionaryGene design tokens
-   ------------------------------------------------------------
-   THE single source of truth for colour in this codebase.
-
-   Every hex value lives in `:root` below and nowhere else. The
-   `@theme inline` block then maps the same custom properties onto
-   Tailwind's colour namespace, so `bg-vg-surface-2` and
-   `var(--vg-surface-2)` are literally the same value and cannot
-   drift apart.
-
-   Why `:root` + `@theme inline` rather than plain `@theme`:
-   plain `@theme` tree-shakes variables that no utility references,
-   which silently breaks the raw `var()` reads in the print block and
-   the empty-state SVG fills. Declaring here and mapping there keeps
-   every token addressable from both CSS and TSX.
-   ============================================================ */
-
+/* TALLYRA design tokens – colour palette */
 :root {
-  /* ---- Brand palette (as specified) ---- */
-  --vg-red-900: #b71c1c;
-  --vg-orange-red: #d4430f;
-  --vg-white: #ffffff;
-  --vg-black: #050505;
-  --vg-surface-1: #0b0b0b;
-  --vg-surface-2: #141414;
-  --vg-surface-3: #262525;
-  --vg-text-muted: #a8a3a2;
-  --vg-border: #262525;
-
-  /* ---- Derived states ----
-     Hover/active are the specified ±8% / ±14% shifts. The rest are
-     contrast repairs — each one exists because the token it derives
-     from failed WCAG AA on a dark surface. The measured ratios are in
-     the comments; re-measure before changing any of them. */
-  --vg-red-900-hover: #a81a1a; /* darken 8%  · white on it = 7.43:1 */
-  --vg-red-900-active: #9d1818; /* darken 14% · white on it = 8.15:1 */
-  --vg-orange-red-hover: #e25521; /* lighten 8% · graphic/icon use only */
-
-  /* Brand red is 3.10:1 on the app background and 2.80:1 on a card —
-     well under the 4.5:1 body-text bar — so it is used for fills,
-     borders and large elements ONLY. This is the lightened accent
-     that *does* clear AA for small text: 5.50 / 5.31 / 4.97:1 on
-     app / nav / card. */
-  --vg-accent-text: #da5f33;
-  --vg-accent-text-hover: #e25521;
-
-  --vg-row-hover: #1b1b1b;
-  --vg-placeholder: #898585; /* 5.05:1 on the #141414 input fill */
-  --vg-disabled-bg: #262525;
-  --vg-disabled-text: #979594; /* 5.13:1 on the disabled fill */
-
-  /* Status. Green is deliberately NOT the brand palette — a green that
-     sits in the red family would read as "error" here. #2e7d32 only
-     reaches 3.59:1 on a card, so it fills while #4caf50 (6.63:1)
-     carries the text. */
-  --vg-success: #4caf50;
-  --vg-success-strong: #2e7d32;
-  --vg-warning: #ffb300;
-  --vg-error: #ff5252; /* 5.77:1 on a card — clear of brand red */
-  --vg-error-strong: #c62828;
-
-  --vg-overlay: rgb(0 0 0 / 0.7);
-
-  /* ---- Paper: the receipt document's own ink set ----
-     The document is a white object even on the dark app, so it cannot borrow
-     the interface's text tokens — white-on-white is the obvious failure and
-     muted-grey-on-white is the subtle one. These exist so the paper and the
-     print stylesheet read from the same values. */
-  --vg-paper-bg: #ffffff;
-  --vg-paper-ink: #111111;
-  --vg-paper-muted: #555555;
-  --vg-paper-rule: #e5e5e5;
-
-  /* ---- Print: the receipt is a different medium ----
-     Paper is white and ink is black. Brand red survives only as the
-     logo, the header/total/footer rules — everything else flattens,
-     so a monochrome office printer still reconciles the figures. */
-  --vg-print-bg: var(--vg-paper-bg);
-  --vg-print-ink: var(--vg-paper-ink);
-  --vg-print-muted: var(--vg-paper-muted);
-  --vg-print-rule: var(--vg-red-900);
-
-  /* ---- Radii ---- */
-  --vg-radius-button: 8px;
-  --vg-radius-control: 8px;
-  --vg-radius-card: 12px;
+  --tallyra-text-primary: #202124;
+  --tallyra-text-secondary: #6B7280;
+  --tallyra-bg-page: #F8FAFC;
+  --tallyra-bg-surface: #FFFFFF;
+  --tallyra-bg-card: #FFFFFF;
+  --tallyra-bg-input: #F1F5F9;
+  --tallyra-border: #E5E7EB;
+  --tallyra-accent: #10B981;
+  --tallyra-accent-hover: #059669;
+  --tallyra-success: #10B981;
+  --tallyra-warning: #F59E0B;
+  --tallyra-error: #EF4444;
+  --tallyra-placeholder: #9CA3AF;
+  --tallyra-muted: #6B7280;
+  --tallyra-radius-button: 8px;
+  --tallyra-radius-control: 8px;
+  --tallyra-radius-card: 12px;
 }
 
-/* Map the tokens onto Tailwind's namespaces. `inline` substitutes the
-   value into each utility rather than re-declaring it, which keeps
-   opacity modifiers (`bg-vg-red-900/12`) working through color-mix. */
-@theme inline {
-  --color-vg-red-900: var(--vg-red-900);
-  --color-vg-red-900-hover: var(--vg-red-900-hover);
-  --color-vg-red-900-active: var(--vg-red-900-active);
-  --color-vg-orange-red: var(--vg-orange-red);
-  --color-vg-orange-red-hover: var(--vg-orange-red-hover);
-  --color-vg-accent-text: var(--vg-accent-text);
-  --color-vg-accent-text-hover: var(--vg-accent-text-hover);
-
-  --color-vg-white: var(--vg-white);
-  --color-vg-black: var(--vg-black);
-  --color-vg-surface-1: var(--vg-surface-1);
-  --color-vg-surface-2: var(--vg-surface-2);
-  --color-vg-surface-3: var(--vg-surface-3);
-  --color-vg-row-hover: var(--vg-row-hover);
-  --color-vg-border: var(--vg-border);
-  --color-vg-text-muted: var(--vg-text-muted);
-  --color-vg-placeholder: var(--vg-placeholder);
-
-  --color-vg-disabled-bg: var(--vg-disabled-bg);
-  --color-vg-disabled-text: var(--vg-disabled-text);
-  --color-vg-success: var(--vg-success);
-  --color-vg-success-strong: var(--vg-success-strong);
-  --color-vg-warning: var(--vg-warning);
-  --color-vg-error: var(--vg-error);
-  --color-vg-error-strong: var(--vg-error-strong);
-
-  --color-vg-paper-bg: var(--vg-paper-bg);
-  --color-vg-paper-ink: var(--vg-paper-ink);
-  --color-vg-paper-muted: var(--vg-paper-muted);
-  --color-vg-paper-rule: var(--vg-paper-rule);
-
-  /* One geometric sans for the whole product — Inter. */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, sans-serif;
-
-  --radius-button: var(--vg-radius-button);
-  --radius-control: var(--vg-radius-control);
-  --radius-card: var(--vg-radius-card);
-
-  --animate-shimmer: shimmer 1.4s linear infinite;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
+/* Base page appearance – using CSS variables so they can be overridden per‑page */
 body {
-  @apply bg-vg-black text-vg-white font-sans antialiased;
+  background: var(--tallyra-bg-page);
+  color: var(--tallyra-text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-::selection {
-  background: var(--vg-orange-red);
-  color: var(--vg-white);
+/* Links */
+a {
+  color: color-mix(in srgb, var(--tallyra-accent), transparent 70%);
+  text-decoration: underline;
+}
+a:hover {
+  color: var(--tallyra-accent-hover);
 }
 
-/* Accent focus ring on every interactive element, per the brand spec. */
+/* Focus ring */
 :focus-visible {
-  outline: 2px solid var(--vg-orange-red);
+  outline: 2px solid var(--tallyra-accent);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
-@layer components {
-  /* The app background: near-black with one soft grey bloom, top-left.
-     Deliberately *not* applied to cards, tables or the receipt — a
-     gradient behind dense text is a legibility tax for decoration. */
-  .app-bg {
-    background-color: var(--vg-black);
-    background-image: radial-gradient(
-      120% 80% at 12% 0%,
-      color-mix(in srgb, var(--vg-surface-3) 55%, transparent) 0%,
-      transparent 60%
-    );
-  }
-
-  /* Loading placeholder — accent on a surface-3 track. */
-  .skeleton {
-    background-color: var(--vg-surface-3);
-    border-radius: 8px;
-  }
-
-  .accent-shimmer {
-    background-image: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--vg-orange-red) 0%, transparent) 0%,
-      color-mix(in srgb, var(--vg-orange-red) 28%, transparent) 50%,
-      color-mix(in srgb, var(--vg-orange-red) 0%, transparent) 100%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 1.4s linear infinite;
-  }
-
-  /* Scrollbars, so the dark chrome doesn't sprout a light OS scrollbar
-     mid-panel. */
-  * {
-    scrollbar-color: var(--vg-surface-3) transparent;
-  }
+/* Selection */
+::selection {
+  background: color-mix(in srgb, var(--tallyra-accent), transparent 30%);
+  color: var(--tallyra-text-primary);
 }
 
-/* Input focus: accent border plus a soft accent glow at 20%.
-   Declared with `@utility` rather than inside `@layer components` so that
-   `focus:control-focus` resolves — a plain component class is invisible to
-   Tailwind's variant engine, and inputs that also carry `focus:outline-none`
-   would otherwise have no focus indicator at all. */
-@utility control-focus {
-  border-color: var(--vg-orange-red);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vg-orange-red) 20%, transparent);
-}
-
-/* Quiet number inputs (qty / price / discount) */
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-input[type="number"] {
-  appearance: textfield;
-  -moz-appearance: textfield;
-}
-
-/* Native color pickers used in Business Settings */
-input[type="color"] {
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: pointer;
-}
-input[type="color"]::-webkit-color-swatch-wrapper {
-  padding: 0;
-}
-input[type="color"]::-webkit-color-swatch {
-  border: none;
-  border-radius: 8px;
-}
-
-/* ---- Motion ----
-   Nothing here animates for meaning, so opting out costs no
-   information — the shimmer becomes a static placeholder and the
-   spinners stop. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .skeleton,
-  .accent-shimmer {
-    animation: none !important;
-    background-image: none !important;
-  }
-}
-
-/* ============================================================
-   PRINT / PDF
-   ------------------------------------------------------------
-   The receipt is a document, not a screen. Ink costs money, most
-   office printers are monochrome, and a pale brand colour behind
-   dark text is exactly what turns illegible once the background is
-   dropped.
-
-   So the page goes to white, every band becomes a rule, tinted
-   strips become white, and all text goes black — with brand red
-   kept for exactly four things that survive a mono printer as a
-   *darker* ink: the header rule, the total rule, the footer rule,
-   and the logo. The QR stays pure black on white so it scans.
-   ============================================================ */
+/* Print – keep receipt PDF white-on-black-ink */
 @media print {
   body {
-    background: var(--vg-print-bg) !important;
-    color: var(--vg-print-ink) !important;
+    background: #fff !important;
+    color: #000 !important;
   }
-
-  .no-print {
-    display: none !important;
-  }
-
-  /* Kill the app-background bloom — it would print as a grey wash. */
-  .app-bg {
-    background: var(--vg-print-bg) !important;
-    background-image: none !important;
-  }
-
-  /* The dark frame the paper sits in on screen. It has to disappear on
-     paper, or the receipt prints as a grey card with a white slip on it. */
-  .receipt-frame {
-    background: transparent !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-  }
-
-  .receipt-document {
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    max-width: none !important;
-    margin: 0 !important;
-    background: var(--vg-print-bg) !important;
-    color: var(--vg-print-ink) !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  /* The QR is already black on white — pin it so nothing tints it later. */
-  .receipt-document .doc-qr,
-  .receipt-document .doc-qr * {
-    background: var(--vg-print-bg) !important;
-    color: var(--vg-print-ink) !important;
-  }
-
-  .receipt-document .doc-band,
-  .receipt-document .doc-band * {
-    background: transparent !important;
-    color: var(--vg-print-ink) !important;
-  }
-  .receipt-document .doc-band {
-    border-bottom: 2px solid var(--vg-print-rule) !important;
-    padding-top: 0 !important;
-  }
-  .receipt-document .doc-meta {
-    background: var(--vg-print-bg) !important;
-    border-bottom: 1px solid var(--vg-print-ink) !important;
-  }
-  .receipt-document .doc-meta * {
-    color: var(--vg-print-ink) !important;
-  }
-  .receipt-document .doc-table-head {
-    background: var(--vg-print-bg) !important;
-    border-bottom: 2px solid var(--vg-print-ink) !important;
-  }
-  .receipt-document .doc-table-head * {
-    color: var(--vg-print-ink) !important;
-  }
-  .receipt-document .doc-total {
-    background: var(--vg-print-bg) !important;
-    border: 2px solid var(--vg-print-rule) !important;
-    color: var(--vg-print-ink) !important;
-  }
-  .receipt-document .doc-total * {
-    color: var(--vg-print-rule) !important;
-  }
-  /* Rules, dividers and tints all flatten to hairlines. */
-  .receipt-document .doc-footer {
-    border-top: 1px solid var(--vg-print-rule) !important;
-  }
-  main {
-    padding: 0 !important;
-  }
-  @page {
-    size: A4;
-    margin: 12mm;
-  }
+  .no-print { display: none !important; }
 }
