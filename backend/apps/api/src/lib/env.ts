@@ -32,15 +32,19 @@ loadEnvFile();
  * process.env directly, so set the alias before either Prisma or app config is
  * initialized.
  */
-if (process.env.VERCEL) {
+if (process.env.VERCEL && process.env.VERCEL !== "0") {
+  const connectionPrefix =
+    process.env.VERCEL_ENV === "production"
+      ? "RECEIPT_FRONTEND_POSTGRES"
+      : "RECEIPT_FRONTEND_PREVIEW";
   const vercelPostgresUrl =
-    process.env.RECEIPT_FRONTEND_POSTGRES_POSTGRES_PRISMA_URL ??
-    process.env.RECEIPT_FRONTEND_POSTGRES_DATABASE_URL ??
-    process.env.RECEIPT_FRONTEND_POSTGRES_POSTGRES_URL;
+    process.env[`${connectionPrefix}_POSTGRES_PRISMA_URL`] ??
+    process.env[`${connectionPrefix}_DATABASE_URL`] ??
+    process.env[`${connectionPrefix}_POSTGRES_URL`];
 
   if (!vercelPostgresUrl) {
     throw new Error(
-      "Missing the receipt-frontend-postgres Neon connection. Connect the Neon database to this Vercel project.",
+      `Missing the ${connectionPrefix} Neon connection for VERCEL_ENV=${process.env.VERCEL_ENV ?? "unknown"}.`,
     );
   }
 
