@@ -265,7 +265,7 @@ function ToastRow({
       role={toast.tone === "error" ? "alert" : "status"}
       className={cn(
         "pointer-events-auto flex w-full max-w-md items-start gap-3 overflow-hidden",
-        "rounded-card border border-vg-border bg-vg-surface-2 shadow-lg",
+        "rounded-card border border-vg-grey-200 bg-vg-white shadow-lg",
       )}
     >
       {/* Tone bar rather than a tinted background: the accent red surfaces in
@@ -275,7 +275,7 @@ function ToastRow({
 
       <Icon className={cn("mt-3.5 h-5 w-5 shrink-0", iconClass)} strokeWidth={2} aria-hidden />
 
-      <p className="min-w-0 flex-1 py-3.5 text-sm leading-snug text-vg-white">
+      <p className="min-w-0 flex-1 py-3.5 text-sm leading-snug text-vg-charcoal">
         {toast.message}
       </p>
 
@@ -286,7 +286,7 @@ function ToastRow({
             toast.action?.onClick();
             onDismiss(toast.id);
           }}
-          className="mr-2 mt-2.5 inline-flex h-9 shrink-0 items-center rounded-control px-3 text-[13px] font-medium text-vg-accent-text transition-colors hover:bg-vg-surface-3 hover:text-vg-white"
+          className="mr-2 mt-2.5 inline-flex h-9 shrink-0 items-center rounded-control px-3 text-[13px] font-medium text-vg-accent-text transition-colors hover:bg-vg-grey-100 hover:text-vg-charcoal"
         >
           {toast.action.label}
         </button>
@@ -296,7 +296,7 @@ function ToastRow({
         type="button"
         onClick={() => onDismiss(toast.id)}
         aria-label="Dismiss notification"
-        className="mr-2 mt-2.5 grid h-9 w-9 shrink-0 place-items-center rounded-control text-vg-text-muted transition-colors hover:bg-vg-surface-3 hover:text-vg-white"
+        className="mr-2 mt-2.5 grid h-9 w-9 shrink-0 place-items-center rounded-control text-vg-grey-500 transition-colors hover:bg-vg-grey-100 hover:text-vg-charcoal"
       >
         <X className="h-4 w-4" aria-hidden />
       </button>

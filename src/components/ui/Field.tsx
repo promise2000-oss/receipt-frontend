@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
  * so the whole field reads as lit instead of ringed.
  */
 const CONTROL =
-  "w-full rounded-control border border-vg-border bg-vg-surface-2 px-3.5 text-[15px] text-vg-white placeholder:text-vg-placeholder transition-colors focus:control-focus focus:outline-none";
+  "w-full rounded-control border border-vg-grey-200 bg-vg-white px-3.5 text-[15px] text-vg-charcoal placeholder:text-vg-placeholder transition-colors focus:control-focus focus:outline-none";
 
 export function Field({
   label,
@@ -27,7 +27,7 @@ export function Field({
 }) {
   return (
     <label className={cn("block", className)}>
-      <span className="mb-1.5 flex items-baseline gap-1 text-[13px] font-medium text-vg-white">
+      <span className="mb-1.5 flex items-baseline gap-1 text-[13px] font-medium text-vg-charcoal">
         {label}
         {required && (
           <span className="text-vg-accent-text" aria-hidden>
@@ -43,7 +43,7 @@ export function Field({
           <span>{error}</span>
         </span>
       ) : hint ? (
-        <span className="mt-1.5 block text-xs text-vg-text-muted">{hint}</span>
+        <span className="mt-1.5 block text-xs text-vg-grey-500">{hint}</span>
       ) : null}
     </label>
   );

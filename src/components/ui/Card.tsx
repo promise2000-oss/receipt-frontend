@@ -6,7 +6,7 @@ export function Card({ className, children }: { className?: string; children: Re
   return (
     <section
       className={cn(
-        "rounded-card border border-vg-border bg-vg-surface-2",
+        "rounded-card border border-vg-grey-200 bg-vg-white",
         className,
       )}
     >
@@ -29,16 +29,16 @@ export function CardHeader({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-between gap-3 border-b border-vg-border px-5 py-4 sm:px-6",
+        "flex flex-wrap items-center justify-between gap-3 border-b border-vg-grey-200 px-5 py-4 sm:px-6",
         className,
       )}
     >
       <div className="min-w-0">
-        <h2 className="text-[15px] font-semibold tracking-tight text-vg-white">
+        <h2 className="text-[15px] font-semibold tracking-tight text-vg-charcoal">
           {title}
         </h2>
         {description && (
-          <p className="mt-0.5 text-sm text-vg-text-muted">{description}</p>
+          <p className="mt-0.5 text-sm text-vg-grey-500">{description}</p>
         )}
       </div>
       {action}

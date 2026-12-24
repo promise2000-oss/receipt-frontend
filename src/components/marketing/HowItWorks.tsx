@@ -24,11 +24,11 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section aria-labelledby="how-heading" className="border-b border-vg-border">
+    <section aria-labelledby="how-heading" className="border-b border-vg-grey-200">
       <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
         <h2
           id="how-heading"
-          className="text-3xl font-semibold tracking-tight text-vg-white sm:text-4xl"
+          className="text-3xl font-semibold tracking-tight text-vg-charcoal sm:text-4xl"
         >
           Up and running in three steps
         </h2>
@@ -38,14 +38,14 @@ export function HowItWorks() {
             <li key={step.title}>
               <div
                 aria-hidden
-                className="grid h-11 w-11 place-items-center rounded-full border border-vg-red-900 bg-vg-red-900/15 text-base font-semibold text-vg-white"
+                className="grid h-11 w-11 place-items-center rounded-full border border-vg-mint bg-vg-mint/15 text-base font-semibold text-vg-charcoal"
               >
                 {index + 1}
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-vg-white">
+              <h3 className="mt-4 text-lg font-semibold text-vg-charcoal">
                 {step.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-vg-text-muted">
+              <p className="mt-2 text-sm leading-relaxed text-vg-grey-500">
                 {step.body}
               </p>
             </li>

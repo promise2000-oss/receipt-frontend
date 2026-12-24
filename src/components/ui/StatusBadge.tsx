@@ -28,7 +28,7 @@ const TONES: Record<
   partial: {
     label: "Partial",
     icon: Hourglass,
-    className: "border-vg-border bg-vg-surface-3 text-vg-text-muted",
+    className: "border-vg-grey-200 bg-vg-grey-100 text-vg-grey-500",
   },
   pending: {
     label: "Pending",
@@ -43,19 +43,19 @@ const TONES: Record<
   void: {
     label: "Void",
     icon: Ban,
-    className: "border-vg-red-900 bg-vg-red-900/12 text-vg-white",
+    className: "border-vg-mint bg-vg-mint/12 text-vg-charcoal",
   },
   voided: {
     label: "Voided",
     icon: Ban,
-    className: "border-vg-red-900 bg-vg-red-900/12 text-vg-white",
+    className: "border-vg-mint bg-vg-mint/12 text-vg-charcoal",
   },
 
   /* ---- Invoice lifecycle ---- */
   draft: {
     label: "Draft",
     icon: PencilLine,
-    className: "border-vg-border bg-vg-surface-3 text-vg-text-muted",
+    className: "border-vg-grey-200 bg-vg-grey-100 text-vg-grey-500",
   },
   issued: {
     label: "Issued",
@@ -76,7 +76,7 @@ const TONES: Record<
   cancelled: {
     label: "Cancelled",
     icon: XCircle,
-    className: "border-vg-red-900 bg-vg-red-900/12 text-vg-white",
+    className: "border-vg-mint bg-vg-mint/12 text-vg-charcoal",
   },
 
   /* Generic aliases, so a caller can express intent rather than a domain
@@ -99,7 +99,7 @@ const TONES: Record<
   muted: {
     label: "Draft",
     icon: PencilLine,
-    className: "border-vg-border bg-vg-surface-3 text-vg-text-muted",
+    className: "border-vg-grey-200 bg-vg-grey-100 text-vg-grey-500",
   },
 };
 

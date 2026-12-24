@@ -19,7 +19,7 @@ export function Skeleton({
 
 export function StatCardSkeleton() {
   return (
-    <div className="rounded-card border border-vg-border bg-vg-surface-2 p-5 sm:p-6">
+    <div className="rounded-card border border-vg-grey-200 bg-vg-white p-5 sm:p-6">
       <Skeleton className="h-3.5 w-24" />
       <Skeleton className="mt-4 h-9 w-36" />
       <Skeleton className="mt-3 h-3 w-20" />
@@ -49,7 +49,7 @@ export function ListSkeleton({ rows = 5 }: { rows?: number }) {
       {Array.from({ length: rows }).map((_, index) => (
         <div
           key={index}
-          className="flex items-center gap-4 rounded-card border border-vg-border bg-vg-surface-2 p-4"
+          className="flex items-center gap-4 rounded-card border border-vg-grey-200 bg-vg-white p-4"
         >
           <Skeleton className="h-10 w-10 rounded-full" />
           <div className="flex-1 space-y-2">
@@ -65,8 +65,8 @@ export function ListSkeleton({ rows = 5 }: { rows?: number }) {
 
 export function ReceiptPreviewSkeleton() {
   return (
-    <div className="rounded-card border border-vg-border bg-vg-surface-2">
-      <Skeleton className="h-24 rounded-none rounded-t-card bg-vg-surface-3" />
+    <div className="rounded-card border border-vg-grey-200 bg-vg-white">
+      <Skeleton className="h-24 rounded-none rounded-t-card bg-vg-grey-100" />
       <div className="space-y-4 p-6 sm:p-8">
         <div className="flex justify-between">
           <Skeleton className="h-4 w-32" />
@@ -108,7 +108,7 @@ export function InvoiceSkeleton() {
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {Array.from({ length: 3 }).map((_, index) => (
-          <div key={index} className="rounded-card border border-vg-border bg-vg-surface-2 p-5">
+          <div key={index} className="rounded-card border border-vg-grey-200 bg-vg-white p-5">
             <Skeleton className="h-3 w-24" />
             <Skeleton className="mt-3 h-6 w-32" />
           </div>
@@ -116,7 +116,7 @@ export function InvoiceSkeleton() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
-        <div className="rounded-card border border-vg-border bg-vg-surface-2 p-5 sm:p-8">
+        <div className="rounded-card border border-vg-grey-200 bg-vg-white p-5 sm:p-8">
           <div className="flex justify-between gap-4">
             <div className="space-y-2">
               <Skeleton className="h-5 w-40" />
@@ -136,7 +136,7 @@ export function InvoiceSkeleton() {
           <Skeleton className="ml-auto mt-6 h-10 w-48" />
         </div>
 
-        <div className="rounded-card border border-vg-border bg-vg-surface-2 p-5">
+        <div className="rounded-card border border-vg-grey-200 bg-vg-white p-5">
           <Skeleton className="h-4 w-24" />
           <div className="mt-4 space-y-3">
             <Skeleton className="h-14 w-full" />

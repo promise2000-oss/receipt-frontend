@@ -103,17 +103,17 @@ function ColorField({
 }) {
   const valid = HEX.test(value);
   return (
-    <div className="rounded-control border border-vg-border bg-vg-surface-1 p-4">
+    <div className="rounded-control border border-vg-grey-200 bg-vg-off-white p-4">
       <div className="flex items-center gap-3">
         <input
           type="color"
           value={valid ? value : DEFAULT_PRIMARY}
           onChange={(event) => onChange(event.target.value)}
-          className="h-11 w-14 shrink-0 rounded-control border border-vg-border"
+          className="h-11 w-14 shrink-0 rounded-control border border-vg-grey-200"
           aria-label={`${label} colour picker`}
         />
         <div className="min-w-0 flex-1">
-          <span className="mb-1.5 block text-[13px] font-medium text-vg-white">
+          <span className="mb-1.5 block text-[13px] font-medium text-vg-charcoal">
             {label}
           </span>
           <TextInput
@@ -132,7 +132,7 @@ function ColorField({
       </div>
       <p className="mt-2.5 text-xs">
         {valid ? (
-          <span className="text-vg-text-muted">{hint}</span>
+          <span className="text-vg-grey-500">{hint}</span>
         ) : (
           <span className="flex items-center gap-1.5 text-vg-error">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden />
@@ -180,7 +180,7 @@ function TemplatePreview({
               className="h-6 w-6 shrink-0 rounded-[6px] bg-white object-contain p-0.5"
             />
           ) : null}
-          <span className="truncate text-[13px] font-semibold uppercase tracking-[0.2em] text-vg-white">
+          <span className="truncate text-[13px] font-semibold uppercase tracking-[0.2em] text-vg-charcoal">
             {businessName || "Your Business"}
           </span>
         </span>
@@ -506,7 +506,7 @@ export function SettingsView() {
             <CardBody>
               <div className="flex items-center gap-5">
                 <div
-                  className="grid h-24 w-24 shrink-0 place-items-center overflow-hidden rounded-card border border-vg-border bg-vg-surface-1"
+                  className="grid h-24 w-24 shrink-0 place-items-center overflow-hidden rounded-card border border-vg-grey-200 bg-vg-off-white"
                   aria-hidden={!logo}
                 >
                   {logo ? (
@@ -542,7 +542,7 @@ export function SettingsView() {
                       Remove
                     </Button>
                   )}
-                  <p className="pt-1 text-xs text-vg-text-muted">
+                  <p className="pt-1 text-xs text-vg-grey-500">
                     PNG, JPG, WebP or SVG · recommended square, at least
                     256×256. 3 MB max.
                   </p>
@@ -583,7 +583,7 @@ export function SettingsView() {
                 onChange={setAccent}
                 onReset={() => setAccent(DEFAULT_ACCENT)}
               />
-              <p className="text-xs text-vg-text-muted">
+              <p className="text-xs text-vg-grey-500">
                 Uploading a logo suggests a pair of colours drawn from it; both
                 stay editable here. The accent is nudged if it would fall below
                 WCAG contrast against the primary, so the picker and the
@@ -619,10 +619,10 @@ export function SettingsView() {
           <CardBody className="space-y-5">
             <label className="flex items-start justify-between gap-4">
               <span className="min-w-0">
-                <span className="block text-[15px] font-medium text-vg-white">
+                <span className="block text-[15px] font-medium text-vg-charcoal">
                   Show the watermark
                 </span>
-                <span className="mt-1 block text-sm leading-relaxed text-vg-text-muted">
+                <span className="mt-1 block text-sm leading-relaxed text-vg-grey-500">
                   Turn this off to issue documents with no watermark at all.
                 </span>
               </span>
@@ -630,7 +630,7 @@ export function SettingsView() {
                 type="checkbox"
                 checked={watermarkEnabled}
                 onChange={(event) => setWatermarkEnabled(event.target.checked)}
-                className="mt-1 h-7 w-7 shrink-0 accent-vg-red-900"
+                className="mt-1 h-7 w-7 shrink-0 accent-vg-mint"
                 aria-label="Show the watermark"
               />
             </label>
@@ -660,14 +660,14 @@ export function SettingsView() {
                     step={1}
                     value={watermarkOpacity}
                     onChange={(event) => setWatermarkOpacity(Number(event.target.value))}
-                    className="h-11 w-full accent-vg-red-900"
+                    className="h-11 w-full accent-vg-mint"
                     aria-label="Watermark opacity"
                   />
                 </Field>
               </div>
 
               {/* A live preview, so the choice is visible before saving. */}
-              <div className="mt-4 overflow-hidden rounded-control border border-vg-border bg-vg-paper-bg p-4">
+              <div className="mt-4 overflow-hidden rounded-control border border-vg-grey-200 bg-vg-paper-bg p-4">
                 <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-vg-paper-muted">
                   Preview
                 </p>
@@ -701,10 +701,10 @@ export function SettingsView() {
           />
           <CardBody className="flex flex-wrap items-center justify-between gap-4">
             <div className="min-w-0">
-              <p className="text-[15px] font-medium text-vg-white">
+              <p className="text-[15px] font-medium text-vg-charcoal">
                 {session?.org_name}
               </p>
-              <p className="mt-1 text-sm text-vg-text-muted">
+              <p className="mt-1 text-sm text-vg-grey-500">
                 {session?.owner_name} · {session?.email}
               </p>
             </div>
@@ -718,7 +718,7 @@ export function SettingsView() {
         {/* ---- Save ---- */}
         <div
           className={cn(
-            "flex flex-wrap items-center justify-between gap-4 rounded-card border border-vg-border bg-vg-surface-2 px-5 py-4",
+            "flex flex-wrap items-center justify-between gap-4 rounded-card border border-vg-grey-200 bg-vg-white px-5 py-4",
           )}
         >
           {/* Save feedback — icon + wording, so the state never rests on the
@@ -731,7 +731,7 @@ export function SettingsView() {
                 ? "text-vg-error"
                 : saved
                   ? "text-vg-success"
-                  : "text-vg-text-muted",
+                  : "text-vg-grey-500",
             )}
           >
             {error ? (

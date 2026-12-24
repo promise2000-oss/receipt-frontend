@@ -41,11 +41,11 @@ export default function ReceiptsPage() {
         </div>
       </PageIntro>
 
-      <section aria-labelledby="capabilities-heading" className="border-b border-vg-border">
+      <section aria-labelledby="capabilities-heading" className="border-b border-vg-grey-200">
         <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
           <h2
             id="capabilities-heading"
-            className="text-2xl font-semibold tracking-tight text-vg-white sm:text-3xl"
+            className="text-2xl font-semibold tracking-tight text-vg-charcoal sm:text-3xl"
           >
             What every receipt includes
           </h2>
@@ -57,7 +57,7 @@ export default function ReceiptsPage() {
                   strokeWidth={2.2}
                   aria-hidden
                 />
-                <span className="text-[15px] leading-relaxed text-vg-text-muted">
+                <span className="text-[15px] leading-relaxed text-vg-grey-500">
                   {item}
                 </span>
               </li>
@@ -66,15 +66,15 @@ export default function ReceiptsPage() {
         </div>
       </section>
 
-      <section aria-labelledby="immutable-heading" className="border-b border-vg-border bg-vg-surface-1">
+      <section aria-labelledby="immutable-heading" className="border-b border-vg-grey-200 bg-vg-off-white">
         <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
           <h2
             id="immutable-heading"
-            className="text-2xl font-semibold tracking-tight text-vg-white sm:text-3xl"
+            className="text-2xl font-semibold tracking-tight text-vg-charcoal sm:text-3xl"
           >
             Issued receipts are never edited
           </h2>
-          <p className="mt-4 leading-relaxed text-vg-text-muted">
+          <p className="mt-4 leading-relaxed text-vg-grey-500">
             Once a receipt has been given to a customer, changing it would
             quietly rewrite what they were told. VisionaryGene freezes a
             receipt the moment it is issued, and the only correction is to void

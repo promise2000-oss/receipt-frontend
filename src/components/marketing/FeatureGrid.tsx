@@ -44,16 +44,16 @@ export function FeatureGrid() {
   return (
     <section
       aria-labelledby="features-heading"
-      className="border-b border-vg-border bg-vg-surface-1"
+      className="border-b border-vg-grey-200 bg-vg-off-white"
     >
       <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
         <h2
           id="features-heading"
-          className="text-3xl font-semibold tracking-tight text-vg-white sm:text-4xl"
+          className="text-3xl font-semibold tracking-tight text-vg-charcoal sm:text-4xl"
         >
           Everything you need to bill a customer
         </h2>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-vg-text-muted">
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-vg-grey-500">
           Receipts, invoices, payments and exports — in one workspace, with
           your own branding on every document.
         </p>
@@ -63,12 +63,12 @@ export function FeatureGrid() {
             <li key={feature.title}>
               <Link
                 href={feature.href}
-                className="flex h-full flex-col rounded-card border border-vg-border bg-vg-surface-2 p-6 transition-colors hover:border-vg-surface-3 hover:bg-vg-row-hover"
+                className="flex h-full flex-col rounded-card border border-vg-grey-200 bg-vg-white p-6 transition-colors hover:border-vg-grey-300 hover:bg-vg-row-hover"
               >
-                <h3 className="text-lg font-semibold text-vg-white">
+                <h3 className="text-lg font-semibold text-vg-charcoal">
                   {feature.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-vg-text-muted">
+                <p className="mt-2.5 text-sm leading-relaxed text-vg-grey-500">
                   {feature.body}
                 </p>
               </Link>

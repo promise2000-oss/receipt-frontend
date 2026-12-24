@@ -141,7 +141,7 @@ export function ReceiptPreview({ id }: { id: string }) {
       <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/receipts"
-          className="inline-flex items-center gap-2 text-sm text-vg-text-muted transition-colors hover:text-vg-accent-text"
+          className="inline-flex items-center gap-2 text-sm text-vg-grey-500 transition-colors hover:text-vg-accent-text"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden />
           All receipts
@@ -169,29 +169,29 @@ export function ReceiptPreview({ id }: { id: string }) {
 
       {/* ---- Title ---- */}
       <div className="no-print mb-5">
-        <h1 className="text-2xl font-semibold tracking-tight text-vg-white">
+        <h1 className="text-2xl font-semibold tracking-tight text-vg-charcoal">
           Receipt {receipt.receipt_number}
         </h1>
-        <p className="mt-1.5 text-sm text-vg-text-muted">
+        <p className="mt-1.5 text-sm text-vg-grey-500">
           Issued {formatDateTime(receipt.issue_date)} · {receipt.customer_name}
         </p>
       </div>
 
       {/* ---- Void notice ---- */}
       {isVoid && (
-        <div className="no-print mb-5 flex items-start gap-3 rounded-card border border-vg-red-900 bg-vg-red-900/12 px-5 py-4">
-          <Ban className="mt-0.5 h-5 w-5 shrink-0 text-vg-white" strokeWidth={2} aria-hidden />
+        <div className="no-print mb-5 flex items-start gap-3 rounded-card border border-vg-mint bg-vg-mint/12 px-5 py-4">
+          <Ban className="mt-0.5 h-5 w-5 shrink-0 text-vg-charcoal" strokeWidth={2} aria-hidden />
           <div>
-            <p className="text-sm font-semibold text-vg-white">
+            <p className="text-sm font-semibold text-vg-charcoal">
               This receipt has been voided
             </p>
             {receipt.void_note && (
-              <p className="mt-1 text-sm leading-relaxed text-vg-text-muted">
+              <p className="mt-1 text-sm leading-relaxed text-vg-grey-500">
                 “{receipt.void_note}”
               </p>
             )}
             {receipt.voided_at && (
-              <p className="mt-1.5 text-xs text-vg-text-muted">
+              <p className="mt-1.5 text-xs text-vg-grey-500">
                 Voided {formatDateTime(receipt.voided_at)} · issue a replacement with
                 Duplicate.
               </p>
@@ -234,7 +234,7 @@ export function ReceiptPreview({ id }: { id: string }) {
         }}
       >
         <label className="block">
-          <span className="mb-1.5 block text-[13px] font-medium text-vg-white">
+          <span className="mb-1.5 block text-[13px] font-medium text-vg-charcoal">
             Reason (required)
           </span>
           <TextArea

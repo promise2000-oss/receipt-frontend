@@ -50,8 +50,8 @@ export function SegmentedControl<T extends string>({
             className={cn(
               "inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors",
               active
-                ? "border-vg-red-900 bg-vg-red-900 text-vg-white"
-                : "border-vg-border bg-transparent text-vg-text-muted hover:border-vg-surface-3 hover:bg-vg-surface-3 hover:text-vg-white",
+                ? "border-vg-mint bg-vg-mint text-vg-charcoal"
+                : "border-vg-grey-200 bg-transparent text-vg-grey-500 hover:border-vg-grey-300 hover:bg-vg-grey-100 hover:text-vg-charcoal",
             )}
           >
             {Icon && <Icon className="h-4 w-4" strokeWidth={1.8} />}

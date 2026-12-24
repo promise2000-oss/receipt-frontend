@@ -102,14 +102,14 @@ export function ConfirmDialog({
         //
         // `pb-[max(1.5rem,env(safe-area-inset-bottom))]` keeps the action row
         // clear of the iOS home indicator, which a plain `p-6` sits under.
-        className="w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-card border border-vg-border bg-vg-surface-2 p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] outline-none"
+        className="w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-card border border-vg-grey-200 bg-vg-white p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] outline-none"
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <h2 className="text-xl font-semibold tracking-tight text-vg-white">
+        <h2 className="text-xl font-semibold tracking-tight text-vg-charcoal">
           {title}
         </h2>
         {description && (
-          <p className="mt-2 text-sm leading-relaxed text-vg-text-muted">
+          <p className="mt-2 text-sm leading-relaxed text-vg-grey-500">
             {description}
           </p>
         )}

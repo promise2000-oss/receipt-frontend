@@ -201,7 +201,7 @@ export function ShareBar({
           feedback === null
             ? "sr-only"
             : feedback.tone === "ok"
-              ? "text-[13px] text-vg-text-muted"
+              ? "text-[13px] text-vg-grey-500"
               : "rounded-control border border-vg-error bg-vg-error/12 px-3 py-2 text-[13px] text-vg-error"
         }
       >
@@ -215,8 +215,8 @@ export function ShareBar({
         try again at a button that will keep failing.
       */}
       {copyFallback && (
-        <div className="rounded-control border border-vg-border bg-vg-surface-2 p-3">
-          <label htmlFor="share-link-fallback" className="block text-[13px] font-medium text-vg-white">
+        <div className="rounded-control border border-vg-grey-200 bg-vg-white p-3">
+          <label htmlFor="share-link-fallback" className="block text-[13px] font-medium text-vg-charcoal">
             Share this link
           </label>
           <input
@@ -224,13 +224,13 @@ export function ShareBar({
             readOnly
             value={copyFallback}
             onFocus={(event) => event.currentTarget.select()}
-            className="mt-2 w-full rounded-control border border-vg-border bg-vg-surface-1 px-3 py-2 font-mono text-xs text-vg-text-muted"
+            className="mt-2 w-full rounded-control border border-vg-grey-200 bg-vg-off-white px-3 py-2 font-mono text-xs text-vg-grey-500"
           />
         </div>
       )}
 
       {!shareSupported && (
-        <p className="text-xs text-vg-text-muted">
+        <p className="text-xs text-vg-grey-500">
           This device can&apos;t share files directly. Choosing Share downloads the{" "}
           {label.toLowerCase()} instead — attach it from your downloads folder, your
           email app, or WhatsApp.

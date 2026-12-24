@@ -181,7 +181,7 @@ export function CustomersView() {
       {/* Search */}
       <div className="relative mb-5 w-full sm:max-w-xs">
         <Search
-          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-vg-text-muted"
+          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-vg-grey-500"
           strokeWidth={2}
         />
         <input
@@ -190,7 +190,7 @@ export function CustomersView() {
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search customers…"
           aria-label="Search customers"
-          className="h-11 w-full rounded-control border border-vg-border bg-vg-surface-2 pl-10 pr-4 text-[15px] text-vg-white transition-colors placeholder:text-vg-placeholder focus:control-focus focus:outline-none"
+          className="h-11 w-full rounded-control border border-vg-grey-200 bg-vg-white pl-10 pr-4 text-[15px] text-vg-charcoal transition-colors placeholder:text-vg-placeholder focus:control-focus focus:outline-none"
         />
       </div>
 
@@ -232,33 +232,33 @@ export function CustomersView() {
                   key={customer.id}
                   type="button"
                   onClick={() => setSelected(customer)}
-                  className="flex w-full items-center gap-4 border-b border-vg-border px-5 py-4 text-left transition-colors last:border-b-0 hover:bg-vg-row-hover focus-visible:bg-vg-row-hover"
+                  className="flex w-full items-center gap-4 border-b border-vg-grey-200 px-5 py-4 text-left transition-colors last:border-b-0 hover:bg-vg-row-hover focus-visible:bg-vg-row-hover"
                 >
                   <span
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-vg-red-900 text-sm font-semibold text-vg-white"
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-vg-mint text-sm font-semibold text-vg-charcoal"
                     aria-hidden
                   >
                     {initials(customer.name)}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[15px] font-medium text-vg-white">
+                    <span className="block truncate text-[15px] font-medium text-vg-charcoal">
                       {customer.name}
                     </span>
-                    <span className="mt-0.5 block truncate text-sm text-vg-text-muted">
+                    <span className="mt-0.5 block truncate text-sm text-vg-grey-500">
                       {[customer.phone, customer.email].filter(Boolean).join(" · ") ||
                         "No contact details"}
                     </span>
                   </span>
                   <span className="hidden text-right sm:block">
-                    <span className="block text-sm font-semibold tabular-nums text-vg-white">
+                    <span className="block text-sm font-semibold tabular-nums text-vg-charcoal">
                       {formatMoney(stats.total, business?.currency ?? "NGN")}
                     </span>
-                    <span className="mt-0.5 block text-xs text-vg-text-muted">
+                    <span className="mt-0.5 block text-xs text-vg-grey-500">
                       {stats.count} receipt{stats.count === 1 ? "" : "s"}
                     </span>
                   </span>
                   <ChevronRight
-                    className="h-4 w-4 shrink-0 text-vg-text-muted"
+                    className="h-4 w-4 shrink-0 text-vg-grey-500"
                     strokeWidth={2}
                     aria-hidden
                   />
@@ -279,27 +279,27 @@ export function CustomersView() {
             className="absolute inset-0 h-full w-full cursor-default"
             style={{ backgroundColor: "var(--vg-overlay)" }}
           />
-          <aside className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto border-l border-vg-border bg-vg-surface-1">
-            <div className="sticky top-0 flex items-start justify-between gap-4 border-b border-vg-border bg-vg-surface-1 px-6 py-5">
+          <aside className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto border-l border-vg-grey-200 bg-vg-off-white">
+            <div className="sticky top-0 flex items-start justify-between gap-4 border-b border-vg-grey-200 bg-vg-off-white px-6 py-5">
               <div className="flex items-center gap-4">
                 <span
-                  className="grid h-12 w-12 place-items-center rounded-full bg-vg-red-900 text-base font-semibold text-vg-white"
+                  className="grid h-12 w-12 place-items-center rounded-full bg-vg-mint text-base font-semibold text-vg-charcoal"
                   aria-hidden
                 >
                   {initials(selected.name)}
                 </span>
                 <div>
-                  <h2 className="text-lg font-semibold tracking-tight text-vg-white">
+                  <h2 className="text-lg font-semibold tracking-tight text-vg-charcoal">
                     {selected.name}
                   </h2>
-                  <p className="mt-0.5 text-xs text-vg-text-muted">Customer details</p>
+                  <p className="mt-0.5 text-xs text-vg-grey-500">Customer details</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close"
-                className="grid h-9 w-9 place-items-center rounded-full text-vg-text-muted transition-colors hover:bg-vg-surface-3 hover:text-vg-white"
+                className="grid h-9 w-9 place-items-center rounded-full text-vg-grey-500 transition-colors hover:bg-vg-grey-100 hover:text-vg-charcoal"
               >
                 <X className="h-4 w-4" strokeWidth={2} />
               </button>
@@ -309,38 +309,38 @@ export function CustomersView() {
               {/* Contact */}
               <div className="space-y-3">
                 {selected.phone && (
-                  <div className="flex items-center gap-3 text-sm text-vg-white">
-                    <Phone className="h-4 w-4 text-vg-orange-red" strokeWidth={1.8} />
+                  <div className="flex items-center gap-3 text-sm text-vg-charcoal">
+                    <Phone className="h-4 w-4 text-vg-mint" strokeWidth={1.8} />
                     {selected.phone}
                   </div>
                 )}
                 {selected.email && (
-                  <div className="flex items-center gap-3 text-sm text-vg-white">
-                    <Mail className="h-4 w-4 text-vg-orange-red" strokeWidth={1.8} />
+                  <div className="flex items-center gap-3 text-sm text-vg-charcoal">
+                    <Mail className="h-4 w-4 text-vg-mint" strokeWidth={1.8} />
                     {selected.email}
                   </div>
                 )}
                 {!selected.phone && !selected.email && (
-                  <p className="text-sm text-vg-text-muted">No contact details on file.</p>
+                  <p className="text-sm text-vg-grey-500">No contact details on file.</p>
                 )}
               </div>
 
               {/* Stats */}
               {selectedStats && (
                 <div className="mt-5 grid grid-cols-2 gap-3">
-                  <div className="rounded-card border border-vg-border bg-vg-surface-2 p-4">
-                    <div className="text-[10px] uppercase tracking-[0.18em] text-vg-text-muted">
+                  <div className="rounded-card border border-vg-grey-200 bg-vg-white p-4">
+                    <div className="text-[10px] uppercase tracking-[0.18em] text-vg-grey-500">
                       Receipts
                     </div>
-                    <div className="mt-2 text-xl font-semibold text-vg-white">
+                    <div className="mt-2 text-xl font-semibold text-vg-charcoal">
                       {selectedStats.count}
                     </div>
                   </div>
-                  <div className="rounded-card border border-vg-border bg-vg-surface-2 p-4">
-                    <div className="text-[10px] uppercase tracking-[0.18em] text-vg-text-muted">
+                  <div className="rounded-card border border-vg-grey-200 bg-vg-white p-4">
+                    <div className="text-[10px] uppercase tracking-[0.18em] text-vg-grey-500">
                       Lifetime
                     </div>
-                    <div className="mt-2 truncate text-xl font-semibold text-vg-white">
+                    <div className="mt-2 truncate text-xl font-semibold text-vg-charcoal">
                       {formatMoney(selectedStats.total, business?.currency ?? "NGN")}
                     </div>
                   </div>
@@ -348,12 +348,12 @@ export function CustomersView() {
               )}
 
               {/* Their receipts */}
-              <h3 className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-vg-text-muted">
+              <h3 className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-vg-grey-500">
                 Receipts
               </h3>
               <div className="mt-3 space-y-2">
                 {selectedReceipts.length === 0 ? (
-                  <p className="text-sm text-vg-text-muted">No receipts yet.</p>
+                  <p className="text-sm text-vg-grey-500">No receipts yet.</p>
                 ) : (
                   selectedReceipts.map((receipt) => (
                     <button
@@ -362,19 +362,19 @@ export function CustomersView() {
                       onClick={() => {
                         router.push(`/receipts/${receipt.receipt_number}`);
                       }}
-                      className="flex w-full items-center justify-between gap-3 rounded-control border border-vg-border bg-vg-surface-2 px-4 py-3 text-left transition-colors hover:border-vg-red-900 hover:bg-vg-row-hover"
+                      className="flex w-full items-center justify-between gap-3 rounded-control border border-vg-grey-200 bg-vg-white px-4 py-3 text-left transition-colors hover:border-vg-mint hover:bg-vg-row-hover"
                     >
                       <span className="min-w-0">
-                        <span className="block text-sm font-medium tabular-nums text-vg-white">
+                        <span className="block text-sm font-medium tabular-nums text-vg-charcoal">
                           {receipt.receipt_number}
                         </span>
-                        <span className="mt-0.5 block text-xs text-vg-text-muted">
+                        <span className="mt-0.5 block text-xs text-vg-grey-500">
                           {formatDate(receipt.issue_date)}
                         </span>
                       </span>
                       <span className="flex shrink-0 items-center gap-3">
                         <span
-                          className={`text-sm font-semibold tabular-nums text-vg-white ${
+                          className={`text-sm font-semibold tabular-nums text-vg-charcoal ${
                             receipt.status === "void" ? "line-through" : ""
                           }`}
                         >
@@ -394,7 +394,7 @@ export function CustomersView() {
               </div>
             </div>
 
-            <div className="sticky bottom-0 border-t border-vg-border bg-vg-surface-1 px-6 py-4">
+            <div className="sticky bottom-0 border-t border-vg-grey-200 bg-vg-off-white px-6 py-4">
               <ButtonLink
                 href={`/receipts/new?customer=${selected.id}`}
                 className="w-full"

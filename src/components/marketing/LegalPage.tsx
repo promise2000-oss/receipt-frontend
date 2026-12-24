@@ -34,7 +34,7 @@ export function LegalPage({
   return (
     <>
       <PageIntro eyebrow="Legal" title={title} description={intro} />
-      <section className="border-b border-vg-border">
+      <section className="border-b border-vg-grey-200">
         <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
           <script
             type="application/ld+json"
@@ -58,11 +58,11 @@ export function LegalSection({
     <section aria-labelledby={heading.replace(/\W+/g, "-").toLowerCase()}>
       <h2
         id={heading.replace(/\W+/g, "-").toLowerCase()}
-        className="text-xl font-semibold tracking-tight text-vg-white"
+        className="text-xl font-semibold tracking-tight text-vg-charcoal"
       >
         {heading}
       </h2>
-      <div className="mt-3 space-y-3 leading-relaxed text-vg-text-muted">
+      <div className="mt-3 space-y-3 leading-relaxed text-vg-grey-500">
         {children}
       </div>
     </section>

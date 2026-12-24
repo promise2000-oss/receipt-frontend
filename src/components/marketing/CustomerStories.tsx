@@ -31,7 +31,7 @@ import { initials as monogramOf } from "@/lib/brand";
 function TestimonialCard({ entry }: { entry: Testimonial }) {
   return (
     <li className="h-full">
-      <figure className="flex h-full flex-col rounded-card border border-vg-border bg-vg-surface-2 p-6 transition-colors hover:border-vg-surface-3 hover:bg-vg-row-hover">
+      <figure className="flex h-full flex-col rounded-card border border-vg-grey-200 bg-vg-white p-6 transition-colors hover:border-vg-grey-300 hover:bg-vg-row-hover">
         <Quote
           className="h-5 w-5 shrink-0 text-vg-accent-text"
           strokeWidth={2}
@@ -40,33 +40,33 @@ function TestimonialCard({ entry }: { entry: Testimonial }) {
 
         {/* `hyphens: auto` plus a break-all fallback: a long word in a quote
             (a URL, a product name) must not widen the card at 320px. */}
-        <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-vg-white [overflow-wrap:anywhere]">
+        <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-vg-charcoal [overflow-wrap:anywhere]">
           {entry.quote}
         </blockquote>
 
-        <figcaption className="mt-5 flex items-center gap-3 border-t border-vg-border pt-4">
+        <figcaption className="mt-5 flex items-center gap-3 border-t border-vg-grey-200 pt-4">
           {entry.avatar_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={entry.avatar_url}
               alt=""
               aria-hidden
-              className="h-10 w-10 shrink-0 rounded-full border border-vg-border object-cover"
+              className="h-10 w-10 shrink-0 rounded-full border border-vg-grey-200 object-cover"
             />
           ) : (
             <span
               aria-hidden
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-vg-border bg-vg-surface-1 text-xs font-semibold text-vg-white"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-vg-grey-200 bg-vg-off-white text-xs font-semibold text-vg-charcoal"
             >
               {monogramOf(entry.name)}
             </span>
           )}
 
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-medium text-vg-white">
+            <span className="block truncate text-sm font-medium text-vg-charcoal">
               {entry.name}
             </span>
-            <span className="mt-0.5 block truncate text-[13px] text-vg-text-muted">
+            <span className="mt-0.5 block truncate text-[13px] text-vg-grey-500">
               {[entry.role, entry.business].filter(Boolean).join(" · ")}
             </span>
           </span>
@@ -97,11 +97,11 @@ function TestimonialCard({ entry }: { entry: Testimonial }) {
  */
 function NoFeedbackYet() {
   return (
-    <div className="rounded-card border border-dashed border-vg-border bg-vg-surface-1 p-6 sm:p-8">
-      <h3 className="text-base font-semibold text-vg-white">
+    <div className="rounded-card border border-dashed border-vg-grey-200 bg-vg-off-white p-6 sm:p-8">
+      <h3 className="text-base font-semibold text-vg-charcoal">
         No customer feedback published yet
       </h3>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-vg-text-muted">
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-vg-grey-500">
         We publish what customers actually say about VisionaryGene, in their
         own words, and we will not write it for them. There is no feedback to
         show yet, so this section stays empty rather than carrying a quote
@@ -115,7 +115,7 @@ export function CustomerStories() {
   return (
     <section
       aria-labelledby="stories-heading"
-      className="border-b border-vg-border bg-vg-surface-1"
+      className="border-b border-vg-grey-200 bg-vg-off-white"
     >
       <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
         <div className="max-w-3xl">
@@ -124,11 +124,11 @@ export function CustomerStories() {
           </p>
           <h2
             id="stories-heading"
-            className="mt-5 text-3xl font-semibold tracking-tight text-vg-white sm:text-4xl"
+            className="mt-5 text-3xl font-semibold tracking-tight text-vg-charcoal sm:text-4xl"
           >
             What the product is for, and what customers say
           </h2>
-          <p className="mt-4 text-lg leading-relaxed text-vg-text-muted">
+          <p className="mt-4 text-lg leading-relaxed text-vg-grey-500">
             The first four describe VisionaryGene itself and link to the page
             that backs each one. The last is reserved for what a customer has
             told us — shown only when they have said it.
@@ -140,12 +140,12 @@ export function CustomerStories() {
             <li key={story.title}>
               <Link
                 href={story.href}
-                className="flex h-full flex-col rounded-card border border-vg-border bg-vg-surface-2 p-6 transition-colors hover:border-vg-surface-3 hover:bg-vg-row-hover"
+                className="flex h-full flex-col rounded-card border border-vg-grey-200 bg-vg-white p-6 transition-colors hover:border-vg-grey-300 hover:bg-vg-row-hover"
               >
-                <h3 className="text-lg font-semibold text-vg-white">
+                <h3 className="text-lg font-semibold text-vg-charcoal">
                   {story.title}
                 </h3>
-                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-vg-text-muted">
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-vg-grey-500">
                   {story.body}
                 </p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-vg-accent-text">

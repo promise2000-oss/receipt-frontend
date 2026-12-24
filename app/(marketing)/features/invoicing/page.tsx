@@ -53,11 +53,11 @@ export default function InvoicesPage() {
         </div>
       </PageIntro>
 
-      <section aria-labelledby="lifecycle-heading" className="border-b border-vg-border">
+      <section aria-labelledby="lifecycle-heading" className="border-b border-vg-grey-200">
         <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
           <h2
             id="lifecycle-heading"
-            className="text-2xl font-semibold tracking-tight text-vg-white sm:text-3xl"
+            className="text-2xl font-semibold tracking-tight text-vg-charcoal sm:text-3xl"
           >
             What an invoice can be
           </h2>
@@ -65,12 +65,12 @@ export default function InvoicesPage() {
             {LIFECYCLE.map((state) => (
               <div
                 key={state.status}
-                className="rounded-card border border-vg-border bg-vg-surface-2 p-6"
+                className="rounded-card border border-vg-grey-200 bg-vg-white p-6"
               >
-                <dt className="text-lg font-semibold text-vg-white">
+                <dt className="text-lg font-semibold text-vg-charcoal">
                   {state.status}
                 </dt>
-                <dd className="mt-2 text-sm leading-relaxed text-vg-text-muted">
+                <dd className="mt-2 text-sm leading-relaxed text-vg-grey-500">
                   {state.body}
                 </dd>
               </div>
@@ -81,16 +81,16 @@ export default function InvoicesPage() {
 
       <section
         aria-labelledby="payments-heading"
-        className="border-b border-vg-border bg-vg-surface-1"
+        className="border-b border-vg-grey-200 bg-vg-off-white"
       >
         <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
           <h2
             id="payments-heading"
-            className="text-2xl font-semibold tracking-tight text-vg-white sm:text-3xl"
+            className="text-2xl font-semibold tracking-tight text-vg-charcoal sm:text-3xl"
           >
             Part-payments work the way you would expect
           </h2>
-          <p className="mt-4 leading-relaxed text-vg-text-muted">
+          <p className="mt-4 leading-relaxed text-vg-grey-500">
             Record a deposit, then the balance later. Each payment is stored
             with its amount, date, method and reference, and the outstanding
             balance is always the invoice total minus what has actually been
@@ -109,7 +109,7 @@ export default function InvoicesPage() {
                   strokeWidth={2.2}
                   aria-hidden
                 />
-                <span className="text-[15px] leading-relaxed text-vg-text-muted">
+                <span className="text-[15px] leading-relaxed text-vg-grey-500">
                   {item}
                 </span>
               </li>

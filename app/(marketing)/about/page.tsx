@@ -38,15 +38,15 @@ export default function AboutPage() {
         description="VisionaryGene is a receipt and invoicing platform for small businesses — the kind that issue a receipt for every sale and invoice the ones they have to chase."
       />
 
-      <section aria-labelledby="what-heading" className="border-b border-vg-border">
+      <section aria-labelledby="what-heading" className="border-b border-vg-grey-200">
         <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
           <h2
             id="what-heading"
-            className="text-2xl font-semibold tracking-tight text-vg-white sm:text-3xl"
+            className="text-2xl font-semibold tracking-tight text-vg-charcoal sm:text-3xl"
           >
             What we are trying to do
           </h2>
-          <div className="mt-6 space-y-4 leading-relaxed text-vg-text-muted">
+          <div className="mt-6 space-y-4 leading-relaxed text-vg-grey-500">
             <p>
               Most receipt tools do one thing: take some line items, add them
               up, and print them on a plain page. That is genuinely useful, and
@@ -74,12 +74,12 @@ export default function AboutPage() {
 
       <section
         aria-labelledby="principles-heading"
-        className="border-b border-vg-border bg-vg-surface-1"
+        className="border-b border-vg-grey-200 bg-vg-off-white"
       >
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
           <h2
             id="principles-heading"
-            className="text-2xl font-semibold tracking-tight text-vg-white sm:text-3xl"
+            className="text-2xl font-semibold tracking-tight text-vg-charcoal sm:text-3xl"
           >
             How we build it
           </h2>
@@ -87,12 +87,12 @@ export default function AboutPage() {
             {PRINCIPLES.map((principle) => (
               <li
                 key={principle.title}
-                className="rounded-card border border-vg-border bg-vg-surface-2 p-6"
+                className="rounded-card border border-vg-grey-200 bg-vg-white p-6"
               >
-                <h3 className="text-lg font-semibold text-vg-white">
+                <h3 className="text-lg font-semibold text-vg-charcoal">
                   {principle.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-vg-text-muted">
+                <p className="mt-2.5 text-sm leading-relaxed text-vg-grey-500">
                   {principle.body}
                 </p>
               </li>
@@ -101,15 +101,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="brand-heading" className="border-b border-vg-border">
+      <section aria-labelledby="brand-heading" className="border-b border-vg-grey-200">
         <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
           <h2
             id="brand-heading"
-            className="text-2xl font-semibold tracking-tight text-vg-white sm:text-3xl"
+            className="text-2xl font-semibold tracking-tight text-vg-charcoal sm:text-3xl"
           >
             The name
           </h2>
-          <p className="mt-4 leading-relaxed text-vg-text-muted">
+          <p className="mt-4 leading-relaxed text-vg-grey-500">
             VisionaryGene operates this platform. Every receipt and invoice it
             generates carries a faint diagonal watermark identifying it — which
             your own organization can re-word or switch off in settings, because

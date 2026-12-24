@@ -253,12 +253,12 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
               />
               <CardBody>
                 {selected ? (
-                  <div className="flex items-center justify-between gap-3 rounded-control border border-vg-red-900 bg-vg-red-900/12 px-4 py-3">
+                  <div className="flex items-center justify-between gap-3 rounded-control border border-vg-mint bg-vg-mint/12 px-4 py-3">
                     <div className="min-w-0">
-                      <p className="truncate text-[15px] font-medium text-vg-white">
+                      <p className="truncate text-[15px] font-medium text-vg-charcoal">
                         {selected.name}
                       </p>
-                      <p className="mt-0.5 truncate text-sm text-vg-text-muted">
+                      <p className="mt-0.5 truncate text-sm text-vg-grey-500">
                         {[selected.phone, selected.email].filter(Boolean).join(" · ") ||
                           "No contact details"}
                       </p>
@@ -287,7 +287,7 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
                       >
                         <div className="relative">
                           <Search
-                            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-vg-text-muted"
+                            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-vg-grey-500"
                             strokeWidth={2}
                           />
                           <TextInput
@@ -309,7 +309,7 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
                       </Field>
 
                       {pickerOpen && matches.length > 0 && (
-                        <ul className="absolute left-0 right-0 top-full z-30 mt-1 max-h-60 overflow-y-auto rounded-control border border-vg-border bg-vg-surface-1 py-1">
+                        <ul className="absolute left-0 right-0 top-full z-30 mt-1 max-h-60 overflow-y-auto rounded-control border border-vg-grey-200 bg-vg-off-white py-1">
                           {matches.map((customer) => (
                             <li key={customer.id}>
                               <button
@@ -325,12 +325,12 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
                                   setQuery("");
                                   setPickerOpen(false);
                                 }}
-                                className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-vg-surface-2"
+                                className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-vg-off-white"
                               >
-                                <span className="text-sm font-medium text-vg-white">
+                                <span className="text-sm font-medium text-vg-charcoal">
                                   {customer.name}
                                 </span>
-                                <span className="text-xs text-vg-text-muted">
+                                <span className="text-xs text-vg-grey-500">
                                   {customer.phone}
                                 </span>
                               </button>
@@ -377,12 +377,12 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
               />
               <CardBody>
                 {/* Desktop column labels */}
-                <div className="hidden gap-3 border-b border-vg-border pb-2.5 sm:grid sm:grid-cols-[1fr_84px_132px_132px_40px]">
+                <div className="hidden gap-3 border-b border-vg-grey-200 pb-2.5 sm:grid sm:grid-cols-[1fr_84px_132px_132px_40px]">
                   {["Description", "Qty", "Unit Price", "Line Total"].map(
                     (label, index) => (
                       <span
                         key={label}
-                        className={`text-[10px] font-semibold uppercase tracking-[0.16em] text-vg-text-muted ${
+                        className={`text-[10px] font-semibold uppercase tracking-[0.16em] text-vg-grey-500 ${
                           index >= 1 ? "text-right" : ""
                         }`}
                       >
@@ -407,7 +407,7 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
                     return (
                       <div
                         key={row.key}
-                        className="grid gap-3 rounded-control border border-vg-border bg-vg-surface-1 p-3 sm:border-0 sm:bg-transparent sm:p-0 sm:grid-cols-[1fr_84px_132px_132px_40px] sm:items-center"
+                        className="grid gap-3 rounded-control border border-vg-grey-200 bg-vg-off-white p-3 sm:border-0 sm:bg-transparent sm:p-0 sm:grid-cols-[1fr_84px_132px_132px_40px] sm:items-center"
                       >
                         {/* Description (+ mobile remove) */}
                         <div className="relative">
@@ -424,7 +424,7 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
                             type="button"
                             onClick={() => removeRow(row.key)}
                             aria-label="Remove item"
-                            className="absolute right-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full text-vg-text-muted transition-colors hover:bg-vg-surface-3 hover:text-vg-white sm:hidden"
+                            className="absolute right-0 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full text-vg-grey-500 transition-colors hover:bg-vg-grey-100 hover:text-vg-charcoal sm:hidden"
                           >
                             <Trash2 className="h-4 w-4" strokeWidth={1.8} />
                           </button>
@@ -445,7 +445,7 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
                             className="text-center sm:text-right"
                           />
                           <div className="relative">
-                            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-vg-text-muted">
+                            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-vg-grey-500">
                               {currency === "NGN" ? "₦" : currency}
                             </span>
                             <TextInput
@@ -465,7 +465,7 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
 
                         {/* Line total */}
                         <div className="flex items-center justify-between gap-2 sm:justify-end">
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-vg-text-muted sm:hidden">
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-vg-grey-500 sm:hidden">
                             Line total
                           </span>
                           <span className="text-sm font-semibold tabular-nums text-vg-accent-text">
@@ -479,7 +479,7 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
                             type="button"
                             onClick={() => removeRow(row.key)}
                             aria-label="Remove item"
-                            className="grid h-11 w-11 place-items-center rounded-full text-vg-text-muted transition-colors hover:bg-vg-surface-3 hover:text-vg-white"
+                            className="grid h-11 w-11 place-items-center rounded-full text-vg-grey-500 transition-colors hover:bg-vg-grey-100 hover:text-vg-charcoal"
                           >
                             <Trash2 className="h-4 w-4" strokeWidth={1.8} />
                           </button>
@@ -506,7 +506,7 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
               <CardBody>
                 <Field label="Discount" hint="Amount off the subtotal">
                   <div className="relative">
-                    <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-vg-text-muted">
+                    <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-vg-grey-500">
                       {currency === "NGN" ? "₦" : currency}
                     </span>
                     <TextInput
@@ -532,7 +532,7 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
               />
               <CardBody className="space-y-5">
                 <div>
-                  <p className="mb-2.5 text-[13px] font-medium text-vg-white">
+                  <p className="mb-2.5 text-[13px] font-medium text-vg-charcoal">
                     Payment method
                   </p>
                   <SegmentedControl
@@ -543,7 +543,7 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
                   />
                 </div>
                 <div>
-                  <p className="mb-2.5 text-[13px] font-medium text-vg-white">
+                  <p className="mb-2.5 text-[13px] font-medium text-vg-charcoal">
                     Payment status
                   </p>
                   <SegmentedControl
@@ -580,15 +580,15 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
                 <CardHeader title="Summary" />
                 <CardBody>
                   <dl className="space-y-2.5 text-sm">
-                    <div className="flex justify-between text-vg-text-muted">
+                    <div className="flex justify-between text-vg-grey-500">
                       <dt>Subtotal</dt>
-                      <dd className="tabular-nums text-vg-white">
+                      <dd className="tabular-nums text-vg-charcoal">
                         {formatMoney(totals.subtotal, currency)}
                       </dd>
                     </div>
-                    <div className="flex justify-between text-vg-text-muted">
+                    <div className="flex justify-between text-vg-grey-500">
                       <dt>Discount</dt>
-                      <dd className="tabular-nums text-vg-white">
+                      <dd className="tabular-nums text-vg-charcoal">
                         {totals.discount > 0 ? "− " : ""}
                         {formatMoney(totals.discount, currency)}
                       </dd>
@@ -598,15 +598,15 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
                   <div className="mt-4 h-px w-full bg-vg-border" />
 
                   <div className="mt-4 flex items-end justify-between gap-3">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-vg-white">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-vg-charcoal">
                       Total
                     </span>
-                    <span className="text-[32px] font-semibold leading-none tabular-nums text-vg-white">
+                    <span className="text-[32px] font-semibold leading-none tabular-nums text-vg-charcoal">
                       {formatMoney(totals.total, currency)}
                     </span>
                   </div>
 
-                  <p className="mt-3 text-xs leading-relaxed text-vg-text-muted">
+                  <p className="mt-3 text-xs leading-relaxed text-vg-grey-500">
                     {parsedItems.length} item{parsedItems.length === 1 ? "" : "s"}
                     {customerName ? ` · ${customerName}` : " · No customer yet"}
                   </p>
@@ -631,7 +631,7 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
                         : "Issue Receipt"}
                   </Button>
 
-                  <p className="mt-3 text-center text-[11px] text-vg-text-muted">
+                  <p className="mt-3 text-center text-[11px] text-vg-grey-500">
                     Issuing assigns a unique receipt number.
                   </p>
                 </CardBody>
@@ -642,7 +642,7 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
 
         {/* ---- Mobile sticky action bar ---- */}
         <div
-          className="fixed inset-x-0 z-30 flex items-center justify-between gap-4 border-t border-vg-border bg-vg-surface-1/95 px-4 backdrop-blur lg:hidden"
+          className="fixed inset-x-0 z-30 flex items-center justify-between gap-4 border-t border-vg-grey-200 bg-vg-off-white/95 px-4 backdrop-blur lg:hidden"
           style={{
             bottom: "calc(4rem + env(safe-area-inset-bottom))",
             paddingTop: "0.75rem",
@@ -650,10 +650,10 @@ export function ReceiptForm({ duplicateOf, prefillCustomerId }: ReceiptFormProps
           }}
         >
           <div className="min-w-0">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-vg-text-muted">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-vg-grey-500">
               Total
             </div>
-            <div className="mt-0.5 truncate text-xl font-semibold tabular-nums text-vg-white">
+            <div className="mt-0.5 truncate text-xl font-semibold tabular-nums text-vg-charcoal">
               {formatMoney(totals.total, currency)}
             </div>
           </div>

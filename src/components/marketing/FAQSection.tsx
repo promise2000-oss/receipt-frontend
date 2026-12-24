@@ -56,11 +56,11 @@ export function FAQSection() {
   };
 
   return (
-    <section aria-labelledby="faq-heading" className="border-b border-vg-border">
+    <section aria-labelledby="faq-heading" className="border-b border-vg-grey-200">
       <div className="mx-auto w-full max-w-3xl px-4 py-20 sm:px-6 sm:py-24">
         <h2
           id="faq-heading"
-          className="text-3xl font-semibold tracking-tight text-vg-white sm:text-4xl"
+          className="text-3xl font-semibold tracking-tight text-vg-charcoal sm:text-4xl"
         >
           Common questions
         </h2>
@@ -74,18 +74,18 @@ export function FAQSection() {
           {FAQS.map((faq) => (
             <details
               key={faq.question}
-              className="group rounded-card border border-vg-border bg-vg-surface-2"
+              className="group rounded-card border border-vg-grey-200 bg-vg-white"
             >
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[15px] font-medium text-vg-white">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[15px] font-medium text-vg-charcoal">
                 {faq.question}
                 <span
                   aria-hidden
-                  className="shrink-0 text-vg-text-muted transition-transform group-open:rotate-45"
+                  className="shrink-0 text-vg-grey-500 transition-transform group-open:rotate-45"
                 >
                   +
                 </span>
               </summary>
-              <p className="px-5 pb-5 text-sm leading-relaxed text-vg-text-muted">
+              <p className="px-5 pb-5 text-sm leading-relaxed text-vg-grey-500">
                 {faq.answer}
               </p>
             </details>

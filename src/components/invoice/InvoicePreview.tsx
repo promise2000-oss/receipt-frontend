@@ -247,7 +247,7 @@ export function InvoicePreview({ id }: { id: string }) {
       <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/invoices"
-          className="inline-flex items-center gap-2 text-sm text-vg-text-muted transition-colors hover:text-vg-accent-text"
+          className="inline-flex items-center gap-2 text-sm text-vg-grey-500 transition-colors hover:text-vg-accent-text"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden />
           All invoices
@@ -277,7 +277,7 @@ export function InvoicePreview({ id }: { id: string }) {
 
       <div className="no-print mb-5">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight text-vg-white">
+          <h1 className="text-2xl font-semibold tracking-tight text-vg-charcoal">
             Invoice {invoice.invoice_number}
           </h1>
           <StatusBadge
@@ -285,7 +285,7 @@ export function InvoicePreview({ id }: { id: string }) {
             label={INVOICE_STATUS_LABELS[invoice.status]}
           />
         </div>
-        <p className="mt-1.5 text-sm text-vg-text-muted">
+        <p className="mt-1.5 text-sm text-vg-grey-500">
           Issued {formatDateTime(invoice.issue_date)} · {invoice.customer_name}
           {invoice.due_date ? ` · due ${formatDate(invoice.due_date)}` : ""}
         </p>
@@ -298,13 +298,13 @@ export function InvoicePreview({ id }: { id: string }) {
 
       {/* ---- Draft notice: an issued invoice is frozen ---- */}
       {isDraft && (
-        <div className="no-print mb-5 flex items-start gap-3 rounded-card border border-vg-border bg-vg-surface-2 px-5 py-4">
+        <div className="no-print mb-5 flex items-start gap-3 rounded-card border border-vg-grey-200 bg-vg-white px-5 py-4">
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-vg-warning" strokeWidth={2} aria-hidden />
           <div>
-            <p className="text-sm font-semibold text-vg-white">
+            <p className="text-sm font-semibold text-vg-charcoal">
               This invoice is still a draft
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-vg-text-muted">
+            <p className="mt-1 text-sm leading-relaxed text-vg-grey-500">
               Issue it to lock the figures and start recording payments. Once issued
               it can no longer be edited — corrections are made by cancelling and
               issuing a new invoice.
@@ -314,12 +314,12 @@ export function InvoicePreview({ id }: { id: string }) {
       )}
 
       {isCancelled && (
-        <div className="no-print mb-5 flex items-start gap-3 rounded-card border border-vg-red-900 bg-vg-red-900/12 px-5 py-4">
-          <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-vg-white" strokeWidth={2} aria-hidden />
+        <div className="no-print mb-5 flex items-start gap-3 rounded-card border border-vg-mint bg-vg-mint/12 px-5 py-4">
+          <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-vg-charcoal" strokeWidth={2} aria-hidden />
           <div>
-            <p className="text-sm font-semibold text-vg-white">This invoice was cancelled</p>
+            <p className="text-sm font-semibold text-vg-charcoal">This invoice was cancelled</p>
             {invoice.cancel_reason && (
-              <p className="mt-1 text-sm leading-relaxed text-vg-text-muted">
+              <p className="mt-1 text-sm leading-relaxed text-vg-grey-500">
                 “{invoice.cancel_reason}”
               </p>
             )}
@@ -331,8 +331,8 @@ export function InvoicePreview({ id }: { id: string }) {
         <div className="no-print mb-5 flex items-start gap-3 rounded-card border border-vg-error bg-vg-error/12 px-5 py-4">
           <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0 text-vg-error" strokeWidth={2} aria-hidden />
           <div>
-            <p className="text-sm font-semibold text-vg-white">This invoice is overdue</p>
-            <p className="mt-1 text-sm leading-relaxed text-vg-text-muted">
+            <p className="text-sm font-semibold text-vg-charcoal">This invoice is overdue</p>
+            <p className="mt-1 text-sm leading-relaxed text-vg-grey-500">
               {formatMoney(invoice.balance_due, currency)} was due on{" "}
               {invoice.due_date ? formatDate(invoice.due_date) : "the due date"}.
             </p>
@@ -343,7 +343,7 @@ export function InvoicePreview({ id }: { id: string }) {
       {/* ---- Money summary ---- */}
       <div className="no-print mb-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {[
-          { label: "Invoice total", value: invoice.total, tone: "text-vg-white" },
+          { label: "Invoice total", value: invoice.total, tone: "text-vg-charcoal" },
           { label: "Amount paid", value: invoice.amount_paid, tone: "text-vg-success" },
           {
             label: "Balance due",
@@ -353,7 +353,7 @@ export function InvoicePreview({ id }: { id: string }) {
         ].map((stat) => (
           <Card key={stat.label}>
             <CardBody>
-              <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-vg-text-muted">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-vg-grey-500">
                 {stat.label}
               </div>
               <div className={`mt-1.5 text-lg font-semibold tabular-nums ${stat.tone}`}>
@@ -374,23 +374,23 @@ export function InvoicePreview({ id }: { id: string }) {
           scroll container never engaged.
         */}
         <div className="mx-auto w-full min-w-0 max-w-3xl">
-          <article className="rounded-card border border-vg-border bg-vg-surface-2 p-5 sm:p-8">
-            <header className="flex flex-wrap items-start justify-between gap-4 border-b border-vg-border pb-5">
+          <article className="rounded-card border border-vg-grey-200 bg-vg-white p-5 sm:p-8">
+            <header className="flex flex-wrap items-start justify-between gap-4 border-b border-vg-grey-200 pb-5">
               <div className="min-w-0">
-                <div className="text-lg font-semibold text-vg-white">
+                <div className="text-lg font-semibold text-vg-charcoal">
                   {business.name}
                 </div>
-                <div className="mt-1 text-sm text-vg-text-muted">
+                <div className="mt-1 text-sm text-vg-grey-500">
                   {[business.address, business.phone, business.email]
                     .filter(Boolean)
                     .join(" · ") || "No contact details"}
                 </div>
               </div>
               <div className="text-right">
-                <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-vg-text-muted">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-vg-grey-500">
                   Invoice
                 </div>
-                <div className="mt-1 text-lg tracking-[0.08em] text-vg-white">
+                <div className="mt-1 text-lg tracking-[0.08em] text-vg-charcoal">
                   {invoice.invoice_number}
                 </div>
               </div>
@@ -398,37 +398,37 @@ export function InvoicePreview({ id }: { id: string }) {
 
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               <div>
-                <div className="text-[10px] font-medium uppercase tracking-[0.22em] text-vg-text-muted">
+                <div className="text-[10px] font-medium uppercase tracking-[0.22em] text-vg-grey-500">
                   Billed To
                 </div>
-                <div className="mt-2 text-[15px] font-medium text-vg-white">
+                <div className="mt-2 text-[15px] font-medium text-vg-charcoal">
                   {invoice.customer_name}
                 </div>
                 {invoice.customer_phone && (
-                  <div className="mt-1 text-sm text-vg-text-muted">
+                  <div className="mt-1 text-sm text-vg-grey-500">
                     {invoice.customer_phone}
                   </div>
                 )}
                 {invoice.customer_email && (
-                  <div className="text-sm text-vg-text-muted">
+                  <div className="text-sm text-vg-grey-500">
                     {invoice.customer_email}
                   </div>
                 )}
               </div>
               <div className="sm:text-right">
-                <div className="text-[10px] font-medium uppercase tracking-[0.22em] text-vg-text-muted">
+                <div className="text-[10px] font-medium uppercase tracking-[0.22em] text-vg-grey-500">
                   Details
                 </div>
-                <div className="mt-2 text-sm text-vg-text-muted">
+                <div className="mt-2 text-sm text-vg-grey-500">
                   Issued {formatDate(invoice.issue_date)}
                 </div>
                 {invoice.due_date && (
-                  <div className="text-sm text-vg-text-muted">
+                  <div className="text-sm text-vg-grey-500">
                     Due {formatDate(invoice.due_date)}
                   </div>
                 )}
                 {invoice.po_reference && (
-                  <div className="text-sm text-vg-text-muted">
+                  <div className="text-sm text-vg-grey-500">
                     PO {invoice.po_reference}
                   </div>
                 )}
@@ -441,14 +441,14 @@ export function InvoicePreview({ id }: { id: string }) {
               columns need more room than a 320px screen has, and crushing
               them is worse than a contained scroll.
             */}
-            <div className="mt-6 overflow-x-auto rounded-[10px] border border-vg-border">
+            <div className="mt-6 overflow-x-auto rounded-[10px] border border-vg-grey-200">
               <table className="w-full min-w-[440px] border-collapse text-sm">
-                <thead className="bg-vg-surface-1">
+                <thead className="bg-vg-off-white">
                   <tr>
                     {["Description", "Qty", "Unit Price", "Total"].map((heading, index) => (
                       <th
                         key={heading}
-                        className={`px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-vg-text-muted ${
+                        className={`px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-vg-grey-500 ${
                           index === 0 ? "text-left" : "text-right"
                         }`}
                       >
@@ -459,15 +459,15 @@ export function InvoicePreview({ id }: { id: string }) {
                 </thead>
                 <tbody>
                   {invoice.items.map((item) => (
-                    <tr key={item.id} className="border-t border-vg-border">
-                      <td className="px-4 py-3 text-vg-white">{item.description}</td>
-                      <td className="px-4 py-3 text-right tabular-nums text-vg-text-muted">
+                    <tr key={item.id} className="border-t border-vg-grey-200">
+                      <td className="px-4 py-3 text-vg-charcoal">{item.description}</td>
+                      <td className="px-4 py-3 text-right tabular-nums text-vg-grey-500">
                         {formatQuantity(item.quantity)}
                       </td>
-                      <td className="px-4 py-3 text-right tabular-nums text-vg-text-muted">
+                      <td className="px-4 py-3 text-right tabular-nums text-vg-grey-500">
                         {formatMoney(item.unit_price, currency)}
                       </td>
-                      <td className="px-4 py-3 text-right font-medium tabular-nums text-vg-white">
+                      <td className="px-4 py-3 text-right font-medium tabular-nums text-vg-charcoal">
                         {formatMoney(item.line_total, currency)}
                       </td>
                     </tr>
@@ -478,33 +478,33 @@ export function InvoicePreview({ id }: { id: string }) {
 
             <div className="mt-5 flex justify-end">
               <dl className="w-full max-w-xs space-y-2 text-sm">
-                <div className="flex justify-between text-vg-text-muted">
+                <div className="flex justify-between text-vg-grey-500">
                   <dt>Subtotal</dt>
-                  <dd className="tabular-nums text-vg-white">
+                  <dd className="tabular-nums text-vg-charcoal">
                     {formatMoney(invoice.subtotal, currency)}
                   </dd>
                 </div>
                 {invoice.discount > 0 && (
-                  <div className="flex justify-between text-vg-text-muted">
+                  <div className="flex justify-between text-vg-grey-500">
                     <dt>Discount</dt>
-                    <dd className="tabular-nums text-vg-white">
+                    <dd className="tabular-nums text-vg-charcoal">
                       − {formatMoney(invoice.discount, currency)}
                     </dd>
                   </div>
                 )}
                 {invoice.tax > 0 && (
-                  <div className="flex justify-between text-vg-text-muted">
+                  <div className="flex justify-between text-vg-grey-500">
                     <dt>Tax ({invoice.tax_rate}%)</dt>
-                    <dd className="tabular-nums text-vg-white">
+                    <dd className="tabular-nums text-vg-charcoal">
                       {formatMoney(invoice.tax, currency)}
                     </dd>
                   </div>
                 )}
-                <div className="flex items-center justify-between border-t border-vg-border pt-2.5">
-                  <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-vg-white">
+                <div className="flex items-center justify-between border-t border-vg-grey-200 pt-2.5">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-vg-charcoal">
                     Total
                   </dt>
-                  <dd className="text-2xl font-semibold tabular-nums text-vg-white">
+                  <dd className="text-2xl font-semibold tabular-nums text-vg-charcoal">
                     {formatMoney(invoice.total, currency)}
                   </dd>
                 </div>
@@ -512,24 +512,24 @@ export function InvoicePreview({ id }: { id: string }) {
             </div>
 
             {invoice.terms && (
-              <div className="mt-5 rounded-[10px] border border-vg-border bg-vg-surface-1 px-4 py-3">
-                <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-vg-text-muted">
+              <div className="mt-5 rounded-[10px] border border-vg-grey-200 bg-vg-off-white px-4 py-3">
+                <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-vg-grey-500">
                   Terms
                 </div>
-                <p className="mt-1 text-sm text-vg-text-muted">{invoice.terms}</p>
+                <p className="mt-1 text-sm text-vg-grey-500">{invoice.terms}</p>
               </div>
             )}
 
             {invoice.notes && (
-              <div className="mt-3 rounded-[10px] border border-vg-border bg-vg-surface-1 px-4 py-3">
-                <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-vg-text-muted">
+              <div className="mt-3 rounded-[10px] border border-vg-grey-200 bg-vg-off-white px-4 py-3">
+                <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-vg-grey-500">
                   Notes
                 </div>
-                <p className="mt-1 text-sm text-vg-text-muted">{invoice.notes}</p>
+                <p className="mt-1 text-sm text-vg-grey-500">{invoice.notes}</p>
               </div>
             )}
 
-            <p className="mt-6 border-t border-vg-border pt-4 text-center text-[10px] uppercase tracking-[0.22em] text-vg-text-muted">
+            <p className="mt-6 border-t border-vg-grey-200 pt-4 text-center text-[10px] uppercase tracking-[0.22em] text-vg-grey-500">
               {formatDate(invoice.issue_date)} · Powered by VisionaryGene
             </p>
           </article>
@@ -558,7 +558,7 @@ export function InvoicePreview({ id }: { id: string }) {
             />
             <CardBody>
               {invoice.payments.length === 0 ? (
-                <p className="text-sm text-vg-text-muted">
+                <p className="text-sm text-vg-grey-500">
                   {isDraft
                     ? "Issue this invoice first, then payments can be recorded against it."
                     : "No payments recorded against this invoice yet."}
@@ -568,19 +568,19 @@ export function InvoicePreview({ id }: { id: string }) {
                   {invoice.payments.map((payment) => (
                     <li
                       key={payment.id}
-                      className="rounded-control border border-vg-border bg-vg-surface-1 px-3.5 py-3"
+                      className="rounded-control border border-vg-grey-200 bg-vg-off-white px-3.5 py-3"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <div className="text-sm font-medium text-vg-white">
+                          <div className="text-sm font-medium text-vg-charcoal">
                             {formatMoney(payment.amount, currency)}
                           </div>
-                          <div className="mt-0.5 text-xs text-vg-text-muted">
+                          <div className="mt-0.5 text-xs text-vg-grey-500">
                             {formatDate(payment.paid_at)} ·{" "}
                             {PAYMENT_METHOD_LABELS[payment.method]}
                           </div>
                           {payment.reference && (
-                            <div className="mt-0.5 text-xs text-vg-text-muted">
+                            <div className="mt-0.5 text-xs text-vg-grey-500">
                               Ref {payment.reference}
                             </div>
                           )}
@@ -630,7 +630,7 @@ export function InvoicePreview({ id }: { id: string }) {
             label={`Amount (balance due ${formatMoney(invoice.balance_due, currency)})`}
           >
             <div className="relative">
-              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-vg-text-muted">
+              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-vg-grey-500">
                 {currency === "NGN" ? "₦" : currency}
               </span>
               <TextInput
@@ -650,7 +650,7 @@ export function InvoicePreview({ id }: { id: string }) {
             </div>
           </Field>
 
-          <p id="payment-balance" className="text-xs text-vg-text-muted">
+          <p id="payment-balance" className="text-xs text-vg-grey-500">
             {formatMoney(invoice.amount_paid, currency)} of{" "}
             {formatMoney(invoice.total, currency)} received ·{" "}
             {formatMoney(invoice.balance_due, currency)} outstanding.
@@ -667,7 +667,7 @@ export function InvoicePreview({ id }: { id: string }) {
           )}
 
           <div>
-            <p className="mb-2.5 text-[13px] font-medium text-vg-white">Payment method</p>
+            <p className="mb-2.5 text-[13px] font-medium text-vg-charcoal">Payment method</p>
             <SegmentedControl
               options={METHOD_OPTIONS}
               value={method}
@@ -710,7 +710,7 @@ export function InvoicePreview({ id }: { id: string }) {
         }}
       >
         <label className="block">
-          <span className="mb-1.5 block text-[13px] font-medium text-vg-white">
+          <span className="mb-1.5 block text-[13px] font-medium text-vg-charcoal">
             Reason (required)
           </span>
           <TextArea

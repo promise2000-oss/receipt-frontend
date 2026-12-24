@@ -18,7 +18,7 @@ export function MarketingHeader({
   activePath: string;
 }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-vg-border bg-vg-black/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-vg-grey-200 bg-vg-black/85 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:gap-6 sm:px-6">
         {/*
           `min-w-0` with no `shrink-0` is the structural guarantee that this
@@ -47,8 +47,8 @@ export function MarketingHeader({
                     aria-current={active ? "page" : undefined}
                     className={
                       active
-                        ? "inline-flex h-11 items-center rounded-control px-3 text-sm font-medium text-vg-white"
-                        : "inline-flex h-11 items-center rounded-control px-3 text-sm font-medium text-vg-text-muted transition-colors hover:text-vg-white"
+                        ? "inline-flex h-11 items-center rounded-control px-3 text-sm font-medium text-vg-charcoal"
+                        : "inline-flex h-11 items-center rounded-control px-3 text-sm font-medium text-vg-grey-500 transition-colors hover:text-vg-charcoal"
                     }
                   >
                     {item.label}

@@ -31,7 +31,7 @@ export function Wordmark({ className }: { className?: string }) {
         className,
       )}
     >
-      <span className="text-vg-white">Visionary</span>
+      <span className="text-vg-charcoal">Visionary</span>
       <span className="text-vg-accent-text">Gene</span>
     </span>
   );
@@ -84,12 +84,12 @@ export function Logo({
       src={logo}
       alt=""
       aria-hidden
-      className="h-9 w-9 shrink-0 rounded-control border border-vg-border bg-vg-white object-contain p-0.5"
+      className="h-9 w-9 shrink-0 rounded-control border border-vg-grey-200 bg-vg-white object-contain p-0.5"
     />
   ) : name ? (
     // Monogram on a brand-red fill — white text clears 6.57:1 on it.
     <span
-      className="grid h-9 w-9 shrink-0 place-items-center rounded-control border border-vg-red-900 bg-vg-red-900 text-lg font-semibold leading-none text-vg-white"
+      className="grid h-9 w-9 shrink-0 place-items-center rounded-control border border-vg-mint bg-vg-mint text-lg font-semibold leading-none text-vg-charcoal"
       aria-hidden
     >
       {initials(name)}
@@ -116,7 +116,7 @@ export function Logo({
       {mark}
       <span className="flex min-w-0 flex-col leading-none">
         {name ? (
-          <span className="truncate text-[15px] font-semibold leading-none tracking-[0.01em] text-vg-white sm:text-[17px]">
+          <span className="truncate text-[15px] font-semibold leading-none tracking-[0.01em] text-vg-charcoal sm:text-[17px]">
             {name}
           </span>
         ) : (

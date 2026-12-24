@@ -9,13 +9,13 @@ import { ButtonLink } from "@/components/ui/Button";
  */
 export function CtaBand() {
   return (
-    <section className="border-b border-vg-border bg-vg-surface-1">
+    <section className="border-b border-vg-grey-200 bg-vg-off-white">
       <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-        <div className="rounded-card border border-vg-border bg-vg-surface-2 p-8 text-center sm:p-12">
-          <h2 className="text-3xl font-semibold tracking-tight text-vg-white sm:text-4xl">
+        <div className="rounded-card border border-vg-grey-200 bg-vg-white p-8 text-center sm:p-12">
+          <h2 className="text-3xl font-semibold tracking-tight text-vg-charcoal sm:text-4xl">
             Issue your first receipt in about a minute
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-vg-text-muted">
+          <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-vg-grey-500">
             Create a workspace, add your logo, and send a properly branded
             document to a customer.
           </p>

@@ -55,7 +55,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="app-bg flex min-h-dvh flex-col items-center justify-center gap-5">
         <Logo />
         <span
-          className="h-1.5 w-24 overflow-hidden rounded-full bg-vg-surface-3"
+          className="h-1.5 w-24 overflow-hidden rounded-full bg-vg-grey-100"
           aria-hidden
         >
           <span className="accent-shimmer block h-full w-full" />

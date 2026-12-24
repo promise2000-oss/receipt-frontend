@@ -1,63 +1,184 @@
-@import "tailwindcss";
+/* ============================================================
+   VisionaryGene Premium Receipt System – UI/UX Redesign
+   ============================================================ */
 
-/* TALLYRA design tokens – colour palette */
+/* ---- Brand palette (charcoal, white, mint) ---- */
 :root {
-  --tallyra-text-primary: #202124;
-  --tallyra-text-secondary: #6B7280;
-  --tallyra-bg-page: #F8FAFC;
-  --tallyra-bg-surface: #FFFFFF;
-  --tallyra-bg-card: #FFFFFF;
-  --tallyra-bg-input: #F1F5F9;
-  --tallyra-border: #E5E7EB;
-  --tallyra-accent: #10B981;
-  --tallyra-accent-hover: #059669;
-  --tallyra-success: #10B981;
-  --tallyra-warning: #F59E0B;
-  --tallyra-error: #EF4444;
-  --tallyra-placeholder: #9CA3AF;
-  --tallyra-muted: #6B7280;
-  --tallyra-radius-button: 8px;
-  --tallyra-radius-control: 8px;
-  --tallyra-radius-card: 12px;
+  /* Primary structural colour – charcoal */
+  --vg-charcoal: #18181b;
+  --vg-charcoal-soft: #202023;
+  --vg-charcoal-muted: #48484a;
+
+  /* Primary backgrounds */
+  --vg-white: #ffffff;
+  --vg-off-white: #f9f9fa;
+
+  /* Mint accent – used sparingly for actions/highlights */
+  --vg-mint: #6ac7a5;
+  --vg-mint-hover: #5abda2;
+  --vg-mint-pressed: #4aba93;
+
+  /* Neutral greys for secondary text/borders */
+  --vg-grey-50: #fafafa;
+  --vg-grey-100: #f5f5f5;
+  --vg-grey-200: #e5e5e5;
+  --vg-grey-300: #d4d4d4;
+  --vg-grey-400: #8e8e93;
+  --vg-grey-500: #5f5f66;
+  --vg-grey-600: #3a3a3c;
+  --vg-grey-700: #252526;
+  --vg-grey-800: #1c1c1e;
+  --vg-grey-900: #101012;
+
+  /* Radii & shadows */
+  --vg-radius-sm: 6px;
+  --vg-radius-md: 8px;
+  --vg-radius-lg: 12px;
+  --vg-shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --vg-shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+  --vg-shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.15);
 }
 
-/* Base page appearance – using CSS variables so they can be overridden per‑page */
+/* Map tokens to Tailwind (optional – you can use CSS variables directly) */
+@theme inline {
+  --color-vg-charcoal: var(--vg-charcoal);
+  --color-vg-charcoal-soft: var(--vg-charcoal-soft);
+  --color-vg-charcoal-muted: var(--vg-charcoal-muted);
+
+  --color-vg-white: var(--vg-white);
+  --color-vg-off-white: var(--vg-off-white);
+
+  --color-vg-mint: var(--vg-mint);
+  --color-vg-mint-hover: var(--vg-mint-hover);
+  --color-vg-mint-pressed: var(--vg-mint-pressed);
+
+  --color-vg-grey-50: var(--vg-grey-50);
+  --color-vg-grey-100: var(--vg-grey-100);
+  --color-vg-grey-200: var(--vg-grey-200);
+  --color-vg-grey-300: var(--vg-grey-300);
+  --color-vg-grey-400: var(--vg-grey-400);
+  --color-vg-grey-500: var(--vg-grey-500);
+  --color-vg-grey-600: var(--vg-grey-600);
+  --color-vg-grey-700: var(--vg-grey-700);
+  --color-vg-grey-800: var(--vg-grey-800);
+  --color-vg-grey-900: var(--vg-grey-900);
+
+  --radius-vg-sm: var(--vg-radius-sm);
+  --radius-vg-md: var(--vg-radius-md);
+  --radius-vg-lg: var(--vg-radius-lg);
+
+  --shadow-vg-sm: var(--vg-shadow-sm);
+  --shadow-vg-md: var(--vg-shadow-md);
+  --shadow-vg-lg: var(--vg-shadow-lg);
+}
+
+/* ---- Base page appearance ---- */
 body {
-  background: var(--tallyra-bg-page);
-  color: var(--tallyra-text-primary);
-  font-family: var(--font-sans);
-  font-size: 1rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  background: var(--vg-white);
+  color: var(--vg-charcoal);
   line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
-/* Links */
-a {
-  color: color-mix(in srgb, var(--tallyra-accent), transparent 70%);
-  text-decoration: underline;
-}
-a:hover {
-  color: var(--tallyra-accent-hover);
-}
+/* Make sure box-sizing is border-box globally */
+*, *::before, *::after { box-sizing: border-box; }
 
-/* Focus ring */
+/* ---- Links ---- */
+a { color: var(--vg-mint); text-decoration: underline; }
+a:hover { color: var(--vg-mint-hover); }
+
+/* ---- Focus (accessible) ---- */
 :focus-visible {
-  outline: 2px solid var(--tallyra-accent);
+  outline: 2px solid var(--vg-mint);
   outline-offset: 2px;
 }
 
-/* Selection */
+/* ---- Selection ---- */
 ::selection {
-  background: color-mix(in srgb, var(--tallyra-accent), transparent 30%);
-  color: var(--tallyra-text-primary);
+  background: var(--vg-mint);
+  color: var(--vg-charcoal);
 }
 
-/* Print – keep receipt PDF white-on-black-ink */
-@media print {
-  body {
-    background: #fff !important;
-    color: #000 !important;
-  }
-  .no-print { display: none !important; }
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: var(--vg-radius-md);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
 }
+.btn-primary {
+  background: var(--vg-mint);
+  color: var(--vg-charcoal);
+}
+.btn-primary:hover { background: var(--vg-mint-hover); }
+.btn-primary:focus-visible { outline: 2px solid var(--vg-mint); outline-offset: 2px; }
+.btn-primary:active { background: var(--vg-mint-pressed); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--vg-charcoal);
+  border: 1px solid var(--vg-grey-300);
+}
+.btn-secondary:hover { background: var(--vg-grey-100); }
+.btn-secondary:focus-visible { outline: 2px solid var(--vg-mint); outline-offset: 2px; }
+
+.btn-danger {
+  background: transparent;
+  color: #e53e3e;
+  border: 1px solid #e53e3e;
+}
+.btn-danger:hover { background: #fed7d7; }
+
+/* ---- Form inputs ---- */
+input, select, textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--vg-charcoal);
+  background: var(--vg-white);
+  border: 1px solid var(--vg-grey-300);
+  border-radius: var(--vg-radius-md);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--vg-mint);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--vg-mint-5); /* we'll define mint-5 later if needed */
+}
+
+/* ---- Cards ---- */
+.card {
+  background: var(--vg-white);
+  border-radius: var(--vg-radius-md);
+  box-shadow: var(--vg-shadow-sm);
+  padding: 1.5rem;
+}
+
+/* ---- Tables ---- */
+.table { width: 100%; border-collapse: collapse; }
+ th, td { padding: 0.75rem; border-bottom: 1px solid var(--vg-grey-200); }
+ th { color: var(--vg-grey-600); font-weight: 600; text-align: left; }
+ td { color: var(--vg-charcoal); }
+
+/* ---- Nav links ---- */
+nav a { color: var(--vg-grey-600); text-decoration: none; }
+nav a:hover { color: var(--vg-mint); }
+nav a.active { color: var(--vg-charcoal); }
+
+/* ---- Helper classes for spacing ---- */
+.mt-2 { margin-top: 0.5rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.p-4 { padding: 1rem; }
+.gap-2 { gap: 0.5rem; }
+
+/* ------------------------------------------------------------
+   END OF GLOBAL STYLES – further component‑specific styles
+   are added in their respective component files.
+   ------------------------------------------------------------ */

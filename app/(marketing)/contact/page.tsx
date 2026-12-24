@@ -30,34 +30,34 @@ export default function ContactPage() {
         description="Questions about a document, a problem with an export, or a feature you need — this is where to send them."
       />
 
-      <section aria-labelledby="contact-heading" className="border-b border-vg-border">
+      <section aria-labelledby="contact-heading" className="border-b border-vg-grey-200">
         <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
           <h2
             id="contact-heading"
-            className="text-2xl font-semibold tracking-tight text-vg-white sm:text-3xl"
+            className="text-2xl font-semibold tracking-tight text-vg-charcoal sm:text-3xl"
           >
             Email
           </h2>
 
-          <div className="mt-6 rounded-card border border-vg-border bg-vg-surface-2 p-6">
+          <div className="mt-6 rounded-card border border-vg-grey-200 bg-vg-white p-6">
             {CONTACT_EMAIL ? (
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-flex min-h-11 items-center gap-2.5 text-lg font-medium text-vg-white transition-colors hover:text-vg-accent-text"
+                className="inline-flex min-h-11 items-center gap-2.5 text-lg font-medium text-vg-charcoal transition-colors hover:text-vg-accent-text"
               >
                 <Mail className="h-5 w-5" strokeWidth={1.9} aria-hidden />
                 {CONTACT_EMAIL}
               </a>
             ) : (
-              <p className="text-sm leading-relaxed text-vg-text-muted">
+              <p className="text-sm leading-relaxed text-vg-grey-500">
                 Email:{" "}
-                <span className="font-medium text-vg-white">
+                <span className="font-medium text-vg-charcoal">
                   promiseshedrack02@gmail.com
                 </span>
               </p>
             )}
 
-            <p className="mt-4 text-sm leading-relaxed text-vg-text-muted">
+            <p className="mt-4 text-sm leading-relaxed text-vg-grey-500">
               We read everything and reply to most things within two working
               days. If your message is about a document in your own workspace,
               include the receipt or invoice number and the organization name —
@@ -65,10 +65,10 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <h2 className="mt-12 text-2xl font-semibold tracking-tight text-vg-white sm:text-3xl">
+          <h2 className="mt-12 text-2xl font-semibold tracking-tight text-vg-charcoal sm:text-3xl">
             Before you write
           </h2>
-          <p className="mt-4 leading-relaxed text-vg-text-muted">
+          <p className="mt-4 leading-relaxed text-vg-grey-500">
             The quickest answer to a common question is usually already on the
             page it belongs to:
           </p>

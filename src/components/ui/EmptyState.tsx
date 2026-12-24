@@ -43,7 +43,7 @@ export function EmptyState({
           y1="44"
           x2="94"
           y2="44"
-          style={{ stroke: "var(--vg-red-900)" }}
+          style={{ stroke: "var(--vg-mint)" }}
           strokeWidth="2.5"
           strokeLinecap="round"
         />
@@ -53,7 +53,7 @@ export function EmptyState({
           y1="58"
           x2="82"
           y2="58"
-          style={{ stroke: "var(--vg-text-muted)" }}
+          style={{ stroke: "var(--vg-grey-500)" }}
           strokeWidth="3"
           strokeLinecap="round"
         />
@@ -62,7 +62,7 @@ export function EmptyState({
           y1="70"
           x2="74"
           y2="70"
-          style={{ stroke: "var(--vg-text-muted)" }}
+          style={{ stroke: "var(--vg-grey-500)" }}
           strokeWidth="3"
           strokeLinecap="round"
         />
@@ -73,7 +73,7 @@ export function EmptyState({
           width="34"
           height="12"
           rx="6"
-          style={{ fill: "var(--vg-orange-red)" }}
+          style={{ fill: "var(--vg-mint)" }}
         />
         {/* tear perforation */}
         <line
@@ -81,7 +81,7 @@ export function EmptyState({
           y1="104"
           x2="100"
           y2="104"
-          style={{ stroke: "var(--vg-orange-red)" }}
+          style={{ stroke: "var(--vg-mint)" }}
           strokeWidth="2"
           strokeLinecap="round"
           strokeDasharray="4 7"
@@ -89,18 +89,18 @@ export function EmptyState({
         {/* sparkles */}
         <path
           d="M112 30l2.7 6.6 6.6 2.7-6.6 2.7L112 48.6l-2.7-6.6-6.6-2.7 6.6-2.7L112 30z"
-          style={{ fill: "var(--vg-red-900)" }}
+          style={{ fill: "var(--vg-mint)" }}
         />
         <path
           d="M26 72l1.9 4.7 4.7 1.9-4.7 1.9L26 85.2l-1.9-4.7-4.7-1.9 4.7-1.9L26 72z"
-          style={{ fill: "var(--vg-orange-red)" }}
+          style={{ fill: "var(--vg-mint)" }}
         />
-        <circle cx="118" cy="86" r="4" style={{ fill: "var(--vg-orange-red)" }} />
+        <circle cx="118" cy="86" r="4" style={{ fill: "var(--vg-mint)" }} />
       </svg>
 
-      <h3 className="text-xl font-semibold tracking-tight text-vg-white">{title}</h3>
+      <h3 className="text-xl font-semibold tracking-tight text-vg-charcoal">{title}</h3>
       {description && (
-        <p className="mt-2 max-w-sm text-sm leading-relaxed text-vg-text-muted">
+        <p className="mt-2 max-w-sm text-sm leading-relaxed text-vg-grey-500">
           {description}
         </p>
       )}

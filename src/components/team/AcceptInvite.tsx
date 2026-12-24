@@ -70,19 +70,19 @@ export function AcceptInvite({ token }: { token: string | null }) {
     <Shell>
       {done ? (
         <div className="text-center">
-          <h1 className="text-2xl font-semibold tracking-tight text-vg-white">
+          <h1 className="text-2xl font-semibold tracking-tight text-vg-charcoal">
             You&apos;re in
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-vg-text-muted">
+          <p className="mt-2 text-sm leading-relaxed text-vg-grey-500">
             Your account has been created. Taking you to sign in…
           </p>
         </div>
       ) : (
         <>
-          <h1 className="text-2xl font-semibold tracking-tight text-vg-white">
+          <h1 className="text-2xl font-semibold tracking-tight text-vg-charcoal">
             Accept your invitation
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-vg-text-muted">
+          <p className="mt-2 text-sm leading-relaxed text-vg-grey-500">
             Create your account to join the workspace. Use the same email the
             invitation was sent to.
           </p>
@@ -139,7 +139,7 @@ export function AcceptInvite({ token }: { token: string | null }) {
         </>
       )}
 
-      <p className="mt-6 text-center text-sm text-vg-text-muted">
+      <p className="mt-6 text-center text-sm text-vg-grey-500">
         Already have an account?{" "}
         <Link href="/login" className="text-vg-accent-text hover:underline">
           Sign in instead
@@ -152,7 +152,7 @@ export function AcceptInvite({ token }: { token: string | null }) {
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="app-bg flex min-h-dvh flex-col items-center justify-center px-4 py-12 sm:px-6">
-      <div className="w-full max-w-md rounded-card border border-vg-border bg-vg-surface-2 p-7">
+      <div className="w-full max-w-md rounded-card border border-vg-grey-200 bg-vg-white p-7">
         {children}
       </div>
     </div>
@@ -163,10 +163,10 @@ function Alert({ title, body }: { title: string; body: string }) {
   return (
     <div className="text-center">
       <AlertCircle className="mx-auto h-8 w-8 text-vg-warning" strokeWidth={1.8} aria-hidden />
-      <h1 className="mt-3 text-xl font-semibold tracking-tight text-vg-white">
+      <h1 className="mt-3 text-xl font-semibold tracking-tight text-vg-charcoal">
         {title}
       </h1>
-      <p className="mt-2 text-sm leading-relaxed text-vg-text-muted">{body}</p>
+      <p className="mt-2 text-sm leading-relaxed text-vg-grey-500">{body}</p>
     </div>
   );
 }

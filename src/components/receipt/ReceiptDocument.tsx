@@ -65,7 +65,7 @@ export function ReceiptDocument({
   return (
     <div
       className={cn(
-        "receipt-frame rounded-card border border-vg-border bg-vg-surface-2 p-4 sm:p-8",
+        "receipt-frame rounded-card border border-vg-grey-200 bg-vg-white p-4 sm:p-8",
         className,
       )}
     >

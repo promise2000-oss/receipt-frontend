@@ -30,16 +30,16 @@ export function SecuritySection() {
   return (
     <section
       aria-labelledby="security-heading"
-      className="border-b border-vg-border bg-vg-surface-1"
+      className="border-b border-vg-grey-200 bg-vg-off-white"
     >
       <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
         <h2
           id="security-heading"
-          className="text-3xl font-semibold tracking-tight text-vg-white sm:text-4xl"
+          className="text-3xl font-semibold tracking-tight text-vg-charcoal sm:text-4xl"
         >
           Your customers&apos; data stays separated
         </h2>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-vg-text-muted">
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-vg-grey-500">
           If you handle a customer&apos;s name, phone number and payment
           details, you need to know who else can see them. Here is exactly how
           that works.
@@ -49,15 +49,15 @@ export function SecuritySection() {
           {POINTS.map(({ icon: Icon, title, body }) => (
             <li
               key={title}
-              className="rounded-card border border-vg-border bg-vg-surface-2 p-6"
+              className="rounded-card border border-vg-grey-200 bg-vg-white p-6"
             >
               <Icon
                 className="h-6 w-6 text-vg-accent-text"
                 strokeWidth={1.9}
                 aria-hidden
               />
-              <h3 className="mt-4 text-lg font-semibold text-vg-white">{title}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-vg-text-muted">
+              <h3 className="mt-4 text-lg font-semibold text-vg-charcoal">{title}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-vg-grey-500">
                 {body}
               </p>
             </li>

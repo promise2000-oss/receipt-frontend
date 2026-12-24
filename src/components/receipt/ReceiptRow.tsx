@@ -9,7 +9,7 @@ export function ReceiptTableHeader({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "hidden gap-4 border-b border-vg-border bg-vg-surface-1 px-5 py-3 sm:grid sm:grid-cols-[112px_122px_1fr_150px_112px] sm:items-center",
+        "hidden gap-4 border-b border-vg-grey-200 bg-vg-off-white px-5 py-3 sm:grid sm:grid-cols-[112px_122px_1fr_150px_112px] sm:items-center",
         className,
       )}
       aria-hidden
@@ -18,7 +18,7 @@ export function ReceiptTableHeader({ className }: { className?: string }) {
         <span
           key={label}
           className={cn(
-            "text-[10px] font-semibold uppercase tracking-[0.16em] text-vg-text-muted",
+            "text-[10px] font-semibold uppercase tracking-[0.16em] text-vg-grey-500",
             index >= 3 && "text-right",
           )}
         >
@@ -42,8 +42,8 @@ export function ReceiptRow({ receipt, currency = "NGN" }: { receipt: Receipt; cu
     <Link
       href={`/receipts/${receipt.receipt_number}`}
       className={cn(
-        "block border-b border-vg-border px-5 py-4 transition-colors last:border-b-0 hover:bg-vg-row-hover focus-visible:bg-vg-row-hover",
-        isVoid && "border-l-[3px] border-l-vg-red-900 pl-[17px]",
+        "block border-b border-vg-grey-200 px-5 py-4 transition-colors last:border-b-0 hover:bg-vg-row-hover focus-visible:bg-vg-row-hover",
+        isVoid && "border-l-[3px] border-l-vg-mint pl-[17px]",
       )}
     >
       {/* Mobile */}
@@ -51,20 +51,20 @@ export function ReceiptRow({ receipt, currency = "NGN" }: { receipt: Receipt; cu
         <div className="min-w-0">
           <p
             className={cn(
-              "truncate text-sm font-medium text-vg-white",
+              "truncate text-sm font-medium text-vg-charcoal",
               isVoid && "line-through",
             )}
           >
             {receipt.customer_name}
           </p>
-          <p className="mt-0.5 text-xs text-vg-text-muted">
+          <p className="mt-0.5 text-xs text-vg-grey-500">
             {receipt.receipt_number} · {formatDate(receipt.issue_date)}
           </p>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1.5">
           <span
             className={cn(
-              "text-sm font-semibold tabular-nums text-vg-white",
+              "text-sm font-semibold tabular-nums text-vg-charcoal",
               isVoid && "line-through",
             )}
           >
@@ -76,11 +76,11 @@ export function ReceiptRow({ receipt, currency = "NGN" }: { receipt: Receipt; cu
 
       {/* Desktop */}
       <div className="hidden gap-4 sm:grid sm:grid-cols-[112px_122px_1fr_150px_112px] sm:items-center">
-        <span className="text-sm text-vg-text-muted">{formatDate(receipt.issue_date)}</span>
-        <span className="text-sm tabular-nums text-vg-white">{receipt.receipt_number}</span>
+        <span className="text-sm text-vg-grey-500">{formatDate(receipt.issue_date)}</span>
+        <span className="text-sm tabular-nums text-vg-charcoal">{receipt.receipt_number}</span>
         <span
           className={cn(
-            "truncate text-sm text-vg-white",
+            "truncate text-sm text-vg-charcoal",
             isVoid && "line-through",
           )}
         >
@@ -88,7 +88,7 @@ export function ReceiptRow({ receipt, currency = "NGN" }: { receipt: Receipt; cu
         </span>
         <span
           className={cn(
-            "text-right text-sm font-semibold tabular-nums text-vg-white",
+            "text-right text-sm font-semibold tabular-nums text-vg-charcoal",
             isVoid && "line-through",
           )}
         >

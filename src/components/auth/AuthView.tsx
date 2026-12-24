@@ -92,11 +92,11 @@ export function AuthView({ mode }: { mode: Mode }) {
         </div>
 
         {/* ---- Form card ---- */}
-        <div className="rounded-card border border-vg-border bg-vg-surface-2 p-6 sm:p-8">
-          <h1 className="text-2xl font-semibold tracking-tight text-vg-white sm:text-[28px]">
+        <div className="rounded-card border border-vg-grey-200 bg-vg-white p-6 sm:p-8">
+          <h1 className="text-2xl font-semibold tracking-tight text-vg-charcoal sm:text-[28px]">
             {copy.title}
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-vg-text-muted">
+          <p className="mt-2 text-sm leading-relaxed text-vg-grey-500">
             {copy.subtitle}
           </p>
 
@@ -175,7 +175,7 @@ export function AuthView({ mode }: { mode: Mode }) {
             </Button>
           </form>
 
-          <p className="mt-6 text-sm text-vg-text-muted">
+          <p className="mt-6 text-sm text-vg-grey-500">
             {copy.switchLabel}{" "}
             <Link
               href={copy.switchHref}
@@ -186,7 +186,7 @@ export function AuthView({ mode }: { mode: Mode }) {
           </p>
         </div>
 
-        <p className="mt-8 text-center text-xs text-vg-text-muted">
+        <p className="mt-8 text-center text-xs text-vg-grey-500">
           {new Date().getFullYear()} Powered by VisionaryGene
         </p>
       </div>

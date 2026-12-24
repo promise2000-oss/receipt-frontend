@@ -46,20 +46,20 @@ export default function PricingPage() {
         description="VisionaryGene does not charge anything today. Every capability below is available to every workspace at no cost, and no card is needed to sign up."
       />
 
-      <section aria-labelledby="plan-heading" className="border-b border-vg-border">
+      <section aria-labelledby="plan-heading" className="border-b border-vg-grey-200">
         <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
-          <div className="rounded-card border border-vg-border bg-vg-surface-2 p-8">
+          <div className="rounded-card border border-vg-grey-200 bg-vg-white p-8">
             <h2
               id="plan-heading"
-              className="text-2xl font-semibold tracking-tight text-vg-white"
+              className="text-2xl font-semibold tracking-tight text-vg-charcoal"
             >
               VisionaryGene
             </h2>
             <p className="mt-4 flex items-baseline gap-2">
-              <span className="text-5xl font-semibold tracking-tight text-vg-white">
+              <span className="text-5xl font-semibold tracking-tight text-vg-charcoal">
                 £0
               </span>
-              <span className="text-sm text-vg-text-muted">
+              <span className="text-sm text-vg-grey-500">
                 for as long as the product is free
               </span>
             </p>
@@ -72,7 +72,7 @@ export default function PricingPage() {
                     strokeWidth={2.2}
                     aria-hidden
                   />
-                  <span className="text-[15px] leading-relaxed text-vg-text-muted">
+                  <span className="text-[15px] leading-relaxed text-vg-grey-500">
                     {item}
                   </span>
                 </li>
@@ -86,11 +86,11 @@ export default function PricingPage() {
             </div>
           </div>
 
-          <div className="mt-8 rounded-card border border-vg-border bg-vg-surface-1 p-6">
-            <h3 className="text-sm font-semibold text-vg-white">
+          <div className="mt-8 rounded-card border border-vg-grey-200 bg-vg-off-white p-6">
+            <h3 className="text-sm font-semibold text-vg-charcoal">
               When will it cost anything?
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-vg-text-muted">
+            <p className="mt-2 text-sm leading-relaxed text-vg-grey-500">
               If paid plans are introduced, they will be announced on this page
               before anything is charged, and existing free workspaces will keep
               working. This section will be replaced with a real plan comparison

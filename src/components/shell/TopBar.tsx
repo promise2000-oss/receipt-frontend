@@ -24,12 +24,12 @@ export function TopBar() {
 
   return (
     <header
-      className="no-print sticky top-0 z-40 border-b border-tallyra-border bg-tallyra-bg-surface"
+      className="no-print sticky top-0 z-40 border-b border-vg-grey-200 bg-vg-off-white"
     >
       <div className="flex h-16 items-center gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8">
         <Link
           href="/dashboard"
-          aria-label="Tallyra dashboard"
+          aria-label="VisionaryGene dashboard"
           className="flex min-h-11 min-w-0 shrink items-center"
         >
           <Logo showTagline={false} />
@@ -39,33 +39,33 @@ export function TopBar() {
         {session && (
           <>
             <span
-              className="hidden h-6 w-px border border-tallyra-border lg:block"
+              className="hidden h-6 w-px border border-vg-grey-200 lg:block"
               aria-hidden
             />
             <Link
               href="/settings"
-              className="hidden min-h-11 min-w-0 items-center gap-2.5 rounded-control px-2 py-1.5 transition-colors hover:bg-tallyra-bg-input lg:flex"
+              className="hidden min-h-11 min-w-0 items-center gap-2.5 rounded-control px-2 py-1.5 transition-colors hover:bg-vg-grey-100 lg:flex"
             >
               {orgLogo ? (
                 <img
                   src={orgLogo}
                   alt=""
                   aria-hidden
-                  className="h-7 w-7 shrink-0 rounded-[6px] border border-tallyra-border bg-white object-contain p-0.5"
+                  className="h-7 w-7 shrink-0 rounded-[6px] border border-vg-grey-200 bg-vg-white object-contain p-0.5"
                 />
               ) : (
                 <span
-                  className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-tallyra-accent bg-tallyra-accent text-[10px] font-bold text-white"
+                  className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-vg-mint bg-vg-mint text-[10px] font-bold text-vg-charcoal"
                   aria-hidden
                 >
                   {orgName?.trim().charAt(0).toUpperCase()}
                 </span>
               )}
               <span className="min-w-0">
-                <span className="block truncate text-[13px] font-medium leading-tight text-tallyra-text-primary">
+                <span className="block truncate text-[13px] font-medium leading-tight text-vg-charcoal">
                   {orgName}
                 </span>
-                <span className="block text-[11px] uppercase leading-tight tracking-[0.14em] text-tallyra-text-muted">
+                <span className="block text-[11px] uppercase leading-tight tracking-[0.14em] text-vg-grey-500">
                   Workspace
                 </span>
               </span>
@@ -79,7 +79,7 @@ export function TopBar() {
           className="relative ml-auto hidden w-full max-w-sm md:block"
         >
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-tallyra-text-muted"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-vg-grey-500"
             strokeWidth={2}
             aria-hidden
           />
@@ -89,14 +89,14 @@ export function TopBar() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search receipts or customers…"
             aria-label="Search receipts or customers"
-            className="h-11 w-full rounded-control border border-tallyra-border bg-tallyra-bg-input pl-10 pr-4 text-sm text-tallyra-text-primary transition-colors placeholder:text-tallyra-text-muted hover:border-tallyra-border focus:control-focus focus:outline-none"
+            className="h-11 w-full rounded-control border border-vg-grey-200 bg-vg-bg-input pl-10 pr-4 text-sm text-vg-charcoal transition-colors placeholder:text-vg-grey-500 hover:border-vg-grey-300 focus:control-focus focus:outline-none"
           />
         </form>
 
         <Link
           href="/receipts"
           aria-label="View receipts"
-          className="ml-auto grid h-11 w-11 shrink-0 place-items-center rounded-control border border-tallyra-border text-tallyra-text-primary transition-colors hover:bg-tallyra-bg-input md:hidden"
+          className="ml-auto grid h-11 w-11 shrink-0 place-items-center rounded-control border border-vg-grey-200 text-vg-grey-600 transition-colors hover:bg-vg-grey-100 md:hidden"
         >
           <Search className="h-5 w-5" strokeWidth={2} />
         </Link>

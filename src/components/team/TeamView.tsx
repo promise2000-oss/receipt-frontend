@@ -205,10 +205,10 @@ export function TeamView() {
         <CardBody className="space-y-2.5">
           {ROLES.map((role) => (
             <div key={role} className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="w-16 shrink-0 text-sm font-medium text-vg-white">
+              <span className="w-16 shrink-0 text-sm font-medium text-vg-charcoal">
                 {ROLE_LABELS[role]}
               </span>
-              <span className="min-w-0 flex-1 text-sm leading-relaxed text-vg-text-muted">
+              <span className="min-w-0 flex-1 text-sm leading-relaxed text-vg-grey-500">
                 {ROLE_DESCRIPTIONS[role]}
               </span>
               {myRole === role && (
@@ -236,7 +236,7 @@ export function TeamView() {
             description="This link is shown once. The server keeps only a hash of the token, so it cannot be shown again."
           />
           <CardBody className="space-y-3">
-            <div className="break-all rounded-control border border-vg-border bg-vg-surface-1 px-4 py-3 font-mono text-xs text-vg-white">
+            <div className="break-all rounded-control border border-vg-grey-200 bg-vg-off-white px-4 py-3 font-mono text-xs text-vg-charcoal">
               {`${window.location.origin}${issued.accept_url}`}
             </div>
             <div className="flex flex-wrap gap-3">
@@ -280,14 +280,14 @@ export function TeamView() {
             {invitations.map((invitation) => (
               <div
                 key={invitation.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-vg-border bg-vg-surface-1 px-4 py-3"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-vg-grey-200 bg-vg-off-white px-4 py-3"
               >
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2 text-sm text-vg-white">
-                    <Mail className="h-4 w-4 shrink-0 text-vg-text-muted" aria-hidden />
+                  <div className="flex items-center gap-2 text-sm text-vg-charcoal">
+                    <Mail className="h-4 w-4 shrink-0 text-vg-grey-500" aria-hidden />
                     <span className="truncate">{invitation.email}</span>
                   </div>
-                  <div className="mt-1 text-xs text-vg-text-muted">
+                  <div className="mt-1 text-xs text-vg-grey-500">
                     {ROLE_LABELS[invitation.role]} · expires{" "}
                     {formatDateTime(invitation.expires_at)}
                   </div>
@@ -322,7 +322,7 @@ export function TeamView() {
           {members === null ? (
             <div className="space-y-3">
               {[0, 1, 2].map((i) => (
-                <div key={i} className="h-14 rounded-control bg-vg-surface-1" />
+                <div key={i} className="h-14 rounded-control bg-vg-off-white" />
               ))}
             </div>
           ) : (
@@ -340,10 +340,10 @@ export function TeamView() {
                 return (
                   <li
                     key={member.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-vg-border bg-vg-surface-1 px-4 py-3"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-vg-grey-200 bg-vg-off-white px-4 py-3"
                   >
                     <div className="min-w-0">
-                      <div className="truncate text-[15px] font-medium text-vg-white">
+                      <div className="truncate text-[15px] font-medium text-vg-charcoal">
                         {member.full_name}
                         {isSelf && (
                           <span className="ml-2 text-[11px] uppercase tracking-[0.16em] text-vg-accent-text">
@@ -351,13 +351,13 @@ export function TeamView() {
                           </span>
                         )}
                       </div>
-                      <div className="mt-0.5 truncate text-sm text-vg-text-muted">
+                      <div className="mt-0.5 truncate text-sm text-vg-grey-500">
                         {member.email}
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="rounded-full border border-vg-border bg-vg-surface-3 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-vg-text-muted">
+                      <span className="rounded-full border border-vg-grey-200 bg-vg-grey-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-vg-grey-500">
                         {ROLE_LABELS[member.role]}
                       </span>
                       {canEdit && (
@@ -417,7 +417,7 @@ export function TeamView() {
           </Field>
 
           <div>
-            <p className="mb-2.5 text-[13px] font-medium text-vg-white">Role</p>
+            <p className="mb-2.5 text-[13px] font-medium text-vg-charcoal">Role</p>
             <SegmentedControl
               options={ROLES.filter((role) => assignable.includes(role)).map(
                 (role) => ({ value: role, label: ROLE_LABELS[role] }),
@@ -426,7 +426,7 @@ export function TeamView() {
               onChange={setInviteRole}
               ariaLabel="Role for the invited member"
             />
-            <p className="mt-2.5 text-xs leading-relaxed text-vg-text-muted">
+            <p className="mt-2.5 text-xs leading-relaxed text-vg-grey-500">
               {ROLE_DESCRIPTIONS[inviteRole]}
             </p>
           </div>
@@ -462,7 +462,7 @@ export function TeamView() {
             onChange={setNextRole}
             ariaLabel="New role"
           />
-          <p className="text-xs leading-relaxed text-vg-text-muted">
+          <p className="text-xs leading-relaxed text-vg-grey-500">
             {ROLE_DESCRIPTIONS[nextRole]}
           </p>
         </div>
