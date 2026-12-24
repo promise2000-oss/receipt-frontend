@@ -64,8 +64,6 @@ export function createApp(): Express {
   // Recover it once here so every JSON endpoint, not only signup, receives the
   // submitted fields.
   app.use((req, _res, next) => {
-    if (!req.is("application/json")) return next();
-
     const currentBody = req.body;
     const hasParsedBody =
       currentBody !== undefined &&
@@ -78,6 +76,11 @@ export function createApp(): Express {
     ).apiGateway?.event?.body;
     if (gatewayBody !== undefined && gatewayBody !== null) {
       if (typeof gatewayBody === "string") {
+        // Only JSON strings should be recovered here; serverless-http also
+        // stores base64 multipart payloads as strings for Multer to consume.
+        if (!req.get("content-type")?.toLowerCase().includes("application/json")) {
+          return next();
+        }
         try {
           req.body = JSON.parse(gatewayBody) as unknown;
         } catch {
