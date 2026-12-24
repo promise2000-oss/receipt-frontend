@@ -130,7 +130,19 @@ authRouter.post(
 authRouter.post(
   "/login",
   asyncH(async (req, res) => {
-    const input = parse(loginSchema, req.body);
+    const gatewayBody = (
+      req as unknown as { apiGateway?: { event?: { body?: unknown } } }
+    ).apiGateway?.event?.body;
+    const body = req.body as Record<string, unknown> | undefined;
+    const hasLoginShape =
+      body !== null &&
+      typeof body === "object" &&
+      "email" in body &&
+      "password" in body;
+    const input = parse(
+      loginSchema,
+      hasLoginShape ? body : gatewayBody ?? req.body,
+    );
 
     const user = await prisma.user.findUnique({ where: { email: input.email } });
     // Same error for unknown email and wrong password: never reveal which.
