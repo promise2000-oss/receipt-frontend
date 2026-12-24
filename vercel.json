@@ -1,16 +1,5 @@
 {
-  "functions": {
-    "backend/api/index.js": {
-      "maxMemory": "256mb",
-      "timeout": 30
-    }
-  },
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "backend/api/index.js$1"
-    }
-  ],
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "headers": [
     {
       "source": "/(.*)",
