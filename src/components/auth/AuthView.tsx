@@ -49,7 +49,42 @@ const COPY: Record<Mode, ModeCopy> = {
 export function AuthView({ mode }: { mode: Mode }) {
   const copy = COPY[mode];
   const router = useRouter();
-  const { signIn, signUp } = useSession();
+  const { signIn, signUp, status } = useSession();
+
+// If the user is already signed in and lands on the login/signup page,
+// show a friendly message and a button to go to the dashboard instead of the form.
+if (mode === "signin" && status === "authenticated") {
+  return (
+    <div className="app-bg flex min-h-dvh flex-col items-center justify-center px-4 py-12 sm:px-6">
+      <div className="w-full max-w-md">
+        <p className="text-lg text-vg-charcoal">You are already signed in.</p>
+        <Button
+          variant="primary"
+          onClick={() => router.push("/dashboard")}
+          className="mt-4"
+        >
+          Continue to Dashboard
+        </Button>
+      </div>
+    </div>
+  );
+}
+if (mode === "signup" && status === "authenticated") {
+  return (
+    <div className="app-bg flex min-h-dvh flex-col items-center justify-center px-4 py-12 sm:px-6">
+      <div className="w-full max-w-md">
+        <p className="text-lg text-vg-charcoal">You are already signed in.</p>
+        <Button
+          variant="primary"
+          onClick={() => router.push("/dashboard")}
+          className="mt-4"
+        >
+          Continue to Dashboard
+        </Button>
+      </div>
+    </div>
+  );
+}
 
   const [orgName, setOrgName] = useState("");
   const [ownerName, setOwnerName] = useState("");
