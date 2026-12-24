@@ -57,6 +57,39 @@ export function createApp(): Express {
 
   app.use(express.json({ limit: "1mb" }));
   app.use(express.urlencoded({ extended: true, limit: "1mb" }));
+
+  // serverless-http keeps the original API Gateway event on the Express
+  // request. Its JSON parser can leave req.body empty when the event body was
+  // supplied as an already-parsed object (as the Vercel route adapter does).
+  // Recover it once here so every JSON endpoint, not only signup, receives the
+  // submitted fields.
+  app.use((req, _res, next) => {
+    if (!req.is("application/json")) return next();
+
+    const currentBody = req.body;
+    const hasParsedBody =
+      currentBody !== undefined &&
+      currentBody !== null &&
+      (typeof currentBody !== "object" || Object.keys(currentBody).length > 0);
+    if (hasParsedBody) return next();
+
+    const gatewayBody = (
+      req as typeof req & { apiGateway?: { event?: { body?: unknown } } }
+    ).apiGateway?.event?.body;
+    if (gatewayBody !== undefined && gatewayBody !== null) {
+      if (typeof gatewayBody === "string") {
+        try {
+          req.body = JSON.parse(gatewayBody) as unknown;
+        } catch {
+          req.body = gatewayBody;
+        }
+      } else {
+        req.body = gatewayBody;
+      }
+    }
+    next();
+  });
+
   app.use(cookieParser());
   app.use(sessionParser);
 
