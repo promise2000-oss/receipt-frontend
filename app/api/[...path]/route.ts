@@ -34,18 +34,6 @@ async function handle(request: Request): Promise<Response> {
     }
   }
 
-  if (url.pathname === "/api/auth/signup") {
-    const shape = eventBody && typeof eventBody === "object"
-      ? eventBody as Record<string, unknown>
-      : {};
-    console.info("[signup request shape]", {
-      contentType,
-      bodyBytes: body?.byteLength ?? 0,
-      hasBusiness: Object.hasOwn(shape, "business"),
-      hasUser: Object.hasOwn(shape, "user"),
-    });
-  }
-
   const result = await expressHandler(
     {
       version: "2.0",
