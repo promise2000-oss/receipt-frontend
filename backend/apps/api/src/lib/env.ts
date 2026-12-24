@@ -25,6 +25,28 @@ function loadEnvFile(): string | null {
 
 loadEnvFile();
 
+/**
+ * The Vercel Marketplace integration prefixes connection variables with the
+ * connection name. Prefer that Neon URL in Vercel and refuse to fall back to a
+ * potentially stale Render DATABASE_URL. Prisma also reads DATABASE_URL from
+ * process.env directly, so set the alias before either Prisma or app config is
+ * initialized.
+ */
+if (process.env.VERCEL) {
+  const vercelPostgresUrl =
+    process.env.RECEIPT_FRONTEND_POSTGRES_POSTGRES_PRISMA_URL ??
+    process.env.RECEIPT_FRONTEND_POSTGRES_DATABASE_URL ??
+    process.env.RECEIPT_FRONTEND_POSTGRES_POSTGRES_URL;
+
+  if (!vercelPostgresUrl) {
+    throw new Error(
+      "Missing the receipt-frontend-postgres Neon connection. Connect the Neon database to this Vercel project.",
+    );
+  }
+
+  process.env.DATABASE_URL = vercelPostgresUrl;
+}
+
 function required(name: string, fallback?: string): string {
   const value = process.env[name] ?? fallback;
   if (value === undefined || value === "") {
