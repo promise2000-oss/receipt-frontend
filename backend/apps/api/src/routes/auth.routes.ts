@@ -41,14 +41,19 @@ async function loadAuthContext(userId: string, businessId: string): Promise<Auth
 authRouter.post(
   "/signup",
   asyncH(async (req, res) => {
+    const gatewayBody = (
+      req as Request & { apiGateway?: { event?: { body?: unknown } } }
+    ).apiGateway?.event?.body;
     const body = req.body as Record<string, unknown> | undefined;
-    console.info("[signup express body shape]", {
-      bodyType: typeof req.body,
-      keys: body && typeof body === "object" ? Object.keys(body) : [],
-      businessType: body?.business === null ? "null" : typeof body?.business,
-      userType: body?.user === null ? "null" : typeof body?.user,
-    });
-    const input = parse(signupSchema, req.body);
+    const hasSignupShape =
+      body !== null &&
+      typeof body === "object" &&
+      "business" in body &&
+      "user" in body;
+    const input = parse(
+      signupSchema,
+      hasSignupShape ? body : gatewayBody ?? req.body,
+    );
 
     const existing = await prisma.user.findUnique({
       where: { email: input.user.email },
