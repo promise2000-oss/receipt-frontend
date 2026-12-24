@@ -42,7 +42,7 @@ authRouter.post(
   "/signup",
   asyncH(async (req, res) => {
     const gatewayBody = (
-      req as Request & { apiGateway?: { event?: { body?: unknown } } }
+      req as typeof req & { apiGateway?: { event?: { body?: unknown } } }
     ).apiGateway?.event?.body;
     const body = req.body as Record<string, unknown> | undefined;
     const hasSignupShape =
