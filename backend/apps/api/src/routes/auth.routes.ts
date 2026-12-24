@@ -41,6 +41,13 @@ async function loadAuthContext(userId: string, businessId: string): Promise<Auth
 authRouter.post(
   "/signup",
   asyncH(async (req, res) => {
+    const body = req.body as Record<string, unknown> | undefined;
+    console.info("[signup express body shape]", {
+      bodyType: typeof req.body,
+      keys: body && typeof body === "object" ? Object.keys(body) : [],
+      businessType: body?.business === null ? "null" : typeof body?.business,
+      userType: body?.user === null ? "null" : typeof body?.user,
+    });
     const input = parse(signupSchema, req.body);
 
     const existing = await prisma.user.findUnique({
