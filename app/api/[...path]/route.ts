@@ -13,6 +13,26 @@ async function handle(request: Request): Promise<Response> {
   const url = new URL(request.url);
   const hasBody = request.method !== "GET" && request.method !== "HEAD";
   const body = hasBody ? Buffer.from(await request.arrayBuffer()) : undefined;
+  const contentType = request.headers.get("content-type")?.toLowerCase() ?? "";
+
+  // Pass JSON as an object through the API Gateway event. This keeps the
+  // payload intact when serverless-http reconstructs the Express request;
+  // binary uploads retain their base64 representation.
+  let eventBody: string | Record<string, unknown> | unknown[] | undefined;
+  let isBase64Encoded = false;
+  if (body) {
+    if (contentType.includes("application/json")) {
+      const rawBody = body.toString("utf8");
+      try {
+        eventBody = JSON.parse(rawBody) as Record<string, unknown> | unknown[];
+      } catch {
+        eventBody = rawBody;
+      }
+    } else {
+      eventBody = body.toString("base64");
+      isBase64Encoded = true;
+    }
+  }
 
   const result = await expressHandler(
     {
@@ -30,7 +50,7 @@ async function handle(request: Request): Promise<Response> {
           userAgent: request.headers.get("user-agent") ?? "",
         },
       },
-      ...(body ? { body: body.toString("base64"), isBase64Encoded: true } : {}),
+      ...(eventBody !== undefined ? { body: eventBody, isBase64Encoded } : {}),
     } as never,
     {} as never,
   );
