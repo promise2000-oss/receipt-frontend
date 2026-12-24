@@ -1,0 +1,17 @@
+{
+  "name": "visionarygene-receipt-api",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @eleos/shared && npm run db:generate --workspace @eleos/api && npm run build --workspace @eleos/api",
+    "typecheck": "npm run typecheck --workspace @eleos/shared && npm run typecheck --workspace @eleos/api",
+    "test": "npm run test --workspace @eleos/api"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

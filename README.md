@@ -432,7 +432,7 @@ cp .env.example .env.local   # then adjust if the API moves
 ```
 
 ```dotenv
-API_URL=https://receipt-backend-1-biue.onrender.com/api
+API_URL=https://receipt-api.vercel.app/api
 ```
 
 `API_URL` is read by `next.config.ts` **and** by `src/lib/server/brand.ts`
@@ -440,7 +440,9 @@ API_URL=https://receipt-backend-1-biue.onrender.com/api
 
 ### Why the `/api/*` proxy exists
 
-`next.config.ts` rewrites `/api/:path*` → `${API_URL}/:path*`:
+When `API_URL` is set, `next.config.ts` rewrites `/api/:path*` →
+`${API_URL}/:path*`. Without it, the local Next.js API route remains available
+for development.
 
 ```ts
 async rewrites() {
@@ -448,16 +450,29 @@ async rewrites() {
 }
 ```
 
-The API's session cookie `el_session` is **`SameSite=Lax`**, so a direct
-browser call from `localhost:3000` to the API host is cross-site: the cookie is
-sent on the first request but dropped on subsequent ones, so signup returns
-`201` and the very next `GET /auth/me` returns `401`. Proxying through Next
-keeps the request **same-origin**, so the browser attaches the cookie normally.
+The API's session cookie `el_session` is **`SameSite=Lax`**. Proxying through
+Next keeps requests same-origin even though the API is deployed as its own
+Vercel project, so the browser attaches the cookie normally. The backend must
+allow the frontend origin with `API_ORIGIN`.
 
 Because of the rewrite, `src/lib/api.ts` calls **relative** paths
 (`/auth/me`, `/receipts`, …) with `credentials: "same-origin"` — it never
 builds an absolute URL. Signed logo URLs returned by the API (`/api/files/…`)
 resolve back through the same proxy.
+
+### Separate Vercel backend
+
+The Express API is deployed from the `backend/` project root as its own Vercel
+project. That root owns a workspace containing the existing API and shared
+packages. Configure the backend project's Root Directory as `backend`, then
+set its environment values from `backend/.env.example`. The frontend project's
+`API_URL` must point to the backend's production URL and end in `/api`.
+
+The backend requires a PostgreSQL `DATABASE_URL`, a `JWT_SECRET` with at least
+32 characters, an `API_ORIGIN` matching the frontend's production origin, and
+a `BLOB_READ_WRITE_TOKEN` from Vercel Blob. Set `PUBLIC_API_BASE_URL` to the
+backend origin so verification and file links resolve to the API. Leave SMTP
+settings unset to keep email delivery in console mode.
 
 ### What `src/lib/api.ts` does
 

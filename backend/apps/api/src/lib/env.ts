@@ -26,11 +26,11 @@ function loadEnvFile(): string | null {
 loadEnvFile();
 
 /**
- * The Vercel Marketplace integration prefixes connection variables with the
- * connection name. Prefer that Neon URL in Vercel and refuse to fall back to a
- * potentially stale Render DATABASE_URL. Prisma also reads DATABASE_URL from
- * process.env directly, so set the alias before either Prisma or app config is
- * initialized.
+ * Accept both a standard DATABASE_URL and Vercel Marketplace connection
+ * variables. Existing deployments may still have the old named Neon
+ * connection, while the standalone API project can use DATABASE_URL directly.
+ * Prisma reads DATABASE_URL from process.env, so set the alias before either
+ * Prisma or app config is initialized.
  */
 if (process.env.VERCEL && process.env.VERCEL !== "0") {
   const connectionPrefix =
@@ -38,6 +38,9 @@ if (process.env.VERCEL && process.env.VERCEL !== "0") {
       ? "RECEIPT_FRONTEND_POSTGRES"
       : "RECEIPT_FRONTEND_PREVIEW";
   const vercelPostgresUrl =
+    process.env.DATABASE_URL ??
+    process.env.POSTGRES_PRISMA_URL ??
+    process.env.POSTGRES_URL ??
     process.env[`${connectionPrefix}_POSTGRES_PRISMA_URL`] ??
     process.env[`${connectionPrefix}_DATABASE_URL`] ??
     process.env[`${connectionPrefix}_POSTGRES_URL`];
