@@ -14,8 +14,8 @@ const apiOrigin = (process.env.API_URL ?? "").replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   async rewrites() {
-    if (!apiOrigin) return [];
-    return [{ source: "/api/:path*", destination: `${apiOrigin}/:path*` }];
+    // Vercel's vercel.json handles /api rewrites; keep this empty.
+    return [];
   },
 };
 
