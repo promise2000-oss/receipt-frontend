@@ -28,7 +28,7 @@ import { createDocsRouter, DOCS_PATH } from "./openapi";
 export function createApp(): Express {
   const app = express();
 
-  // Behind Render's router (and any reverse proxy) in production.
+  // Behind Vercel's edge router in production.
   app.set("trust proxy", 1);
   if (!env.isProd) app.set("json spaces", 2);
 

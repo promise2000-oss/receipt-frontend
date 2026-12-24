@@ -86,9 +86,8 @@ export const env = {
 
   /**
    * The API is the only listener, so it has to answer on whatever port the
-   * platform assigns. Render (and most PaaS providers) set `PORT`; `API_PORT`
-   * still wins when set explicitly, which is how docker-compose and the local
-   * dev server keep 4000.
+   * platform assigns. Vercel invokes this as a request handler; `PORT` is
+   * used only by the local Express development server.
    */
   port: int("API_PORT", int("PORT", 4000)),
   origins: optional(
@@ -96,7 +95,7 @@ export const env = {
     [siteUrl, deploymentOrigin, productionOrigin].filter(Boolean).join(","),
   )
     .split(",")
-    .map((o) => o.trim().replace(/\\/+$/, ""))
+    .map((o) => o.trim())
     .filter(Boolean),
 
   jwtSecret: JWT_SECRET,
