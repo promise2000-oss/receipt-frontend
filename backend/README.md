@@ -33,3 +33,5 @@ After the backend has a production URL, set the frontend project's `API_URL`
 to `https://<backend-production-domain>/api` and redeploy the frontend. The
 frontend keeps using same-origin `/api/*` requests; Next.js forwards them to
 this backend, including the session cookie.
+
+Vercel's API function limit is 4.5 MB per request/response. The current upload routes enforce a 3 MB file limit, which fits within that platform limit.
