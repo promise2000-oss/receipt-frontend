@@ -1,9 +1,10 @@
 import express from "express";
-import { createApp } from "./apps/api/src/app";
+// The API workspace is compiled to CommonJS by the root build. Loading that
+// output avoids Node ESM's extensionless source import resolution at runtime.
+import apiModule from "./apps/api/dist/app.js";
 
-// Keep Express construction in the project entrypoint so Vercel's Express
-// preset can detect the app. Mount the existing API without changing its /api
-// routes, which the frontend rewrite forwards to this project.
+const createApp = (apiModule as { createApp: () => ReturnType<typeof express> }).createApp;
+
 const app = express();
 app.use(createApp());
 
