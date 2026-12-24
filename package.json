@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "postinstall": "npm run db:generate --workspace @eleos/api"
   },
   "dependencies": {
     "lucide-react": "^1.48.0",
@@ -31,5 +32,12 @@
     "typescript": "^5",
     "vite": "^8.3.4",
     "vitest": "^5.0.3"
+  },
+  "workspaces": [
+    "backend/packages/*",
+    "backend/apps/*"
+  ],
+  "engines": {
+    "node": "22.x"
   }
 }
