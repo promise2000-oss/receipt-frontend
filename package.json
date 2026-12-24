@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "postinstall": "npm run db:generate --workspace @eleos/api"
+    "postinstall": "npm run build --workspace @eleos/shared && npm run db:generate --workspace @eleos/api"
   },
   "dependencies": {
     "lucide-react": "^1.48.0",
