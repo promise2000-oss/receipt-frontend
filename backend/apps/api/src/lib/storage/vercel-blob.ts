@@ -1,5 +1,6 @@
 import { del, get, put } from "@vercel/blob";
 import { Readable } from "node:stream";
+import type { ReadableStream as NodeReadableStream } from "node:stream/web";
 import { signFileToken } from "../tokens";
 import type { Storage, StoredObject } from "./types";
 
@@ -21,7 +22,7 @@ export class VercelBlobStorage implements Storage {
     const result = await get(key, { access: "private" });
     if (result?.statusCode !== 200) return null;
     return {
-      stream: Readable.fromWeb(result.stream as ReadableStream<Uint8Array>),
+      stream: Readable.fromWeb(result.stream as unknown as NodeReadableStream<Uint8Array>),
       contentType: result.blob.contentType,
     };
   }
