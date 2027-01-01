@@ -7,17 +7,17 @@
  */
 export const BRAND = {
   /** Cream / ivory page background */
-  cream: "#FBF7EE",
+  cream: "#FFFFFF",
   /** Black header band + primary text */
   ink: "#111111",
   /** Gold accent — rules, totals, paid badge */
-  gold: "#B8912F",
+  gold: "#087F5B",
   /** Gold-light — hover + highlight states */
-  goldLight: "#D9B45C",
+  goldLight: "#35BD91",
   /** Secondary text */
-  muted: "#6B6459",
+  muted: "#65717E",
   /** Hairline rule colour */
-  rule: "#E7DFCE",
+  rule: "#E2E7EC",
 } as const;
 
 /** Every currency the receipt builder offers out of the box. */
