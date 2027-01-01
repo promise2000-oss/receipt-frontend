@@ -21,7 +21,7 @@ import { ButtonLink } from "@/components/ui/Button";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "VisionaryGene is free to use today. Create a workspace, issue receipts and invoices, and export branded documents at no cost.",
+    "Folio is free to use today. Create a workspace, issue receipts and invoices, and export branded documents at no cost.",
   alternates: { canonical: canonical("/pricing") },
   robots: { index: false, follow: true },
 };
@@ -43,7 +43,7 @@ export default function PricingPage() {
       <PageIntro
         eyebrow="Pricing"
         title="Free, and we mean it"
-        description="VisionaryGene does not charge anything today. Every capability below is available to every workspace at no cost, and no card is needed to sign up."
+        description="Folio does not charge anything today. Every capability below is available to every workspace at no cost, and no card is needed to sign up."
       />
 
       <section aria-labelledby="plan-heading" className="border-b border-vg-border">
@@ -53,7 +53,7 @@ export default function PricingPage() {
               id="plan-heading"
               className="text-2xl font-semibold tracking-tight text-vg-white"
             >
-              VisionaryGene
+              Folio
             </h2>
             <p className="mt-4 flex items-baseline gap-2">
               <span className="text-5xl font-semibold tracking-tight text-vg-white">
