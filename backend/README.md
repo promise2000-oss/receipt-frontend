@@ -1,4 +1,4 @@
-# VisionaryGene Receipt API
+# Folio API
 
 This folder is the root of the standalone Vercel backend project. It deploys
 the existing Express API and shared package as a Node.js Function. Its routes

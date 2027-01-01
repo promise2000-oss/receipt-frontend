@@ -55,7 +55,7 @@ async function main(): Promise<void> {
       address: "No. 4, Owobamigbe Street, Ala Garage, Nepa, Akure",
       currency: "NGN",
       brand_primary: "#111111",
-      brand_accent: "#B8912F",
+      brand_accent: "#087F5B",
       number_prefix: "ES",
     },
   });

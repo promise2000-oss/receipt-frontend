@@ -6,7 +6,7 @@ export function Card({ className, children }: { className?: string; children: Re
   return (
     <section
       className={cn(
-        "rounded-card border border-vg-border bg-vg-surface-2",
+        "rounded-card border border-vg-border bg-vg-surface-2 shadow-[var(--folio-shadow-card)]",
         className,
       )}
     >

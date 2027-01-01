@@ -8,7 +8,7 @@
  */
 const FAQS = [
   {
-    question: "What does VisionaryGene do?",
+    question: "What does Folio do?",
     answer:
       "It is receipt and invoicing software. You create receipts and invoices for your business, record payments against invoices, and export any document as a branded PDF or a high-resolution image.",
   },

@@ -29,7 +29,7 @@ export default function ReceiptsPage() {
       <PageIntro
         eyebrow="Receipts"
         title="A receipt that looks like it came from a real company"
-        description="Most receipt tools produce a plain slip. VisionaryGene puts your logo, your colours and your business details on the document — on screen, on paper, and in the file you send."
+        description="Most receipt tools produce a plain slip. Folio puts your logo, your colours and your business details on the document — on screen, on paper, and in the file you send."
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <ButtonLink href="/signup" size="lg">
@@ -76,7 +76,7 @@ export default function ReceiptsPage() {
           </h2>
           <p className="mt-4 leading-relaxed text-vg-text-muted">
             Once a receipt has been given to a customer, changing it would
-            quietly rewrite what they were told. VisionaryGene freezes a
+            quietly rewrite what they were told. Folio freezes a
             receipt the moment it is issued, and the only correction is to void
             it with a recorded reason and issue a replacement that links back to
             the original. The voided receipt stays in your history, struck

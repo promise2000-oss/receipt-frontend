@@ -125,17 +125,17 @@ describe("invoice money rules", () => {
 });
 
 describe("watermark configuration", () => {
-  it("defaults to VISIONARYGENE at the platform opacity", () => {
+  it("defaults to FOLIO at the platform opacity", () => {
     const config = resolveWatermark(undefined);
     expect(config.enabled).toBe(true);
     // The brand spelling is a hard requirement — assert it exactly.
-    expect(config.text).toBe("VISIONARYGENE");
+    expect(config.text).toBe("FOLIO");
     expect(config.text).toBe(DEFAULT_WATERMARK_TEXT);
     expect(config.opacity).toBe(8);
   });
 
   it("falls back to the platform name rather than rendering nothing", () => {
-    expect(resolveWatermark({ text: "   " }).text).toBe("VISIONARYGENE");
+    expect(resolveWatermark({ text: "   " }).text).toBe("FOLIO");
   });
 
   it("honours a tenant's own text", () => {
@@ -153,8 +153,8 @@ describe("watermark configuration", () => {
   });
 
   it("scales the type down as the text gets longer", () => {
-    expect(watermarkFontSize("VISIONARYGENE")).toBeGreaterThanOrEqual(34);
-    expect(watermarkFontSize("A")).toBeGreaterThan(watermarkFontSize("VISIONARYGENE"));
+    expect(watermarkFontSize("FOLIO")).toBeGreaterThanOrEqual(34);
+    expect(watermarkFontSize("A")).toBeGreaterThan(watermarkFontSize("FOLIO"));
   });
 });
 
@@ -187,13 +187,13 @@ describe("watermark in the rendered document", () => {
     },
   };
 
-  it("renders VISIONARYGENE into the receipt HTML", () => {
+  it("renders FOLIO into the receipt HTML", () => {
     const html = renderReceiptHtml(data);
-    expect(html).toContain("VISIONARYGENE");
+    expect(html).toContain("FOLIO");
     expect(html).toContain("vg-watermark");
   });
 
-  it("renders VISIONARYGENE into the invoice HTML", () => {
+  it("renders FOLIO into the invoice HTML", () => {
     const html = renderInvoiceHtml({
       business: data.business,
       invoice: {
@@ -209,7 +209,7 @@ describe("watermark in the rendered document", () => {
         status: "issued",
       },
     });
-    expect(html).toContain("VISIONARYGENE");
+    expect(html).toContain("FOLIO");
   });
 
   it("rotates diagonally and stays faint", () => {
@@ -240,7 +240,7 @@ describe("watermark in the rendered document", () => {
   it("uses the tenant's own text when configured", () => {
     const html = renderReceiptHtml({ ...data, watermark: { text: "Acme Supplies" } });
     expect(html).toContain("Acme Supplies");
-    expect(html).not.toContain(">VISIONARYGENE<");
+    expect(html).not.toContain(">FOLIO<");
   });
 
   it("escapes watermark text rather than injecting it as markup", () => {
@@ -794,7 +794,7 @@ describe("watermark in the exported PDF", () => {
     const base = longInvoice(60);
 
     const withMark = await pdfContentLengths(
-      renderInvoiceHtml({ ...base, watermark: { enabled: true, text: "VISIONARYGENE", opacity: 8 } }),
+      renderInvoiceHtml({ ...base, watermark: { enabled: true, text: "FOLIO", opacity: 8 } }),
     );
     const without = await pdfContentLengths(renderInvoiceHtml({ ...base, watermark: { enabled: false } }));
 
@@ -851,7 +851,7 @@ describe("watermark settings", () => {
       .set("Cookie", t.cookie);
 
     expect(doc.text).toContain("Acme Supplies");
-    expect(doc.text).not.toContain(">VISIONARYGENE<");
+    expect(doc.text).not.toContain(">FOLIO<");
   });
 
   it("can be switched off and then produces no watermark at all", async () => {

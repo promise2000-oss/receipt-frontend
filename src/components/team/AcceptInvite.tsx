@@ -8,6 +8,7 @@ import { api } from "@/lib/api";
 import { Button } from "@/components/ui/Button";
 import { Field, TextInput } from "@/components/ui/Field";
 import { describeError } from "@/components/ui/Toast";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 /**
  * Redeem an invitation and create the account.
@@ -151,7 +152,8 @@ export function AcceptInvite({ token }: { token: string | null }) {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="app-bg flex min-h-dvh flex-col items-center justify-center px-4 py-12 sm:px-6">
+    <div className="app-bg relative flex min-h-dvh flex-col items-center justify-center px-4 py-12 sm:px-6">
+      <div className="absolute right-4 top-4 sm:right-6 sm:top-6"><ThemeToggle /></div>
       <div className="w-full max-w-md rounded-card border border-vg-border bg-vg-surface-2 p-7">
         {children}
       </div>

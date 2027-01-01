@@ -92,11 +92,11 @@ const q = (
 export const openApiSpec: Json = {
   openapi: "3.1.0",
   info: {
-    title: "Eleosstyles Receipt System API",
+    title: "Folio Receipt System API",
     version: "1.0.0",
     summary: "Create, brand, send and track sales receipts.",
     description: [
-      "API behind the Eleosstyles receipt tool: businesses, customers, receipts,",
+      "API behind the Folio receipt tool: businesses, customers, receipts,",
       "branded PDFs and expiring share links.",
       "",
       "**Authentication.** Everything except `auth/signup`, `auth/login`,",

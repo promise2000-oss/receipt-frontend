@@ -102,7 +102,7 @@ function NoFeedbackYet() {
         No customer feedback published yet
       </h3>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-vg-text-muted">
-        We publish what customers actually say about VisionaryGene, in their
+        We publish what customers actually say about Folio, in their
         own words, and we will not write it for them. There is no feedback to
         show yet, so this section stays empty rather than carrying a quote
         nobody said.
@@ -129,7 +129,7 @@ export function CustomerStories() {
             What the product is for, and what customers say
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-vg-text-muted">
-            The first four describe VisionaryGene itself and link to the page
+            The first four describe Folio itself and link to the page
             that backs each one. The last is reserved for what a customer has
             told us — shown only when they have said it.
           </p>

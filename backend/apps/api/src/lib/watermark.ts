@@ -5,7 +5,7 @@ import {
 } from "@eleos/shared";
 
 /**
- * The VisionaryGene document watermark.
+ * The Folio document watermark.
  *
  * This is painted into the HTML template that Puppeteer turns into the PDF,
  * so it is a real layer of the exported file — not a CSS overlay the browser
@@ -58,7 +58,7 @@ export function watermarkCss(enabled = true): string {
   if (!enabled) return "";
 
   return `
-  /* ---- VisionaryGene watermark -----------------------------------------
+  /* ---- Folio watermark -----------------------------------------
      absolute on screen (centred in the document box), fixed in print so
      Chromium repeats it on every page. Behind everything: z-index 0. */
   .vg-watermark {

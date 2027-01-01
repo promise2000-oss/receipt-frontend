@@ -64,7 +64,7 @@ export interface DocumentData {
   /** Pre-encoded QR as a data: URL (see lib/qr.ts). */
   qr_data_url?: string | null;
   /**
-   * The tenant's watermark settings. Omitted means "on, VISIONARYGENE, 8%" —
+   * The tenant's watermark settings. Omitted means "on, FOLIO, 8%" —
    * see `resolveWatermark` — so a caller that predates the feature still gets
    * the platform default rather than an unwatermarked document.
    */
@@ -123,7 +123,7 @@ function row(label: string, value: string, cls = ""): string {
 export function renderReceiptHtml(input: DocumentData): string {
   const { business, receipt } = input;
   const primary = business.brand_primary || "#111111";
-  const accent = business.brand_accent || "#B8912F";
+  const accent = business.brand_accent || "#087F5B";
   const currency = business.currency || "NGN";
   const logo = input.logo_data_url ?? business.logo_data_url ?? null;
   const qr = input.qr_data_url ?? null;
@@ -160,15 +160,15 @@ export function renderReceiptHtml(input: DocumentData): string {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Receipt ${esc(receipt.receipt_number)} — ${esc(business.name)}</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
   :root {
     --primary: ${primary};
     --accent: ${accent};
-    --cream: #FBF7EE;
+    --cream: #FFFFFF;
     --ink: #111111;
-    --muted: #6B6459;
-    --rule: #E7DFCE;
+    --muted: #65717E;
+    --rule: #E2E7EC;
   }
 
   * { box-sizing: border-box; }
@@ -228,12 +228,12 @@ export function renderReceiptHtml(input: DocumentData): string {
     border-radius: 10px;
     border: 1px solid var(--accent);
     display: flex; align-items: center; justify-content: center;
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
     font-size: 24px; color: var(--accent);
     flex: none;
   }
   .wordmark {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
     font-size: 25px;
     font-weight: 600;
     letter-spacing: 0.4px;
@@ -255,7 +255,7 @@ export function renderReceiptHtml(input: DocumentData): string {
     color: rgba(251, 247, 238, 0.62); font-weight: 500;
   }
   .band-right .number {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
     font-size: 22px; font-weight: 600; color: var(--accent);
     margin-top: 4px; letter-spacing: 1px;
   }
@@ -304,7 +304,7 @@ export function renderReceiptHtml(input: DocumentData): string {
   .pill-paid { background: var(--accent); color: var(--cream); }
   .pill-partial { background: transparent; color: var(--accent); border: 1.2px solid var(--accent); }
   .pill-pending { background: transparent; color: var(--muted); border: 1.2px solid #B9B2A4; }
-  .pill-void { background: #EFE7D6; color: #8A8172; border: 1.2px solid #8A8172; }
+  .pill-void { background: #EEF1F4; color: #65717E; border: 1.2px solid #65717E; }
 
   /* ---- Itemised table -------------------------------------------------- */
   table { width: 100%; border-collapse: collapse; margin-top: 24px; }
@@ -371,7 +371,7 @@ export function renderReceiptHtml(input: DocumentData): string {
     font-weight: 600;
   }
   .total-row .value {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
     font-size: 26px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -410,7 +410,7 @@ export function renderReceiptHtml(input: DocumentData): string {
     align-items: flex-end;
   }
   .footer .thanks {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
     font-size: 15px;
     color: var(--ink);
     margin-bottom: 7px;
@@ -475,7 +475,7 @@ export function renderReceiptHtml(input: DocumentData): string {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%) rotate(-18deg);
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
     font-size: 128px;
     font-weight: 700;
     letter-spacing: 14px;
@@ -615,7 +615,7 @@ ${watermark.css}
               published returns policy. Please retain this receipt for your records.
               Issued electronically.
             </div>
-            <div class="powered">Powered by <b>VisionaryGene</b></div>
+            <div class="powered">Powered by <b>Visionary Gene</b></div>
           </div>
           <div class="footer-side">
             ${

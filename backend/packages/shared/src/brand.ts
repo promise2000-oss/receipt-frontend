@@ -1,23 +1,23 @@
 /**
- * Brand tokens for the Eleosstyles Receipt System.
+ * Brand tokens for Folio's receipt and invoice documents.
  *
- * The cream / black / gold palette is used by both the Next.js UI and the
- * server-rendered receipt document, so it lives here to guarantee the screen
- * and the printed PDF can never drift apart.
+ * Neutral paper, ink, emerald accent and rule colours are shared by the
+ * server-rendered receipt and invoice documents to keep screen previews and
+ * exported PDFs visually consistent.
  */
 export const BRAND = {
-  /** Cream / ivory page background */
-  cream: "#FBF7EE",
+  /** White document background */
+  cream: "#FFFFFF",
   /** Black header band + primary text */
   ink: "#111111",
-  /** Gold accent — rules, totals, paid badge */
-  gold: "#B8912F",
-  /** Gold-light — hover + highlight states */
-  goldLight: "#D9B45C",
+  /** Emerald accent — rules, totals, paid badge */
+  gold: "#087F5B",
+  /** Light emerald — hover + highlight states */
+  goldLight: "#35BD91",
   /** Secondary text */
-  muted: "#6B6459",
+  muted: "#65717E",
   /** Hairline rule colour */
-  rule: "#E7DFCE",
+  rule: "#E2E7EC",
 } as const;
 
 /** Every currency the receipt builder offers out of the box. */
@@ -61,7 +61,7 @@ export function currencySymbol(code: string): string {
  * an organization changes it. It is a single source of truth so the API, the
  * document template and the tests cannot drift onto different spellings.
  */
-export const DEFAULT_WATERMARK_TEXT = "VISIONARYGENE";
+export const DEFAULT_WATERMARK_TEXT = "FOLIO";
 
 /**
  * The default is deliberately faint. The watermark identifies the platform;

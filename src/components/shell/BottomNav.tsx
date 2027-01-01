@@ -11,7 +11,7 @@ export function BottomNav() {
 
   return (
     <nav
-      className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-tallyra-border bg-tallyra-bg-surface lg:hidden"
+      className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-tallyra-border bg-tallyra-bg-surface/95 backdrop-blur lg:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       aria-label="Main navigation"
     >

@@ -1,10 +1,10 @@
-# VisionaryGene — Receipt Platform
+# Folio — Receipt Platform
 
 A clean, mobile-first, **multi-tenant** receipt management UI. Each organization
 gets its own workspace — its own name, logo, contact details, brand colours,
 customers, and receipts — and every one of those flows automatically into the
 receipt, the printout, the PDF, and the browser tab. The platform is attributed
-quietly: **Powered by VisionaryGene**.
+quietly: **Powered by Visionary Gene**.
 
 Built with **Next.js (App Router) · TypeScript · Tailwind CSS v4**.
 
@@ -33,7 +33,7 @@ npm run test    # Vitest (brand/identity unit tests)
 | --- | --- |
 | `/signup` | Create an organization — org name, your name, email, password |
 | `/login` | Sign in to an existing organization |
-| `/` | Dashboard — today / week / month totals + recent receipts |
+| `/dashboard` | Dashboard — today / week / month totals + recent receipts |
 | `/receipts/new` | Issue a receipt — customer picker, live line totals, discount, payment status |
 | `/receipts` | History — search, date & status filters (Paid / Partial / Pending / Void) |
 | `/receipts/[id]` | Receipt document — export as PDF/PNG, native share, WhatsApp, email, copy link; duplicate or void |
@@ -76,7 +76,7 @@ one whose session check fails, simply stays on the marketing page.
 ### SEO implementation
 
 - **Titles and descriptions** are distinct per page; the root layout supplies
-  `%s · VisionaryGene` as the template, so two pages can never collide on a
+  `%s · Folio` as the template, so two pages can never collide on a
   `<title>`.
 - **Canonical URLs** are emitted on every indexable page from a single
   `canonical()` helper, so they cannot drift from the served URL.
@@ -241,13 +241,13 @@ renders, and every export goes through the server:
 
 ## Document watermark
 
-Every generated receipt and invoice carries a faint diagonal **VISIONARYGENE**
+Every generated receipt and invoice carries a faint diagonal **FOLIO**
 mark, painted into the HTML template that Puppeteer turns into the PDF — so it
 is a real layer of the exported file, not a browser overlay.
 
 | Property | Value |
 | --- | --- |
-| Text | `VISIONARYGENE` (spelled exactly) |
+| Text | `FOLIO` (spelled exactly) |
 | Rotation | −38°, inside the 35–45° band |
 | Opacity | 8% by default, capped at 25% |
 | Layer | Behind the header band, table and totals |
@@ -279,7 +279,7 @@ The `Business` record **is** the organization. There is no second tenant model.
 - Browser titles come from the framework's metadata system
   (`generateMetadata` → `pageTitle(section)` in `src/lib/server/brand.ts`),
   e.g. `ABC Pharmacy — Receipts`, `ABC Pharmacy — Settings`. Signed-out pages
-  fall back to `… · VisionaryGene`. The server helper reads the session cookie,
+  fall back to `… · Folio`. The server helper reads the session cookie,
   memoizes per request, and keeps a short process cache so navigating does not
   call the API once per view.
 - **Logo-derived colour is optional and limited.** Uploading a logo samples its
@@ -387,7 +387,7 @@ receipt always agree.
 
 ## Brand assets
 
-The VisionaryGene mark is derived from the source artwork and committed as
+The Folio mark is derived from the source artwork and committed as
 files, so nothing is generated at build time and no image CDN is involved.
 
 | File | Purpose |
@@ -396,7 +396,7 @@ files, so nothing is generated at build time and no image CDN is involved.
 | `app/apple-icon.png` | iOS home-screen icon (180px, square — iOS masks it) |
 | `app/opengraph-image.png` | Social/link preview card (1200×630) |
 | `public/brand/mark.png` | The mark on transparent — used by `Logo.tsx` |
-| `public/brand/logo-lockup.png` | Mark over the `VISIONARYGENE` wordmark, on black |
+| `public/brand/logo-lockup.png` | Mark over the `FOLIO` wordmark, on black |
 
 Two decisions are baked into those files:
 

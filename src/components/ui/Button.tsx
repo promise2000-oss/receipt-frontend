@@ -14,7 +14,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
     "border border-tallyra-border bg-transparent text-tallyra-text-primary hover:bg-tallyra-bg-input",
   /* Tertiary: no border, accent text. */
   ghost:
-    "bg-transparent text-tallyra-accent hover:bg-tallyra-bg-input hover:text-tallyra-white",
+    "bg-transparent text-tallyra-accent hover:bg-tallyra-bg-input hover:text-tallyra-text-primary",
   /* Destructive — outline in error red. */
   danger:
     "border border-tallyra-error text-tallyra-error hover:bg-tallyra-error/12",
@@ -28,7 +28,7 @@ const SIZES: Record<ButtonSize, string> = {
 };
 
 const BASE =
-  "inline-flex select-none items-center justify-center rounded-button font-medium tracking-[0.01em] transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex select-none items-center justify-center rounded-button font-medium tracking-[0.01em] transition-[background-color,border-color,color,box-shadow,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vg-accent-text focus-visible:ring-offset-2 focus-visible:ring-offset-vg-surface-1 disabled:pointer-events-none disabled:opacity-50 active:translate-y-px";
 
 function buttonClasses(
   variant: ButtonVariant,

@@ -27,14 +27,12 @@ const HEX = /^#([0-9a-f]{6})$/i;
 /**
  * Defaults for a brand-new organization.
  *
- * The band stays near-black rather than taking brand red: `safeAccent()`
- * solves the accent *against* the band, and on a `#B71C1C` band the brand
- * accent comes out washed to `#f4d0c3`. A dark band with a warm accent reads
- * correctly and prints cleanly. The accent itself is the VisionaryGene
- * orange-red, repaired to `#d75121` on that band.
+ * The document band stays near-black and uses Folio emerald as its accent.
+ * The accent is checked against the selected primary colour before saving,
+ * so the receipt and invoice remain readable with customer-selected colours.
  */
 const DEFAULT_PRIMARY = "#111111";
-const DEFAULT_ACCENT = "#D4430F";
+const DEFAULT_ACCENT = "#087F5B";
 /** `POST /business/logo` rejects anything larger. */
 const MAX_LOGO_BYTES = 3 * 1024 * 1024;
 
@@ -45,7 +43,7 @@ const MAX_LOGO_BYTES = 3 * 1024 * 1024;
  * these exist so the control can explain its own bounds before a round trip,
  * not so the client can decide them.
  */
-const DEFAULT_WATERMARK_TEXT = "VISIONARYGENE";
+const DEFAULT_WATERMARK_TEXT = "FOLIO";
 const DEFAULT_WATERMARK_OPACITY = 8;
 const MAX_WATERMARK_OPACITY = 25;
 

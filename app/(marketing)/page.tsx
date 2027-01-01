@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { canonical } from "@/lib/site";
+import { canonical, SITE_ORIGIN } from "@/lib/site";
 import { HeroSection } from "@/components/marketing/HeroSection";
 import { FeatureGrid } from "@/components/marketing/FeatureGrid";
 import { HowItWorks } from "@/components/marketing/HowItWorks";
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   alternates: { canonical: canonical("/") },
   openGraph: {
     url: canonical("/"),
-    title: "VisionaryGene — Receipt & Invoicing Software for Your Business",
+    title: "Folio — Receipt & Invoicing Software for Your Business",
     description:
       "Branded receipts and invoices, payment tracking, and watermarked PDF and image export for your business.",
   },
@@ -40,19 +40,19 @@ const structuredData = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://visionarygene.com/#organization",
-      name: "VisionaryGene",
-      url: "https://visionarygene.com",
+      "@id": `${SITE_ORIGIN}/#organization`,
+      name: "Visionary Gene",
+      url: SITE_ORIGIN,
       slogan: "Future Intelligence Vision.",
       description:
         "Provider of receipt and invoicing software for small businesses.",
     },
     {
       "@type": "WebSite",
-      "@id": "https://visionarygene.com/#website",
-      url: "https://visionarygene.com",
-      name: "VisionaryGene",
-      publisher: { "@id": "https://visionarygene.com/#organization" },
+      "@id": `${SITE_ORIGIN}/#website`,
+      url: SITE_ORIGIN,
+      name: "Folio",
+      publisher: { "@id": `${SITE_ORIGIN}/#organization` },
       inLanguage: "en",
     },
     {
@@ -63,13 +63,13 @@ const structuredData = {
        * be a structured-data violation Google penalises.
        */
       "@type": "SoftwareApplication",
-      "@id": "https://visionarygene.com/#app",
-      name: "VisionaryGene",
+      "@id": `${SITE_ORIGIN}/#app`,
+      name: "Folio",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       description:
         "Multi-tenant receipt and invoicing software with payment tracking, branded PDF and image export, and tenant-separated data.",
-      publisher: { "@id": "https://visionarygene.com/#organization" },
+      publisher: { "@id": `${SITE_ORIGIN}/#organization` },
       offers: {
         "@type": "Offer",
         price: "0",

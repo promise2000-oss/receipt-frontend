@@ -17,7 +17,7 @@ const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with the VisionaryGene team about receipts, invoicing, exports or anything else in the product.",
+    "Get in touch with the Folio team about receipts, invoicing, exports or anything else in the product.",
   alternates: { canonical: canonical("/contact") },
 };
 

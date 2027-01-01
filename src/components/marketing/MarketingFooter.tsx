@@ -1,13 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 
-/**
- * The public site footer.
- *
- * Navigation is rendered here as well as in the header, deliberately: these
- * are the internal links a crawler discovers on a single page, which is how a
- * new site gets crawled without a sitemap being read first.
- */
 export function MarketingFooter({
   nav,
 }: {
@@ -17,30 +10,24 @@ export function MarketingFooter({
 
   return (
     <footer className="mt-auto border-t border-vg-border bg-vg-surface-1">
-      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
-        <div className="flex flex-col gap-10 sm:flex-row sm:justify-between">
+      <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-10 sm:grid-cols-[minmax(0,1.5fr)_1fr_1fr]">
           <div className="max-w-sm">
             <Logo className="h-7 w-auto" />
-            <p className="mt-4 text-sm leading-relaxed text-vg-text-muted">
-              Branded receipts and invoices for businesses that need their
-              paperwork to look right.
+            <p className="mt-4 max-w-xs text-sm leading-6 text-vg-text-muted">
+              Clear, professional receipts and invoices for the everyday work of running a business.
             </p>
-            <p className="mt-4 text-xs uppercase tracking-[0.2em] text-vg-text-muted">
-              Future Intelligence Vision.
+            <p className="mt-4 text-xs text-vg-text-muted">
+              A product by <span className="font-medium text-vg-white">Visionary Gene</span>.
             </p>
           </div>
 
-          <nav aria-label="Footer">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-vg-white">
-              Product
-            </h2>
-            <ul className="mt-4 space-y-1">
+          <nav aria-label="Product">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-vg-white">Product</h2>
+            <ul className="mt-3 space-y-1">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="inline-flex min-h-11 items-center text-sm text-vg-text-muted transition-colors hover:text-vg-white"
-                  >
+                  <Link href={item.href} className="inline-flex min-h-10 items-center text-sm text-vg-text-muted transition-colors hover:text-vg-white">
                     {item.label}
                   </Link>
                 </li>
@@ -48,11 +35,9 @@ export function MarketingFooter({
             </ul>
           </nav>
 
-          <nav aria-label="Legal">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-vg-white">
-              Company
-            </h2>
-            <ul className="mt-4 space-y-1">
+          <nav aria-label="Company and legal">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-vg-white">Company</h2>
+            <ul className="mt-3 space-y-1">
               {[
                 { href: "/about", label: "About" },
                 { href: "/contact", label: "Contact" },
@@ -60,10 +45,7 @@ export function MarketingFooter({
                 { href: "/terms", label: "Terms of service" },
               ].map((item) => (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="inline-flex min-h-11 items-center text-sm text-vg-text-muted transition-colors hover:text-vg-white"
-                  >
+                  <Link href={item.href} className="inline-flex min-h-10 items-center text-sm text-vg-text-muted transition-colors hover:text-vg-white">
                     {item.label}
                   </Link>
                 </li>
@@ -72,10 +54,9 @@ export function MarketingFooter({
           </nav>
         </div>
 
-        <div className="mt-10 border-t border-vg-border pt-6">
-          <p className="text-xs text-vg-text-muted">
-            © {year} VisionaryGene. All rights reserved.
-          </p>
+        <div className="mt-10 flex flex-col gap-2 border-t border-vg-border pt-6 text-xs text-vg-text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} Folio. All rights reserved.</p>
+          <p>Powered by Visionary Gene.</p>
         </div>
       </div>
     </footer>

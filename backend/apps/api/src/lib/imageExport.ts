@@ -40,5 +40,5 @@ export function documentFilename(
   extension: "pdf" | "png",
 ): string {
   const safe = documentNumber.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 60);
-  return `visionarygene-${kind}-${safe}.${extension}`;
+  return `folio-${kind}-${safe}.${extension}`;
 }

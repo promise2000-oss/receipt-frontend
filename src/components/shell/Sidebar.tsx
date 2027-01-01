@@ -44,10 +44,10 @@ export function Sidebar() {
 
   return (
     <aside
-      className="no-print sticky top-16 hidden h-[calc(100dvh-4rem)] w-64 shrink-0 flex-col border-r border-tallyra-border bg-tallyra-bg-surface lg:flex"
+      className="no-print sticky top-16 hidden h-[calc(100dvh-4rem)] w-[248px] shrink-0 flex-col border-r border-tallyra-border bg-tallyra-bg-surface lg:flex"
       aria-label="Main navigation"
     >
-      <nav className="flex-1 space-y-1 overflow-y-auto p-4" aria-label="Main navigation">
+      <nav className="flex-1 space-y-1 overflow-y-auto p-3.5" aria-label="Main navigation">
         {NAV_ITEMS.map((item) => (
           <SidebarLink key={item.href} item={item} pathname={pathname} />
         ))}

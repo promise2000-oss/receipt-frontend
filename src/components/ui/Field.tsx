@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
  * so the whole field reads as lit instead of ringed.
  */
 const CONTROL =
-  "w-full rounded-control border border-vg-border bg-vg-surface-2 px-3.5 text-[15px] text-vg-white placeholder:text-vg-placeholder transition-colors focus:control-focus focus:outline-none";
+  "w-full rounded-control border border-vg-border bg-vg-surface-2 px-3.5 text-[15px] text-vg-white placeholder:text-vg-placeholder transition-[border-color,box-shadow,background-color] focus:control-focus focus:outline-none";
 
 export function Field({
   label,

@@ -5,7 +5,7 @@ import { LegalPage, LegalSection } from "@/components/marketing/LegalPage";
 export const metadata: Metadata = {
   title: "Terms of service",
   description:
-    "The terms under which VisionaryGene is provided: what the service does, what you are responsible for, and the limits of what it guarantees.",
+    "The terms under which Folio is provided: what the service does, what you are responsible for, and the limits of what it guarantees.",
   alternates: { canonical: canonical("/terms") },
 };
 
@@ -14,12 +14,12 @@ export default function TermsPage() {
     <LegalPage
       path="/terms"
       title="Terms of service"
-      description="What VisionaryGene provides, what you are responsible for, and the limits of what it guarantees."
+      description="What Folio provides, what you are responsible for, and the limits of what it guarantees."
       intro="These terms describe what the service does, what we expect of the people using it, and what we can and cannot promise."
     >
       <LegalSection heading="The service">
         <p>
-          VisionaryGene provides receipt and invoicing software. It creates
+          Folio provides receipt and invoicing software. It creates
           documents, records payments against invoices, and exports those
           documents as PDF files or images.
         </p>
