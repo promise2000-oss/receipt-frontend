@@ -1,63 +1,213 @@
 @import "tailwindcss";
 
-/* TALLYRA design tokens – colour palette */
-:root {
-  --tallyra-text-primary: #202124;
-  --tallyra-text-secondary: #6B7280;
-  --tallyra-bg-page: #F8FAFC;
-  --tallyra-bg-surface: #FFFFFF;
-  --tallyra-bg-card: #FFFFFF;
-  --tallyra-bg-input: #F1F5F9;
-  --tallyra-border: #E5E7EB;
-  --tallyra-accent: #10B981;
-  --tallyra-accent-hover: #059669;
-  --tallyra-success: #10B981;
-  --tallyra-warning: #F59E0B;
-  --tallyra-error: #EF4444;
-  --tallyra-placeholder: #9CA3AF;
-  --tallyra-muted: #6B7280;
-  --tallyra-radius-button: 8px;
-  --tallyra-radius-control: 8px;
-  --tallyra-radius-card: 12px;
+/*
+ * Premium, restrained design system.
+ * Light is the default; the user's choice is persisted on <html data-theme>.
+ * The legacy vg-* and tallyra-* names intentionally resolve to the same
+ * semantic tokens while the component library is migrated incrementally.
+ */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --vg-black: #f7f8fa;
+  --vg-white: #18212b;
+  --vg-surface-1: #ffffff;
+  --vg-surface-2: #ffffff;
+  --vg-surface-3: #eef1f4;
+  --vg-border: #e2e7ec;
+  --vg-red-900: #087f5b;
+  --vg-orange-red: #087f5b;
+  --vg-accent-text: #087f5b;
+  --vg-text-muted: #65717e;
+  --vg-placeholder: #7b8794;
+  --vg-row-hover: #f2f5f7;
+  --vg-error: #b42318;
+  --vg-success: #087f5b;
+  --vg-warning: #a15c00;
+
+  --tallyra-text-primary: var(--vg-white);
+  --tallyra-text-secondary: var(--vg-text-muted);
+  --tallyra-text-muted: var(--vg-text-muted);
+  --tallyra-bg-page: var(--vg-black);
+  --tallyra-bg-surface: var(--vg-surface-1);
+  --tallyra-bg-card: var(--vg-surface-2);
+  --tallyra-bg-input: #f1f4f6;
+  --tallyra-bg-input-hover: #e9eef1;
+  --tallyra-border: var(--vg-border);
+  --tallyra-accent: var(--vg-red-900);
+  --tallyra-accent-hover: #066b4d;
+  --tallyra-accent-active: #05583f;
+  --tallyra-success: var(--vg-success);
+  --tallyra-warning: #a15c00;
+  --tallyra-error: var(--vg-error);
+  --tallyra-placeholder: var(--vg-placeholder);
+  --tallyra-muted: var(--vg-text-muted);
+
+  --tallyra-radius-button: 9px;
+  --tallyra-radius-control: 9px;
+  --tallyra-radius-card: 14px;
 }
 
-/* Base page appearance – using CSS variables so they can be overridden per‑page */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --vg-black: #0d1218;
+  --vg-white: #f3f6f8;
+  --vg-surface-1: #121a22;
+  --vg-surface-2: #17212b;
+  --vg-surface-3: #25313d;
+  --vg-border: #2a3744;
+  --vg-red-900: #138b68;
+  --vg-orange-red: #35bd91;
+  --vg-accent-text: #59d6ac;
+  --vg-text-muted: #a3afba;
+  --vg-placeholder: #82909c;
+  --vg-row-hover: #1d2934;
+  --vg-error: #ff7777;
+  --vg-success: #48c99a;
+  --vg-warning: #f2b84b;
+
+  --tallyra-text-primary: var(--vg-white);
+  --tallyra-text-secondary: var(--vg-text-muted);
+  --tallyra-text-muted: var(--vg-text-muted);
+  --tallyra-bg-page: var(--vg-black);
+  --tallyra-bg-surface: var(--vg-surface-1);
+  --tallyra-bg-card: var(--vg-surface-2);
+  --tallyra-bg-input: #1c2833;
+  --tallyra-bg-input-hover: #253440;
+  --tallyra-border: var(--vg-border);
+  --tallyra-accent: var(--vg-red-900);
+  --tallyra-accent-hover: #20a77d;
+  --tallyra-accent-active: #087554;
+  --tallyra-success: var(--vg-success);
+  --tallyra-warning: var(--vg-warning);
+  --tallyra-error: var(--vg-error);
+  --tallyra-placeholder: var(--vg-placeholder);
+  --tallyra-muted: var(--vg-text-muted);
+}
+
+@theme inline {
+  --color-vg-black: var(--vg-black);
+  --color-vg-white: var(--vg-white);
+  --color-vg-surface-1: var(--vg-surface-1);
+  --color-vg-surface-2: var(--vg-surface-2);
+  --color-vg-surface-3: var(--vg-surface-3);
+  --color-vg-border: var(--vg-border);
+  --color-vg-red-900: var(--vg-red-900);
+  --color-vg-orange-red: var(--vg-orange-red);
+  --color-vg-accent-text: var(--vg-accent-text);
+  --color-vg-text-muted: var(--vg-text-muted);
+  --color-vg-placeholder: var(--vg-placeholder);
+  --color-vg-row-hover: var(--vg-row-hover);
+  --color-vg-error: var(--vg-error);
+  --color-vg-success: var(--vg-success);
+  --color-vg-warning: var(--vg-warning);
+
+  --color-tallyra-text-primary: var(--tallyra-text-primary);
+  --color-tallyra-text-secondary: var(--tallyra-text-secondary);
+  --color-tallyra-text-muted: var(--tallyra-text-muted);
+  --color-tallyra-bg-page: var(--tallyra-bg-page);
+  --color-tallyra-bg-surface: var(--tallyra-bg-surface);
+  --color-tallyra-bg-card: var(--tallyra-bg-card);
+  --color-tallyra-bg-input: var(--tallyra-bg-input);
+  --color-tallyra-bg-input-hover: var(--tallyra-bg-input-hover);
+  --color-tallyra-border: var(--tallyra-border);
+  --color-tallyra-accent: var(--tallyra-accent);
+  --color-tallyra-accent-hover: var(--tallyra-accent-hover);
+  --color-tallyra-accent-active: var(--tallyra-accent-active);
+  --color-tallyra-success: var(--tallyra-success);
+  --color-tallyra-warning: var(--tallyra-warning);
+  --color-tallyra-error: var(--tallyra-error);
+  --color-tallyra-placeholder: var(--tallyra-placeholder);
+  --radius-button: var(--tallyra-radius-button);
+  --radius-control: var(--tallyra-radius-control);
+  --radius-card: var(--tallyra-radius-card);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  min-width: 320px;
+  background: var(--vg-black);
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--tallyra-bg-page);
-  color: var(--tallyra-text-primary);
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.5;
+  min-height: 100%;
+  background: var(--vg-black);
+  color: var(--vg-white);
+  font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Links */
-a {
-  color: color-mix(in srgb, var(--tallyra-accent), transparent 70%);
-  text-decoration: underline;
-}
-a:hover {
-  color: var(--tallyra-accent-hover);
-}
+button, input, textarea, select { font: inherit; }
 
-/* Focus ring */
-:focus-visible {
-  outline: 2px solid var(--tallyra-accent);
-  outline-offset: 2px;
-}
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--vg-accent-text); }
 
-/* Selection */
 ::selection {
-  background: color-mix(in srgb, var(--tallyra-accent), transparent 30%);
-  color: var(--tallyra-text-primary);
+  background: color-mix(in srgb, var(--vg-accent-text), transparent 72%);
+  color: var(--vg-white);
 }
 
-/* Print – keep receipt PDF white-on-black-ink */
-@media print {
-  body {
-    background: #fff !important;
-    color: #000 !important;
+:focus-visible {
+  outline: 2px solid var(--vg-accent-text);
+  outline-offset: 3px;
+}
+
+.app-bg {
+  min-height: 100dvh;
+  background: var(--vg-black);
+  color: var(--vg-white);
+}
+
+.control-focus:focus {
+  border-color: var(--vg-accent-text);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vg-accent-text), transparent 82%);
+}
+
+.accent-shimmer {
+  background: linear-gradient(90deg, var(--vg-red-900), var(--vg-accent-text), var(--vg-red-900));
+  background-size: 200% 100%;
+  animation: accent-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes accent-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+.theme-toggle {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--vg-border);
+  border-radius: 10px;
+  background: var(--vg-surface-1);
+  color: var(--vg-text-muted);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.theme-toggle:hover {
+  border-color: var(--vg-accent-text);
+  background: var(--vg-surface-3);
+  color: var(--vg-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
+}
+
+@media print {
+  body { background: #fff !important; color: #000 !important; }
   .no-print { display: none !important; }
 }
