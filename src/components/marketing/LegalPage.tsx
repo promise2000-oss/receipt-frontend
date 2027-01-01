@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { canonical } from "@/lib/site";
+import { canonical, SITE_ORIGIN } from "@/lib/site";
 import { PageIntro } from "@/components/marketing/PageIntro";
 
 /**
@@ -28,7 +28,7 @@ export function LegalPage({
     name: title,
     description,
     url: canonical(path),
-    isPartOf: { "@id": "https://visionarygene.com/#website" },
+    isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
   };
 
   return (
