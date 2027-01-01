@@ -95,8 +95,8 @@ model Business {
   /// separate column so the two document series can never interfere.
   invoice_counter Int      @default(0)
   /// ── Document watermarking ─────────────────────────────────────────────
-  /// The Folio watermark is on by default. An
-  /// organization may set its own text or turn it off entirely; both are
+  /// The Folio watermark is on by default. An organization may set its own
+  /// text or turn it off entirely; both are
   /// owner-only settings enforced in the API, never from the client.
   watermark_enabled Boolean @default(true)
   watermark_text    String   @default("FOLIO")
