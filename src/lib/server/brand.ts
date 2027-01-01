@@ -91,7 +91,7 @@ export const getOrgName = cache(async (): Promise<string | null> => {
 });
 
 /**
- * `"ABC Pharmacy — Receipts"` when signed in, `"Receipts · VisionaryGene"`
+ * `"ABC Pharmacy — Receipts"` when signed in, `"Receipts · Folio"`
  * when not — the organization leads, the platform stays a quiet suffix.
  */
 export async function pageTitle(section: string): Promise<string> {
