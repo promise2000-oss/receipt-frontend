@@ -5,7 +5,7 @@ import { LegalPage, LegalSection } from "@/components/marketing/LegalPage";
 export const metadata: Metadata = {
   title: "Privacy policy",
   description:
-    "What VisionaryGene stores, why it is stored, who can see it inside your organization, and how long it is kept.",
+    "What Folio stores, why it is stored, who can see it inside your organization, and how long it is kept.",
   alternates: { canonical: canonical("/privacy") },
 };
 
@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       path="/privacy"
       title="Privacy policy"
       description="What we store, who inside your organization can see it, and what we do not do with it."
-      intro="VisionaryGene stores business records, so this page is specific about what those records are and who can reach them."
+      intro="Folio stores business records, so this page is specific about what those records are and who can reach them."
     >
       <LegalSection heading="What we store">
         <p>
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
       <LegalSection heading="Generated documents">
         <p>
           When you export a PDF or an image, it is rendered on the server and
-          returned directly to you. Documents carry a faint VisionaryGene
+          returned directly to you. Documents carry a faint Folio
           watermark by default. Your organization can change that text or turn it
           off in settings.
         </p>
