@@ -1,18 +1,18 @@
 /**
  * Brand tokens for Folio's receipt and invoice documents.
  *
- * The cream / black / gold palette is used by both the Next.js UI and the
- * server-rendered receipt document, so it lives here to guarantee the screen
- * and the printed PDF can never drift apart.
+ * Neutral paper, ink, emerald accent and rule colours are shared by the
+ * server-rendered receipt and invoice documents to keep screen previews and
+ * exported PDFs visually consistent.
  */
 export const BRAND = {
-  /** Cream / ivory page background */
+  /** White document background */
   cream: "#FFFFFF",
   /** Black header band + primary text */
   ink: "#111111",
-  /** Gold accent — rules, totals, paid badge */
+  /** Emerald accent — rules, totals, paid badge */
   gold: "#087F5B",
-  /** Gold-light — hover + highlight states */
+  /** Light emerald — hover + highlight states */
   goldLight: "#35BD91",
   /** Secondary text */
   muted: "#65717E",
