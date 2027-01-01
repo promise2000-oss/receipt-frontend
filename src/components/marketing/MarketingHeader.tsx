@@ -63,7 +63,7 @@ export function MarketingHeader({
             </nav>
           </details>
           <ButtonLink href="/login" variant="ghost" size="sm" className="hidden sm:inline-flex">Sign in</ButtonLink>
-          <ButtonLink href="/signup" size="sm">Get started</ButtonLink>
+          <ButtonLink href="/signup" size="sm"><span className="hidden min-[380px]:inline">Get started</span><span className="min-[380px]:hidden">Start</span></ButtonLink>
         </div>
       </div>
     </header>
