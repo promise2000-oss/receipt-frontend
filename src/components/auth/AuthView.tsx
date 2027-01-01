@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Field, TextInput } from "@/components/ui/Field";
 import { useSession } from "./SessionProvider";
 import { describeError } from "@/components/ui/Toast";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 type Mode = "signin" | "signup";
 
@@ -81,7 +82,10 @@ export function AuthView({ mode }: { mode: Mode }) {
   }
 
   return (
-    <div className="app-bg flex min-h-dvh flex-col items-center justify-center px-4 py-12 sm:px-6">
+    <div className="app-bg relative flex min-h-dvh flex-col items-center justify-center px-4 py-12 sm:px-6">
+      <div className="absolute right-4 top-4 sm:right-6 sm:top-6">
+        <ThemeToggle />
+      </div>
       <div className="w-full max-w-md">
         {/* ---- Wordmark above the card ---- */}
         <div className="mb-8 flex flex-col items-center text-center">
@@ -164,7 +168,7 @@ export function AuthView({ mode }: { mode: Mode }) {
               {busy ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2.2} aria-hidden />
-                  Creating…
+                  {mode === "signin" ? "Signing in…" : "Creating…"}
                 </>
               ) : (
                 <>
