@@ -56,7 +56,7 @@
   --vg-surface-2: #17212b;
   --vg-surface-3: #25313d;
   --vg-border: #2a3744;
-  --vg-red-900: #138b68;
+  --vg-red-900: #087554;
   --vg-orange-red: #35bd91;
   --vg-accent-text: #59d6ac;
   --vg-text-muted: #a3afba;
@@ -76,8 +76,8 @@
   --tallyra-bg-input-hover: #253440;
   --tallyra-border: var(--vg-border);
   --tallyra-accent: var(--vg-red-900);
-  --tallyra-accent-hover: #20a77d;
-  --tallyra-accent-active: #087554;
+  --tallyra-accent-hover: #066547;
+  --tallyra-accent-active: #05543d;
   --tallyra-success: var(--vg-success);
   --tallyra-warning: var(--vg-warning);
   --tallyra-error: var(--vg-error);
