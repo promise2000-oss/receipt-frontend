@@ -95,12 +95,11 @@ model Business {
   /// separate column so the two document series can never interfere.
   invoice_counter Int      @default(0)
   /// ── Document watermarking ─────────────────────────────────────────────
-  /// The VisionaryGene watermark is on by default: the platform is operated by
-  /// VisionaryGene and the documents it renders are attributed to it. An
+  /// The Folio watermark is on by default. An
   /// organization may set its own text or turn it off entirely; both are
   /// owner-only settings enforced in the API, never from the client.
   watermark_enabled Boolean @default(true)
-  watermark_text    String   @default("VISIONARYGENE")
+  watermark_text    String   @default("FOLIO")
   /// 0–100. Clamped by the update schema so a tenant can never make the
   /// watermark opaque enough to obscure its own financial figures.
   watermark_opacity Int      @default(8)
