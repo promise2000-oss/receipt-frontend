@@ -30,11 +30,11 @@ const HEX = /^#([0-9a-f]{6})$/i;
  * The band stays near-black rather than taking brand red: `safeAccent()`
  * solves the accent *against* the band, and on a `#B71C1C` band the brand
  * accent comes out washed to `#f4d0c3`. A dark band with a warm accent reads
- * correctly and prints cleanly. The accent itself is the VisionaryGene
- * orange-red, repaired to `#d75121` on that band.
+ * correctly and prints cleanly. The accent itself is the Folio
+ * emerald accent, repaired to `#d75121` on that band.
  */
 const DEFAULT_PRIMARY = "#111111";
-const DEFAULT_ACCENT = "#D4430F";
+const DEFAULT_ACCENT = "#087F5B";
 /** `POST /business/logo` rejects anything larger. */
 const MAX_LOGO_BYTES = 3 * 1024 * 1024;
 
