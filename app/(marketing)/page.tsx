@@ -64,7 +64,7 @@ const structuredData = {
        */
       "@type": "SoftwareApplication",
       "@id": `${SITE_ORIGIN}/#app`,
-      name: "Visionary Gene",
+      name: "Folio",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       description:
