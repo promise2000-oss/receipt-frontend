@@ -33,7 +33,7 @@ npm run test    # Vitest (brand/identity unit tests)
 | --- | --- |
 | `/signup` | Create an organization — org name, your name, email, password |
 | `/login` | Sign in to an existing organization |
-| `/` | Dashboard — today / week / month totals + recent receipts |
+| `/dashboard` | Dashboard — today / week / month totals + recent receipts |
 | `/receipts/new` | Issue a receipt — customer picker, live line totals, discount, payment status |
 | `/receipts` | History — search, date & status filters (Paid / Partial / Pending / Void) |
 | `/receipts/[id]` | Receipt document — export as PDF/PNG, native share, WhatsApp, email, copy link; duplicate or void |
