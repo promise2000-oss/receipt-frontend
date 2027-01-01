@@ -547,7 +547,7 @@ ${watermark.css}
               the amount owed and the payments received against it. Please quote the
               invoice number when making payment.
             </div>
-            <div class="powered">Powered by <b>VisionaryGene</b></div>
+            <div class="powered">Powered by <b>Visionary Gene</b></div>
           </div>
           <div>
             <div class="contact">${contactLines.map(esc).join("<br/>")}</div>
