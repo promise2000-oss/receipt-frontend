@@ -27,11 +27,9 @@ const HEX = /^#([0-9a-f]{6})$/i;
 /**
  * Defaults for a brand-new organization.
  *
- * The band stays near-black rather than taking brand red: `safeAccent()`
- * solves the accent *against* the band, and on a `#B71C1C` band the brand
- * accent comes out washed to `#f4d0c3`. A dark band with a warm accent reads
- * correctly and prints cleanly. The accent itself is the Folio
- * emerald accent, repaired to `#d75121` on that band.
+ * The document band stays near-black and uses Folio emerald as its accent.
+ * The accent is checked against the selected primary colour before saving,
+ * so the receipt and invoice remain readable with customer-selected colours.
  */
 const DEFAULT_PRIMARY = "#111111";
 const DEFAULT_ACCENT = "#087F5B";
