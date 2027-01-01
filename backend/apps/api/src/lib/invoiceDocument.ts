@@ -113,7 +113,7 @@ function sumRow(label: string, value: string, cls = ""): string {
 export function renderInvoiceHtml(input: InvoiceDocumentData): string {
   const { business, invoice } = input;
   const primary = business.brand_primary || "#111111";
-  const accent = business.brand_accent || "#B8912F";
+  const accent = business.brand_accent || "#087F5B";
   const currency = business.currency || "NGN";
   const logo = input.logo_data_url ?? business.logo_data_url ?? null;
 
@@ -162,15 +162,15 @@ export function renderInvoiceHtml(input: InvoiceDocumentData): string {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Invoice ${esc(invoice.invoice_number)} — ${esc(business.name)}</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
   :root {
     --primary: ${primary};
     --accent: ${accent};
-    --cream: #FBF7EE;
+    --cream: #FFFFFF;
     --ink: #111111;
-    --muted: #6B6459;
-    --rule: #E7DFCE;
+    --muted: #65717E;
+    --rule: #E2E7EC;
   }
 
   * { box-sizing: border-box; }
@@ -228,12 +228,12 @@ export function renderInvoiceHtml(input: InvoiceDocumentData): string {
     border-radius: 10px;
     border: 1px solid var(--accent);
     display: flex; align-items: center; justify-content: center;
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
     font-size: 24px; color: var(--accent);
     flex: none;
   }
   .wordmark {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
     font-size: 25px;
     font-weight: 600;
     letter-spacing: 0.4px;
@@ -255,7 +255,7 @@ export function renderInvoiceHtml(input: InvoiceDocumentData): string {
     color: rgba(251, 247, 238, 0.62); font-weight: 500;
   }
   .band-right .number {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
     font-size: 22px; font-weight: 600; color: var(--accent);
     margin-top: 4px; letter-spacing: 1px;
   }
@@ -292,7 +292,7 @@ export function renderInvoiceHtml(input: InvoiceDocumentData): string {
   .pill-partial { background: transparent; color: var(--accent); border: 1.2px solid var(--accent); }
   .pill-pending { background: transparent; color: var(--muted); border: 1.2px solid #B9B2A4; }
   .pill-overdue { background: #B3261E; color: #FFFFFF; }
-  .pill-void { background: #EFE7D6; color: #8A8172; border: 1.2px solid #8A8172; }
+  .pill-void { background: #EEF1F4; color: #65717E; border: 1.2px solid #65717E; }
 
   table { width: 100%; border-collapse: collapse; margin-top: 24px; }
   thead th {
@@ -334,7 +334,7 @@ export function renderInvoiceHtml(input: InvoiceDocumentData): string {
     font-size: 10.5px; letter-spacing: 2.4px; text-transform: uppercase; font-weight: 600;
   }
   .total-row .value {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
     font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums;
   }
 
@@ -376,7 +376,7 @@ export function renderInvoiceHtml(input: InvoiceDocumentData): string {
     display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
   }
   .footer .thanks {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
     font-size: 15px; color: var(--ink); margin-bottom: 7px;
   }
   .disclaimer { font-size: 10px; color: var(--muted); line-height: 1.65; max-width: 430px; }
