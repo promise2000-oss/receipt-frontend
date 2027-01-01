@@ -24,7 +24,11 @@
   --vg-error: #b42318;
   --vg-success: #087f5b;
   --vg-warning: #a15c00;
+  --vg-paper-bg: #fffdf8;
+  --vg-paper-ink: #202833;
+  --vg-paper-muted: #66717d;
 
+  --tallyra-white: var(--vg-white);
   --tallyra-text-primary: var(--vg-white);
   --tallyra-text-secondary: var(--vg-text-muted);
   --tallyra-text-muted: var(--vg-text-muted);
@@ -65,6 +69,9 @@
   --vg-error: #ff7777;
   --vg-success: #48c99a;
   --vg-warning: #f2b84b;
+  --vg-paper-bg: #fffdf8;
+  --vg-paper-ink: #202833;
+  --vg-paper-muted: #66717d;
 
   --tallyra-text-primary: var(--vg-white);
   --tallyra-text-secondary: var(--vg-text-muted);
@@ -101,7 +108,11 @@
   --color-vg-error: var(--vg-error);
   --color-vg-success: var(--vg-success);
   --color-vg-warning: var(--vg-warning);
+  --color-vg-paper-bg: var(--vg-paper-bg);
+  --color-vg-paper-ink: var(--vg-paper-ink);
+  --color-vg-paper-muted: var(--vg-paper-muted);
 
+  --color-tallyra-white: var(--tallyra-white);
   --color-tallyra-text-primary: var(--tallyra-text-primary);
   --color-tallyra-text-secondary: var(--tallyra-text-secondary);
   --color-tallyra-text-muted: var(--tallyra-text-muted);
@@ -210,4 +221,55 @@ a:hover { color: var(--vg-accent-text); }
 @media print {
   body { background: #fff !important; color: #000 !important; }
   .no-print { display: none !important; }
+}
+
+
+/* Shared finishing layer for the app, public site and document workspace. */
+:root {
+  --folio-shadow-card: 0 1px 2px rgb(16 24 40 / 3%), 0 6px 18px rgb(16 24 40 / 3%);
+  --folio-shadow-popover: 0 16px 40px rgb(16 24 40 / 12%);
+}
+:root[data-theme="dark"] {
+  --folio-shadow-card: 0 1px 2px rgb(0 0 0 / 16%);
+  --folio-shadow-popover: 0 16px 40px rgb(0 0 0 / 36%);
+}
+
+.app-bg {
+  isolation: isolate;
+}
+
+::placeholder {
+  opacity: 1;
+}
+
+:where(input, textarea, select) {
+  color-scheme: inherit;
+}
+
+:where(button, a, input, textarea, select) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a) {
+  touch-action: manipulation;
+}
+
+:where(table) {
+  border-collapse: collapse;
+}
+
+:where(th, td) {
+  text-align: left;
+}
+
+@media (max-width: 639px) {
+  .receipt-frame {
+    padding: 0.75rem;
+  }
+}
+
+@media print {
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+  }
 }
