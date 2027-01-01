@@ -45,7 +45,7 @@ const MAX_LOGO_BYTES = 3 * 1024 * 1024;
  * these exist so the control can explain its own bounds before a round trip,
  * not so the client can decide them.
  */
-const DEFAULT_WATERMARK_TEXT = "VISIONARYGENE";
+const DEFAULT_WATERMARK_TEXT = "FOLIO";
 const DEFAULT_WATERMARK_OPACITY = 8;
 const MAX_WATERMARK_OPACITY = 25;
 
