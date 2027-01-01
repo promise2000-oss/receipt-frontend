@@ -1,5 +1,5 @@
 /**
- * Brand tokens for the Eleosstyles Receipt System.
+ * Brand tokens for Folio's receipt and invoice documents.
  *
  * The cream / black / gold palette is used by both the Next.js UI and the
  * server-rendered receipt document, so it lives here to guarantee the screen
