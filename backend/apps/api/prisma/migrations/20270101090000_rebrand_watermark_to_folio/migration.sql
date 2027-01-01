@@ -1,0 +1,8 @@
+-- Rebrand the default platform watermark from VisionaryGene to Folio.
+-- Preserve tenant-specific watermark text; only migrate the previous platform default.
+UPDATE "businesses"
+SET "watermark_text" = 'FOLIO'
+WHERE "watermark_text" = 'VISIONARYGENE';
+
+ALTER TABLE "businesses"
+ALTER COLUMN "watermark_text" SET DEFAULT 'FOLIO';
