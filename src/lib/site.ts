@@ -37,9 +37,9 @@ export const siteMetadata: Metadata = {
    * is available — so it names the product rather than describing it.
    */
   title: {
-    default: "VisionaryGene — Receipt & Invoicing Platform",
+    default: "Folio — Receipts & Invoicing",
     /**
-     * `%s · VisionaryGene`.
+     * `%s · Folio`.
      *
      * A template is what stops two pages competing with the same `<title>`:
      * every public page keeps its own descriptive prefix and the brand is
@@ -47,13 +47,13 @@ export const siteMetadata: Metadata = {
      * "Organization — Receipts" instead, because a customer-facing browser tab
      * should lead with the workspace.
      */
-    template: "%s · VisionaryGene",
+    template: "%s · Folio",
   },
 
   description:
     "Create branded receipts and invoices, record payments, and export every document as a watermarked PDF or high-resolution image. Built for businesses that need their paperwork to look right.",
 
-  applicationName: "VisionaryGene",
+  applicationName: "Folio",
   generator: "Next.js",
 
   keywords: [
@@ -68,9 +68,9 @@ export const siteMetadata: Metadata = {
     "branded receipts",
   ],
 
-  authors: [{ name: "VisionaryGene" }],
-  creator: "VisionaryGene",
-  publisher: "VisionaryGene",
+  authors: [{ name: "Folio" }],
+  creator: "Folio",
+  publisher: "Folio",
 
   /**
    * Verifying ownership in Google Search Console / Bing Webmaster Tools.
@@ -85,24 +85,24 @@ export const siteMetadata: Metadata = {
 
   /**
    * A default social card is better than none: without it a shared link renders
-   * as a bare title. `app/opengraph-image.png` (1200×630, the VisionaryGene
+   * as a bare title. `app/opengraph-image.png` (1200×630, the Folio
    * brand) is picked up automatically from the file convention, so nothing here
    * has to name it — but the dimensions are declared so scrapers that cache on
    * the declared size see a change.
    */
   openGraph: {
     type: "website",
-    siteName: "VisionaryGene",
+    siteName: "Folio",
     locale: "en_GB",
     url: SITE_ORIGIN,
-    title: "VisionaryGene — Receipt & Invoicing Platform",
+    title: "Folio — Receipts & Invoicing",
     description:
       "Branded receipts and invoices, payment tracking, and watermarked PDF and image export for your business.",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "VisionaryGene — Receipt & Invoicing Platform",
+    title: "Folio — Receipts & Invoicing",
     description:
       "Branded receipts and invoices, payment tracking, and watermarked PDF and image export for your business.",
   },
