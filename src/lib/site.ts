@@ -68,9 +68,9 @@ export const siteMetadata: Metadata = {
     "branded receipts",
   ],
 
-  authors: [{ name: "Folio" }],
-  creator: "Folio",
-  publisher: "Folio",
+  authors: [{ name: "Visionary Gene" }],
+  creator: "Visionary Gene",
+  publisher: "Visionary Gene",
 
   /**
    * Verifying ownership in Google Search Console / Bing Webmaster Tools.
