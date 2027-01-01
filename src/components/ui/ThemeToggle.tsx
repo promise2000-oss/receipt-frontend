@@ -9,7 +9,7 @@ export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
-    const stored = window.localStorage.getItem("folio-theme") as Theme | null;
+    const stored = (window.localStorage.getItem("folio-theme") ?? window.localStorage.getItem("tallyra-theme")) as Theme | null;
     const initial = stored === "light" || stored === "dark"
       ? stored
       : window.matchMedia("(prefers-color-scheme: dark)").matches
