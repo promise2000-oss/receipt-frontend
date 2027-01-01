@@ -91,7 +91,7 @@ export function AuthView({ mode }: { mode: Mode }) {
         <div className="mb-8 flex flex-col items-center text-center">
           <Logo />
           <p className="mt-3 text-[10.5px] font-medium uppercase tracking-[0.28em] text-vg-accent-text">
-            Receipt Platform
+            Receipts & Invoicing
           </p>
         </div>
 
@@ -191,7 +191,7 @@ export function AuthView({ mode }: { mode: Mode }) {
         </div>
 
         <p className="mt-8 text-center text-xs text-vg-text-muted">
-          {new Date().getFullYear()} Powered by VisionaryGene
+          {new Date().getFullYear()} Powered by Visionary Gene
         </p>
       </div>
     </div>
