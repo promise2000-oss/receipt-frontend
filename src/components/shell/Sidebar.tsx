@@ -82,7 +82,7 @@ export function Sidebar() {
         <button
           type="button"
           onClick={signOut}
-          className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-control border border-tallyra-border text-[13px] text-tallyra-text-muted transition-colors hover:border-tallyra-bg-input hover:bg-tallyra-bg-input-hover hover:text-tallyra-white"
+          className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-control border border-tallyra-border text-[13px] text-tallyra-text-muted transition-colors hover:border-tallyra-bg-input hover:bg-tallyra-bg-input-hover hover:text-tallyra-text-primary"
         >
           <LogOut className="h-3.5 w-3.5" strokeWidth={1.9} aria-hidden />
           Sign out
