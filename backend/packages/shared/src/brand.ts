@@ -61,7 +61,7 @@ export function currencySymbol(code: string): string {
  * an organization changes it. It is a single source of truth so the API, the
  * document template and the tests cannot drift onto different spellings.
  */
-export const DEFAULT_WATERMARK_TEXT = "VISIONARYGENE";
+export const DEFAULT_WATERMARK_TEXT = "FOLIO";
 
 /**
  * The default is deliberately faint. The watermark identifies the platform;
