@@ -123,6 +123,11 @@
   --radius-card: var(--tallyra-radius-card);
 }
 
+@utility control-focus {
+  border-color: var(--vg-accent-text);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vg-accent-text), transparent 82%);
+}
+
 * { box-sizing: border-box; }
 
 html {
@@ -161,11 +166,6 @@ a:hover { color: var(--vg-accent-text); }
   min-height: 100dvh;
   background: var(--vg-black);
   color: var(--vg-white);
-}
-
-.control-focus:focus {
-  border-color: var(--vg-accent-text);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vg-accent-text), transparent 82%);
 }
 
 .accent-shimmer {
