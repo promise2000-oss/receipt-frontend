@@ -18,7 +18,7 @@ export default function FeaturesPage() {
       <PageIntro
         eyebrow="Features"
         title="Everything in one workspace"
-        description="Receipts and invoices are different documents with different rules, and VisionaryGene handles both — including the parts that are easy to get wrong: partial payments, document numbering, and making an exported file look like the screen preview did."
+        description="Receipts and invoices are different documents with different rules, and Folio handles both — including the parts that are easy to get wrong: partial payments, document numbering, and making an exported file look like the screen preview did."
       />
       <FeatureGrid />
       <SecuritySection />
