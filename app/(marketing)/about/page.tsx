@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/marketing/CtaBand";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "VisionaryGene builds receipt and invoicing software for small businesses that need their paperwork to look right. Future Intelligence Vision.",
+    "Folio is receipt and invoicing software built by Visionary Gene for small businesses that need their paperwork to look right. Future Intelligence Vision.",
   alternates: { canonical: canonical("/about") },
 };
 
@@ -35,7 +35,7 @@ export default function AboutPage() {
       <PageIntro
         eyebrow="About"
         title="Receipts and invoices, done properly"
-        description="VisionaryGene is a receipt and invoicing platform for small businesses — the kind that issue a receipt for every sale and invoice the ones they have to chase."
+        description="Folio is a receipt and invoicing platform for small businesses — the kind that issue a receipt for every sale and invoice the ones they have to chase."
       />
 
       <section aria-labelledby="what-heading" className="border-b border-vg-border">
@@ -61,7 +61,7 @@ export default function AboutPage() {
               person who issued it did not have the authority to do so.
             </p>
             <p>
-              VisionaryGene is built around those cases. Receipts stay
+              Folio is built around those cases. Receipts stay
               immutable and are corrected by voiding and reissuing. Invoices
               carry a real lifecycle and a real balance. Every payment generates
               its own document in the same transaction. And every record belongs
@@ -107,10 +107,10 @@ export default function AboutPage() {
             id="brand-heading"
             className="text-2xl font-semibold tracking-tight text-vg-white sm:text-3xl"
           >
-            The name
+            The product
           </h2>
           <p className="mt-4 leading-relaxed text-vg-text-muted">
-            VisionaryGene operates this platform. Every receipt and invoice it
+            Folio is developed by Visionary Gene. Every receipt and invoice it
             generates carries a faint diagonal watermark identifying it — which
             your own organization can re-word or switch off in settings, because
             the document belongs to you.
