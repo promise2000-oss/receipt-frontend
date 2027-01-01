@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Menu } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -41,6 +42,26 @@ export function MarketingHeader({
 
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <ThemeToggle />
+          <details className="relative md:hidden">
+            <summary className="grid h-[42px] w-[42px] cursor-pointer list-none place-items-center rounded-[10px] border border-vg-border bg-vg-surface-1 text-vg-text-muted transition-colors hover:bg-vg-surface-3 hover:text-vg-white [&::-webkit-details-marker]:hidden">
+              <Menu className="h-[18px] w-[18px]" aria-hidden />
+              <span className="sr-only">Open site navigation</span>
+            </summary>
+            <nav aria-label="Mobile" className="absolute right-0 top-12 z-50 w-64 rounded-card border border-vg-border bg-vg-surface-1 p-2 shadow-xl">
+              {nav.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={activePath === item.href ? "page" : undefined}
+                  className="flex min-h-11 items-center rounded-control px-3 text-sm font-medium text-vg-white transition-colors hover:bg-vg-row-hover"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <div className="my-2 border-t border-vg-border" />
+              <Link href="/login" className="flex min-h-11 items-center rounded-control px-3 text-sm font-medium text-vg-text-muted hover:bg-vg-row-hover hover:text-vg-white">Sign in</Link>
+            </nav>
+          </details>
           <ButtonLink href="/login" variant="ghost" size="sm" className="hidden sm:inline-flex">Sign in</ButtonLink>
           <ButtonLink href="/signup" size="sm">Get started</ButtonLink>
         </div>
