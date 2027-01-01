@@ -64,7 +64,7 @@ export interface DocumentData {
   /** Pre-encoded QR as a data: URL (see lib/qr.ts). */
   qr_data_url?: string | null;
   /**
-   * The tenant's watermark settings. Omitted means "on, VISIONARYGENE, 8%" —
+   * The tenant's watermark settings. Omitted means "on, FOLIO, 8%" —
    * see `resolveWatermark` — so a caller that predates the feature still gets
    * the platform default rather than an unwatermarked document.
    */
@@ -615,7 +615,7 @@ ${watermark.css}
               published returns policy. Please retain this receipt for your records.
               Issued electronically.
             </div>
-            <div class="powered">Powered by <b>VisionaryGene</b></div>
+            <div class="powered">Powered by <b>Visionary Gene</b></div>
           </div>
           <div class="footer-side">
             ${
