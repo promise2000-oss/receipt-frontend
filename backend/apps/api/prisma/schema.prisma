@@ -85,7 +85,7 @@ model Business {
   website         String?
   currency        String   @default("NGN")
   brand_primary   String   @default("#111111")
-  brand_accent    String   @default("#B8912F")
+  brand_accent    String   @default("#087F5B")
   /// Prefix used when composing receipt numbers, e.g. ES → ES-000214
   number_prefix   String   @default("ES")
   /// Monotonic counter. Incremented under a row lock so numbers are unique
