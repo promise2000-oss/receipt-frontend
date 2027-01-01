@@ -6,3 +6,7 @@ WHERE "watermark_text" = 'VISIONARYGENE';
 
 ALTER TABLE "businesses"
 ALTER COLUMN "watermark_text" SET DEFAULT 'FOLIO';
+
+-- Use Folio's neutral emerald accent for newly created organizations.
+ALTER TABLE "businesses"
+ALTER COLUMN "brand_accent" SET DEFAULT '#087F5B';
