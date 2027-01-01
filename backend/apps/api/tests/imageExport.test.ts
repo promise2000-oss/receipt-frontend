@@ -372,7 +372,7 @@ describe("GET /api/receipts/:id/image", () => {
       });
 
     const disposition = String(image.headers["content-disposition"]);
-    expect(disposition).toMatch(/filename="visionarygene-receipt-[A-Za-z0-9-]+\.png"/);
+    expect(disposition).toMatch(/filename="folio-receipt-[A-Za-z0-9-]+\.png"/);
   });
 
   it("still refuses another tenant's receipt", async () => {
@@ -401,7 +401,7 @@ describe("document filenames", () => {
   it("keeps the same base name across formats", () => {
     const pdf = documentFilename("receipt", "PR-000001", "pdf");
     const png = documentFilename("receipt", "PR-000001", "png");
-    expect(pdf).toBe("visionarygene-receipt-PR-000001.pdf");
+    expect(pdf).toBe("folio-receipt-PR-000001.pdf");
     expect(png.replace(/\.png$/, ".pdf")).toBe(pdf);
   });
 
@@ -409,7 +409,7 @@ describe("document filenames", () => {
     // The number is already unique per tenant; a business name in a filename
     // would leak another tenant's identity into a file that gets forwarded.
     expect(documentFilename("invoice", "INV-000123", "pdf")).toBe(
-      "visionarygene-invoice-INV-000123.pdf",
+      "folio-invoice-INV-000123.pdf",
     );
   });
 });
