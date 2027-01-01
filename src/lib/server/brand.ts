@@ -96,5 +96,5 @@ export const getOrgName = cache(async (): Promise<string | null> => {
  */
 export async function pageTitle(section: string): Promise<string> {
   const org = await getOrgName();
-  return org ? `${org} — ${section}` : `${section} · VisionaryGene`;
+  return org ? `${org} — ${section}` : `${section} · Folio`;
 }
