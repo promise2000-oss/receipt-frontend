@@ -15,19 +15,17 @@ async function handle(request: Request): Promise<Response> {
   const body = hasBody ? Buffer.from(await request.arrayBuffer()) : undefined;
   const contentType = request.headers.get("content-type")?.toLowerCase() ?? "";
 
-  // Pass JSON as an object through the API Gateway event. This keeps the
-  // payload intact when serverless-http reconstructs the Express request;
-  // binary uploads retain their base64 representation.
-  let eventBody: string | Record<string, unknown> | unknown[] | undefined;
+  // API Gateway v2 expects the request body as its original wire string.
+  // Supplying an already-parsed object makes serverless-http's body handling
+  // inconsistent across routes: some JSON requests arrive at Express as an
+  // empty object, which then fails validation despite a correct client body.
+  // Keep JSON as a string so express.json() parses it uniformly. Binary
+  // uploads retain their base64 representation.
+  let eventBody: string | undefined;
   let isBase64Encoded = false;
   if (body) {
     if (contentType.includes("application/json")) {
-      const rawBody = body.toString("utf8");
-      try {
-        eventBody = JSON.parse(rawBody) as Record<string, unknown> | unknown[];
-      } catch {
-        eventBody = rawBody;
-      }
+      eventBody = body.toString("utf8");
     } else {
       eventBody = body.toString("base64");
       isBase64Encoded = true;
