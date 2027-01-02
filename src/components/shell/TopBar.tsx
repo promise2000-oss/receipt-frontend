@@ -25,52 +25,56 @@ export function TopBar() {
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-tallyra-border bg-tallyra-bg-surface/95 backdrop-blur">
-      <div className="flex h-16 items-center gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8">
-        <Link href="/dashboard" aria-label="Workspace dashboard" className="flex min-h-11 min-w-0 shrink items-center">
+      <div className="mx-auto flex h-[68px] w-full max-w-[1600px] items-center gap-3 px-4 sm:gap-5 sm:px-6 lg:px-8">
+        <Link href="/dashboard" aria-label="Folio dashboard" className="flex h-11 shrink-0 items-center">
           <Logo showTagline={false} />
         </Link>
 
         {session && (
-          <>
-            <span className="hidden h-6 w-px border border-tallyra-border lg:block" aria-hidden />
-            <Link href="/settings" className="hidden min-h-11 min-w-0 items-center gap-2.5 rounded-control px-2 py-1.5 transition-colors hover:bg-tallyra-bg-input lg:flex">
-              {orgLogo ? (
-                <img src={orgLogo} alt="" aria-hidden className="h-7 w-7 shrink-0 rounded-[6px] border border-tallyra-border bg-white object-contain p-0.5" />
-              ) : (
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-tallyra-accent bg-tallyra-accent text-[10px] font-bold text-white" aria-hidden>
-                  {orgName?.trim().charAt(0).toUpperCase()}
-                </span>
-              )}
-              <span className="min-w-0">
-                <span className="block truncate text-[13px] font-medium leading-tight text-tallyra-text-primary">{orgName}</span>
-                <span className="block text-[11px] uppercase leading-tight tracking-[0.14em] text-tallyra-text-muted">Workspace</span>
+          <Link
+            href="/settings"
+            aria-label={orgName ? `${orgName} workspace settings` : "Workspace settings"}
+            className="hidden min-w-0 max-w-[220px] shrink-0 items-center gap-2.5 border-l border-tallyra-border pl-4 transition-colors hover:opacity-80 lg:flex"
+          >
+            {orgLogo ? (
+              <img src={orgLogo} alt="" aria-hidden className="h-8 w-8 shrink-0 rounded-lg border border-tallyra-border bg-white object-contain p-0.5" />
+            ) : (
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-tallyra-accent text-xs font-bold text-white" aria-hidden>
+                {orgName?.trim().charAt(0).toUpperCase() || "F"}
               </span>
-            </Link>
-          </>
+            )}
+            <span className="min-w-0">
+              <span className="block truncate text-[13px] font-semibold leading-5 text-tallyra-text-primary">{orgName || "Workspace"}</span>
+              <span className="block text-[11px] leading-4 text-tallyra-text-muted">Business workspace</span>
+            </span>
+          </Link>
         )}
 
-        <form onSubmit={onSubmit} role="search" className="relative ml-auto hidden w-full max-w-sm md:block">
+        <form onSubmit={onSubmit} role="search" className="relative mx-auto hidden w-full max-w-[460px] flex-1 md:block">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-tallyra-text-muted" strokeWidth={2} aria-hidden />
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search receipts or customers…"
+            placeholder="Search receipts or customers"
             aria-label="Search receipts or customers"
-            className="h-11 w-full rounded-control border border-tallyra-border bg-tallyra-bg-input pl-10 pr-4 text-sm text-tallyra-text-primary transition-colors placeholder:text-tallyra-text-muted focus:control-focus focus:outline-none"
+            className="h-10 w-full rounded-xl border border-tallyra-border bg-tallyra-bg-input pl-10 pr-4 text-sm text-tallyra-text-primary transition-colors placeholder:text-tallyra-text-muted focus:control-focus focus:outline-none"
           />
         </form>
 
-        <Link href="/receipts" aria-label="View receipts" className="ml-auto grid h-11 w-11 shrink-0 place-items-center rounded-control border border-tallyra-border text-tallyra-text-primary transition-colors hover:bg-tallyra-bg-input md:hidden">
-          <Search className="h-5 w-5" strokeWidth={2} />
-        </Link>
-
-        <ThemeToggle />
-        <ButtonLink href="/receipts/new" variant="primary" aria-label="New receipt" className="shrink-0 px-3 sm:px-5">
-          <Plus className="h-4 w-4 shrink-0" strokeWidth={2.5} />
-          <span className="hidden min-[380px]:inline">New</span>
-          <span className="hidden sm:inline">New Receipt</span>
-        </ButtonLink>
+        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+          <Link href="/receipts" aria-label="Search receipts" className="grid h-10 w-10 place-items-center rounded-xl border border-tallyra-border text-tallyra-text-primary transition-colors hover:bg-tallyra-bg-input md:hidden">
+            <Search className="h-[18px] w-[18px]" strokeWidth={2} />
+          </Link>
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-tallyra-border">
+            <ThemeToggle />
+          </div>
+          <ButtonLink href="/receipts/new" variant="primary" aria-label="Create a new receipt" className="h-10 shrink-0 gap-2 rounded-xl px-3 sm:px-4">
+            <Plus className="h-4 w-4 shrink-0" strokeWidth={2.5} />
+            <span className="hidden min-[380px]:inline">New</span>
+            <span className="hidden sm:inline">Receipt</span>
+          </ButtonLink>
+        </div>
       </div>
     </header>
   );
