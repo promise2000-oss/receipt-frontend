@@ -45,19 +45,11 @@ async function loadAuthContext(userId: string, businessId: string): Promise<Auth
 authRouter.post(
   "/signup",
   asyncH(async (req, res) => {
-    const gatewayBody = (
-      req as unknown as { apiGateway?: { event?: { body?: unknown } } }
-    ).apiGateway?.event?.body;
-    const body = req.body as Record<string, unknown> | undefined;
-    const hasSignupShape =
-      body !== null &&
-      typeof body === "object" &&
-      "business" in body &&
-      "user" in body;
-    const input = parse(
-      signupSchema,
-      hasSignupShape ? body : gatewayBody ?? req.body,
-    );
+    // The Vercel adapter exposes the original wire payload on apiGateway.event.body.
+    // That value is a string, not a parsed request object. Express JSON middleware
+    // (including the serverless-body normalization in createApp) owns parsing;
+    // never replace its parsed req.body with the raw gateway string.
+    const input = parse(signupSchema, req.body);
 
     const existing = await prisma.user.findUnique({
       where: { email: input.user.email },
@@ -134,19 +126,8 @@ authRouter.post(
 authRouter.post(
   "/login",
   asyncH(async (req, res) => {
-    const gatewayBody = (
-      req as unknown as { apiGateway?: { event?: { body?: unknown } } }
-    ).apiGateway?.event?.body;
-    const body = req.body as Record<string, unknown> | undefined;
-    const hasLoginShape =
-      body !== null &&
-      typeof body === "object" &&
-      "email" in body &&
-      "password" in body;
-    const input = parse(
-      loginSchema,
-      hasLoginShape ? body : gatewayBody ?? req.body,
-    );
+    // Use the parsed Express body; apiGateway.event.body is the raw JSON string.
+    const input = parse(loginSchema, req.body);
 
     const user = await prisma.user.findUnique({ where: { email: input.email } });
     // Same error for unknown email and wrong password: never reveal which.
