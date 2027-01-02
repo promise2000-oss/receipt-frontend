@@ -16,75 +16,75 @@ function SidebarLink({ item, pathname }: { item: NavItem; pathname: string }) {
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative flex h-11 items-center gap-3 rounded-control pl-4 pr-3.5 text-[15px] transition-colors",
+        "group flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-[14px] font-medium transition-colors",
         active
-          ? "bg-tallyra-accent font-semibold text-white"
+          ? "bg-tallyra-accent text-white shadow-sm"
           : "text-tallyra-text-muted hover:bg-tallyra-bg-input hover:text-tallyra-text-primary",
       )}
     >
-      {active && (
-        <span
-          className="absolute left-0 top-1/2 h-px w-1 rounded-tl-md rounded-br-md bg-tallyra-accent -translate-y-1/2"
-          aria-hidden
-        />
-      )}
-      <Icon className="h-[18px] w-[18px] shrink-0" strokeWidth={1.8} aria-hidden />
-      {item.label}
+      <Icon className="h-[18px] w-[18px] shrink-0" strokeWidth={1.9} aria-hidden />
+      <span className="truncate">{item.label}</span>
+      {active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-white" aria-hidden />}
     </Link>
   );
 }
 
-/* Light‑mode sidebar (desktop, lg+). Mobile gets a bottom nav instead. */
 export function Sidebar() {
   const pathname = usePathname();
   const { session, signOut } = useSession();
 
   const org = session?.business;
-  const monogram = org ? org.name?.slice(0, 1).toUpperCase() : "-";
+  const monogram = org ? org.name?.slice(0, 1).toUpperCase() : "F";
+  const overview = NAV_ITEMS.filter((item) => item.href === "/dashboard");
+  const manage = NAV_ITEMS.filter((item) => ["/receipts", "/invoices", "/customers", "/team"].includes(item.href));
+  const settings = NAV_ITEMS.filter((item) => item.href === "/settings");
 
   return (
     <aside
-      className="no-print sticky top-16 hidden h-[calc(100dvh-4rem)] w-[248px] shrink-0 flex-col border-r border-tallyra-border bg-tallyra-bg-surface lg:flex"
-      aria-label="Main navigation"
+      className="no-print sticky top-[68px] hidden h-[calc(100dvh-68px)] w-[248px] shrink-0 flex-col border-r border-tallyra-border bg-tallyra-bg-surface lg:flex"
+      aria-label="Workspace navigation"
     >
-      <nav className="flex-1 space-y-1 overflow-y-auto p-3.5" aria-label="Main navigation">
-        {NAV_ITEMS.map((item) => (
-          <SidebarLink key={item.href} item={item} pathname={pathname} />
-        ))}
+      <nav className="flex-1 space-y-7 overflow-y-auto px-3 py-6" aria-label="Main navigation">
+        <section aria-labelledby="nav-overview">
+          <h2 id="nav-overview" className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-tallyra-text-muted">Overview</h2>
+          <div className="space-y-1">
+            {overview.map((item) => <SidebarLink key={item.href} item={item} pathname={pathname} />)}
+          </div>
+        </section>
+
+        <section aria-labelledby="nav-manage">
+          <h2 id="nav-manage" className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-tallyra-text-muted">Manage</h2>
+          <div className="space-y-1">
+            {manage.map((item) => <SidebarLink key={item.href} item={item} pathname={pathname} />)}
+          </div>
+        </section>
+
+        <section aria-labelledby="nav-preferences">
+          <h2 id="nav-preferences" className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-tallyra-text-muted">Preferences</h2>
+          <div className="space-y-1">
+            {settings.map((item) => <SidebarLink key={item.href} item={item} pathname={pathname} />)}
+          </div>
+        </section>
       </nav>
 
       <div className="border-t border-tallyra-border p-4">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           {org?.logo_url ? (
-            <img
-              src={org.logo_url}
-              alt=""
-              aria-hidden
-              className="h-9 w-9 shrink-0 rounded-full border border-tallyra-border bg-white object-contain p-0.5"
-            />
+            <img src={org.logo_url} alt="" aria-hidden className="h-9 w-9 shrink-0 rounded-xl border border-tallyra-border bg-white object-contain p-0.5" />
           ) : (
-            <span
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-tallyra-accent bg-tallyra-accent text-xs font-bold text-white"
-              aria-hidden
-            >
-              {monogram || "-"}
-            </span>
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-tallyra-accent text-xs font-bold text-white" aria-hidden>{monogram || "F"}</span>
           )}
-          <span className="min-w-0 leading-tight">
-            <span className="block truncate text-sm font-medium text-tallyra-text-primary">
-              {session?.org_name ?? "Signed out"}
-            </span>
-            <span className="mt-0.5 block truncate text-[11px] uppercase tracking-[0.16em] text-tallyra-text-muted">
-              {session?.owner_name ?? ""}
-            </span>
+          <span className="min-w-0 flex-1 leading-tight">
+            <span className="block truncate text-sm font-semibold text-tallyra-text-primary">{session?.org_name ?? "Your workspace"}</span>
+            <span className="mt-1 block truncate text-[11px] text-tallyra-text-muted">{session?.owner_name ?? "Account"}</span>
           </span>
         </div>
         <button
           type="button"
           onClick={signOut}
-          className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-control border border-tallyra-border text-[13px] text-tallyra-text-muted transition-colors hover:border-tallyra-bg-input hover:bg-tallyra-bg-input-hover hover:text-tallyra-text-primary"
+          className="mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-tallyra-border text-[13px] font-medium text-tallyra-text-muted transition-colors hover:bg-tallyra-bg-input hover:text-tallyra-text-primary"
         >
-          <LogOut className="h-3.5 w-3.5" strokeWidth={1.9} aria-hidden />
+          <LogOut className="h-4 w-4" strokeWidth={1.9} aria-hidden />
           Sign out
         </button>
       </div>
