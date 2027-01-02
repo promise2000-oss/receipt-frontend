@@ -152,6 +152,7 @@ export const env = {
   },
 
   mailDriver: optional("MAIL_DRIVER", "console") as "console" | "smtp",
+  appUrl: optional("APP_URL", "https://receipt-frontend-pi.vercel.app").replace(/\\/+$/, ""),
   mailFrom: optional("MAIL_FROM", "Eleosstyles Receipts <receipts@example.com>"),
   smtp: {
     host: optional("SMTP_HOST", ""),
