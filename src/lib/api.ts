@@ -554,6 +554,20 @@ export const api = {
     return toSession(auth);
   },
 
+  async requestPasswordReset(email: string): Promise<{ message: string }> {
+    return request<{ message: string }>("/auth/forgot-password", {
+      method: "POST",
+      body: jsonBody({ email: email.trim().toLowerCase() }),
+    });
+  },
+
+  async resetPassword(token: string, password: string): Promise<{ message: string }> {
+    return request<{ message: string }>("/auth/reset-password", {
+      method: "POST",
+      body: jsonBody({ token, password }),
+    });
+  },
+
   /** Clears the session cookie. Best-effort: the UI signs out either way. */
   async signOut(): Promise<void> {
     try {

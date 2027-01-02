@@ -124,6 +124,8 @@ model User {
   full_name     String
   email         String   @unique
   password_hash String
+  password_reset_token_hash String? @unique
+  password_reset_expires_at DateTime?
   phone         String?
   role          Role     @default(owner)
   created_at    DateTime @default(now())
