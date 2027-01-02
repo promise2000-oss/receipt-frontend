@@ -59,37 +59,53 @@ export function createApp(): Express {
   app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 
   // serverless-http keeps the original API Gateway event on the Express
-  // request. Its JSON parser can leave req.body empty when the event body was
-  // supplied as an already-parsed object (as the Vercel route adapter does).
-  // Recover it once here so every JSON endpoint, not only signup, receives the
-  // submitted fields.
+  // request. Depending on the adapter path, express.json can leave req.body
+  // as the raw JSON string instead of the parsed object. Normalize that once
+  // here so every JSON endpoint receives the same object shape locally and
+  // on Vercel.
   app.use((req, _res, next) => {
     const currentBody = req.body;
     const hasParsedBody =
       currentBody !== undefined &&
       currentBody !== null &&
-      (typeof currentBody !== "object" || Object.keys(currentBody).length > 0);
+      typeof currentBody === "object" &&
+      Object.keys(currentBody).length > 0;
     if (hasParsedBody) return next();
 
     const gatewayBody = (
       req as typeof req & { apiGateway?: { event?: { body?: unknown } } }
     ).apiGateway?.event?.body;
-    if (gatewayBody !== undefined && gatewayBody !== null) {
-      if (typeof gatewayBody === "string") {
-        // Only JSON strings should be recovered here; serverless-http also
-        // stores base64 multipart payloads as strings for Multer to consume.
-        if (!req.get("content-type")?.toLowerCase().includes("application/json")) {
-          return next();
-        }
+    const isJson = req.get("content-type")?.toLowerCase().includes("application/json");
+
+    if (isJson) {
+      const rawBody =
+        typeof gatewayBody === "string"
+          ? gatewayBody
+          : typeof currentBody === "string"
+            ? currentBody
+            : null;
+      if (rawBody !== null) {
         try {
-          req.body = JSON.parse(gatewayBody) as unknown;
+          req.body = JSON.parse(rawBody) as unknown;
         } catch {
-          req.body = gatewayBody;
+          req.body = rawBody;
         }
-      } else {
+      } else if (
+        gatewayBody !== undefined &&
+        gatewayBody !== null &&
+        typeof gatewayBody === "object"
+      ) {
         req.body = gatewayBody;
       }
+    } else if (
+      (currentBody === undefined || currentBody === null) &&
+      gatewayBody !== undefined &&
+      gatewayBody !== null &&
+      typeof gatewayBody !== "string"
+    ) {
+      req.body = gatewayBody;
     }
+
     next();
   });
 
