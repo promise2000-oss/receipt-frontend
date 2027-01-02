@@ -273,3 +273,8 @@ a:hover { color: var(--vg-accent-text); }
     color-scheme: light;
   }
 }
+
+/* Folio master logo: switch wordmark ink with the active theme. */
+.folio-logo-dark { display: none; }
+:root[data-theme="dark"] .folio-logo-light { display: none; }
+:root[data-theme="dark"] .folio-logo-dark { display: block; }
