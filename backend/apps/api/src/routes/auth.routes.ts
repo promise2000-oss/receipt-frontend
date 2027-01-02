@@ -1,4 +1,6 @@
 import { Router } from "express";
+import crypto from "node:crypto";
+import { z } from "zod";
 import { Prisma } from "@prisma/client";
 import {
   loginSchema,
@@ -17,6 +19,8 @@ import {
 import { asyncH, parse } from "../middleware/validate";
 import { requireAuth } from "../middleware/requireAuth";
 import { toBusinessDTO, toUserDTO } from "../mappers";
+import { sendPasswordResetEmail } from "../lib/mailer";
+import { env } from "../lib/env";
 
 export const authRouter = Router();
 
@@ -162,6 +166,117 @@ authRouter.post(
     );
 
     res.json(await loadAuthContext(user.id, user.business_id));
+  }),
+);
+
+const forgotPasswordSchema = z.object({
+  email: z.string().trim().email().max(254).transform((value) => value.toLowerCase()),
+});
+
+const resetPasswordSchema = z.object({
+  token: z.string().trim().min(32).max(200),
+  password: z.string().min(8, "Password must be at least 8 characters").max(200),
+});
+
+/**
+ * Password recovery never reveals whether an email is registered. The token
+ * is random, stored only as a SHA-256 hash, expires after 30 minutes and is
+ * consumed atomically when used.
+ */
+authRouter.post(
+  "/forgot-password",
+  asyncH(async (req, res) => {
+    const input = parse(forgotPasswordSchema, req.body);
+    const user = await prisma.user.findUnique({
+      where: { email: input.email },
+      select: { id: true, email: true },
+    });
+
+    if (user) {
+      const token = crypto.randomBytes(32).toString("base64url");
+      const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+      const expiresAt = new Date(Date.now() + 30 * 60 * 1000);
+
+      await prisma.user.update({
+        where: { id: user.id },
+        data: {
+          password_reset_token_hash: tokenHash,
+          password_reset_expires_at: expiresAt,
+        },
+      });
+
+      const resetUrl = `${env.appUrl}/reset-password?token=${encodeURIComponent(token)}`;
+      try {
+        await sendPasswordResetEmail(user.email, resetUrl);
+      } catch (error) {
+        await prisma.user.update({
+          where: { id: user.id },
+          data: {
+            password_reset_token_hash: null,
+            password_reset_expires_at: null,
+          },
+        });
+        // eslint-disable-next-line no-console
+        console.error("[auth] password reset email delivery failed:", error);
+        throw new AppError(
+          "Password recovery email is temporarily unavailable. Please try again later.",
+          503,
+          "EMAIL_UNAVAILABLE",
+        );
+      }
+    }
+
+    res.json({
+      message: "If an account exists for that email, a password reset link has been sent.",
+    });
+  }),
+);
+
+authRouter.post(
+  "/reset-password",
+  asyncH(async (req, res) => {
+    const input = parse(resetPasswordSchema, req.body);
+    const tokenHash = crypto.createHash("sha256").update(input.token).digest("hex");
+    const user = await prisma.user.findFirst({
+      where: {
+        password_reset_token_hash: tokenHash,
+        password_reset_expires_at: { gt: new Date() },
+      },
+      select: { id: true },
+    });
+
+    if (!user) {
+      throw new AppError(
+        "This password reset link is invalid or has expired. Request a new one.",
+        400,
+        "RESET_TOKEN_INVALID",
+      );
+    }
+
+    const passwordHash = await hashPassword(input.password);
+    await prisma.$transaction(async (tx) => {
+      const claimed = await tx.user.updateMany({
+        where: {
+          id: user.id,
+          password_reset_token_hash: tokenHash,
+          password_reset_expires_at: { gt: new Date() },
+        },
+        data: {
+          password_hash: passwordHash,
+          password_reset_token_hash: null,
+          password_reset_expires_at: null,
+        },
+      });
+      if (claimed.count !== 1) {
+        throw new AppError(
+          "This password reset link is invalid or has expired. Request a new one.",
+          400,
+          "RESET_TOKEN_INVALID",
+        );
+      }
+    });
+
+    res.json({ message: "Your password has been reset. You can now sign in." });
   }),
 );
 
