@@ -9,14 +9,17 @@ import { Logo } from "@/components/brand/Logo";
 import { useSession } from "@/components/auth/SessionProvider";
 
 /**
- * Auth screens render bare and full-bleed.
- *
- * The public marketing pages are *not* listed here — they live in their own
- * route group with their own layout and never reach this component at all.
- * Keeping them separate is what lets a crawler fetch `/` without an auth wall
- * while the app stays behind its guard.
+ * Routes that must remain accessible without an authenticated session.
+ * Password recovery is public by design: users who have lost their password
+ * cannot be required to sign in before requesting or using a reset link.
  */
-const PUBLIC_PATHS = ["/login", "/signup", "/accept-invite"];
+const PUBLIC_PATHS = [
+  "/login",
+  "/signup",
+  "/accept-invite",
+  "/forgot-password",
+  "/reset-password",
+];
 
 /** Where the app lives now that `/` is the public marketing page. */
 const APP_HOME = "/dashboard";
@@ -25,8 +28,8 @@ const APP_HOME = "/dashboard";
  * App chrome: near-black top bar + near-black sidebar (lg+) / bottom nav
  * (mobile) over the `#050505` app background.
  *
- * Also the auth gate — every route except /login and /signup requires a
- * signed-in organization, so we hold the splash until the session is known
+ * Also the auth gate — every route except the explicit public paths requires
+ * a signed-in organization, so we hold the splash until the session is known
  * and bounce visitors to /login otherwise.
  */
 export function AppShell({ children }: { children: ReactNode }) {
@@ -40,13 +43,15 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (isPublic) {
       // Already signed in? Send people straight to their workspace.
-      if (signedIn) router.replace(APP_HOME);
+      if (signedIn && !pathname.startsWith("/forgot-password") && !pathname.startsWith("/reset-password")) {
+        router.replace(APP_HOME);
+      }
       return;
     }
     if (status === "unauthenticated") router.replace("/login");
-  }, [isPublic, signedIn, status, router]);
+  }, [isPublic, signedIn, status, router, pathname]);
 
-  /* ---- Auth screens render bare, full-bleed ---- */
+  /* ---- Public auth and recovery screens render bare, full-bleed ---- */
   if (isPublic) return <>{children}</>;
 
   /* ---- Gate: no flash of app chrome before we know the session ---- */
