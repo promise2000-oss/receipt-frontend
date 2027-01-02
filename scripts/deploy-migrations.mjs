@@ -9,14 +9,21 @@ const prefix =
   process.env.VERCEL_ENV === "production"
     ? "RECEIPT_FRONTEND_POSTGRES"
     : "RECEIPT_FRONTEND_PREVIEW";
+
+// Match the API runtime's connection resolution. Vercel projects commonly
+// expose DATABASE_URL directly; the prefixed variables remain supported for
+// isolated Preview/Production Neon connections.
 const databaseUrl =
+  process.env.DATABASE_URL ??
+  process.env.POSTGRES_PRISMA_URL ??
+  process.env.POSTGRES_URL ??
   process.env[`${prefix}_POSTGRES_PRISMA_URL`] ??
   process.env[`${prefix}_DATABASE_URL`] ??
   process.env[`${prefix}_POSTGRES_URL`];
 
 if (!databaseUrl) {
   throw new Error(
-    `Cannot migrate: missing the ${prefix} Neon connection for VERCEL_ENV=${process.env.VERCEL_ENV ?? "unknown"}.`,
+    `Cannot migrate: set DATABASE_URL, POSTGRES_PRISMA_URL, POSTGRES_URL, or the ${prefix} Neon connection for VERCEL_ENV=${process.env.VERCEL_ENV ?? "unknown"}.`,
   );
 }
 
