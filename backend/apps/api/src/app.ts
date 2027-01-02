@@ -58,11 +58,9 @@ export function createApp(): Express {
   app.use(express.json({ limit: "1mb" }));
   app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 
-  // serverless-http keeps the original API Gateway event on the Express
-  // request. Depending on the adapter path, express.json can leave req.body
-  // as the raw JSON string instead of the parsed object. Normalize that once
-  // here so every JSON endpoint receives the same object shape locally and
-  // on Vercel.
+  // Normalize string bodies emitted by serverless-http. Some Vercel requests
+  // arrive with a JSON payload string even when express.json() has run. Do
+  // not rely on Content-Type here: the adapter may omit or rewrite it.
   app.use((req, _res, next) => {
     const currentBody = req.body;
     const hasParsedBody =
@@ -75,33 +73,26 @@ export function createApp(): Express {
     const gatewayBody = (
       req as typeof req & { apiGateway?: { event?: { body?: unknown } } }
     ).apiGateway?.event?.body;
-    const isJson = req.get("content-type")?.toLowerCase().includes("application/json");
 
-    if (isJson) {
-      const rawBody =
-        typeof gatewayBody === "string"
-          ? gatewayBody
-          : typeof currentBody === "string"
-            ? currentBody
-            : null;
-      if (rawBody !== null) {
-        try {
-          req.body = JSON.parse(rawBody) as unknown;
-        } catch {
-          req.body = rawBody;
+    const candidates = [currentBody, gatewayBody];
+    for (const candidate of candidates) {
+      if (typeof candidate !== "string" || candidate.length === 0) continue;
+      try {
+        const parsed: unknown = JSON.parse(candidate);
+        if (parsed !== null && typeof parsed === "object") {
+          req.body = parsed;
+          break;
         }
-      } else if (
-        gatewayBody !== undefined &&
-        gatewayBody !== null &&
-        typeof gatewayBody === "object"
-      ) {
-        req.body = gatewayBody;
+      } catch {
+        // Leave non-JSON bodies untouched for downstream parsers.
       }
-    } else if (
-      (currentBody === undefined || currentBody === null) &&
+    }
+
+    if (
+      (req.body === undefined || req.body === null) &&
       gatewayBody !== undefined &&
       gatewayBody !== null &&
-      typeof gatewayBody !== "string"
+      typeof gatewayBody === "object"
     ) {
       req.body = gatewayBody;
     }
