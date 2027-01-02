@@ -92,7 +92,13 @@ export function describeError(caught: unknown, fallback = "Something went wrong.
     // Field first: it names the thing to change. Then the summary, and only
     // then the fallback — a whitespace-only message would otherwise render as
     // a blank toast, which is a failure the user is told nothing about.
-    const detail = caught.details ? clean(Object.values(caught.details)[0]) : "";
+    const detail = caught.details
+      ? clean(
+          Object.entries(caught.details).find(([key, value]) =>
+            key !== "field" && typeof value === "string",
+          )?.[1],
+        )
+      : "";
     return truncate(detail || clean(caught.message) || fallback);
   }
 
